@@ -31,7 +31,9 @@ class StaffController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Ensure any bin >= 80% has an active task for this staff member
+        // Fallback: Ensure any bin currently >= 80% has an active task for this staff member
+        // This handles cases where a staff member was added while a bin was already full,
+        // or if the sensor was triggered but the task didn't reach this specific user.
         $fullDevices = Device::where('capacity', '>=', 80)->get();
         foreach ($fullDevices as $device) {
             $existingTask = Task::where('assigned_to', $user->id)
@@ -48,6 +50,7 @@ class StaffController extends Controller
                     'assigned_to' => $user->id,
                     'status' => 'pending',
                     'task_source' => 'device',
+                    'company_id' => $user->company_id, // Explicitly set company context
                 ]);
             }
         }

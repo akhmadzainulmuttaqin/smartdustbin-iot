@@ -107,15 +107,15 @@
                                 </td>
                                 <td class="text-end pe-4">
                                     <div class="d-flex justify-content-end gap-2">
-                                        <a href="{{ route('admin.users.show', $user) }}" class="btn btn-action-pill-icon" title="View Detail">
+                                        <a href="{{ route('admin.users.show', $user) }}" class="btn btn-action-square" title="View Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-action-pill-icon" title="Configure Account">
+                                        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-action-square" title="Configure Account">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
-                                        <form action="{{ route('admin.users.destroy', $user) }}" method="POST" onsubmit="return confirm('Revoke access and delete this user?')">
+                                        <form action="{{ route('admin.users.destroy', $user) }}" method="POST" onsubmit="return confirm('Revoke access and delete this user?')" class="d-inline">
                                             @csrf @method('DELETE')
-                                            <button type="submit" class="btn btn-action-pill-icon text-danger" title="Purge Account">
+                                            <button type="submit" class="btn btn-action-square text-danger" title="Purge Account">
                                                 <i class="bi bi-trash3"></i>
                                             </button>
                                         </form>
@@ -199,19 +199,37 @@
     .bg-danger-subtle { background-color: rgba(239, 68, 68, 0.1) !important; }
     .bg-info-subtle { background-color: rgba(6, 182, 212, 0.1) !important; }
 
-    /* Action Icons */
-    .btn-action-pill-icon {
-        width: 36px; height: 36px;
-        background: #f8fafc;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        display: flex; align-items: center; justify-content: center;
-        transition: all 0.2s;
+    /* Action Buttons Redesign (Modern Square) */
+    .btn-action-square {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 1.5px solid #edf2f7;
+        border-radius: 12px;
+        color: #64748b;
+        font-size: 1.15rem;
+        transition: all 0.25s ease;
         text-decoration: none;
     }
-    .btn-action-pill-icon:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; transform: scale(1.1); }
-    .btn-action-pill-icon.text-danger:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .btn-action-square:hover {
+        background: #f8fafc;
+        border-color: #3b82f6;
+        color: #3b82f6;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    }
+    .btn-action-square.text-danger {
+        color: #ef4444;
+    }
+    .btn-action-square.text-danger:hover {
+        background: #fff5f5;
+        border-color: #ef4444;
+        color: #ef4444 !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+    }
 
     .transition-all { transition: all 0.2s ease; }
     .uppercase { text-transform: uppercase; }

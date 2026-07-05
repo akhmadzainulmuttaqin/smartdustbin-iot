@@ -151,12 +151,18 @@
                                 <ul class="nav nav-pills modern-pills mb-4" id="taskTab" role="tablist">
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link active rounded-pill px-4" id="admin-tab" data-bs-toggle="pill" data-bs-target="#admin-tasks" type="button" role="tab">
-                                            Admin Assigned
+                                            Admin Assigned 
+                                            @if($adminTasks->count() > 0)
+                                                <span class="badge bg-white text-primary ms-2">{{ $adminTasks->count() }}</span>
+                                            @endif
                                         </button>
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link rounded-pill px-4 ms-2" id="device-tab" data-bs-toggle="pill" data-bs-target="#device-tasks" type="button" role="tab">
                                             Auto Generated
+                                            @if($deviceTasks->count() > 0)
+                                                <span class="badge bg-white text-info ms-2">{{ $deviceTasks->count() }}</span>
+                                            @endif
                                         </button>
                                     </li>
                                 </ul>
@@ -178,7 +184,7 @@
                                                     <tbody>
                                                         @foreach($adminTasks as $task)
                                                             <tr>
-                                                                <td class="fw-bold text-primary">#{{ $task->id }}</td>
+                                                                <td class="fw-bold text-primary">#{{ $adminTasks->count() - $loop->index }}</td>
                                                                 <td>
                                                                     <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
                                                                     <small class="text-muted">{{ $task->device->location ?? '' }}</small>
@@ -208,7 +214,7 @@
                                                         <div class="modal-content border-0 shadow-premium rounded-5 overflow-hidden">
                                                             <div class="modal-header bg-gradient-staff text-white border-0 p-4">
                                                                 <h5 class="modal-title fw-bold">
-                                                                    <i class="bi bi-pencil-square me-2"></i>Update Task #{{ $task->id }}
+                                                                    <i class="bi bi-pencil-square me-2"></i>Update Task #{{ $adminTasks->count() - $loop->index }}
                                                                 </h5>
                                                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                                                             </div>
@@ -278,7 +284,7 @@
                                                     <tbody>
                                                         @foreach($deviceTasks as $task)
                                                             <tr>
-                                                                <td class="fw-bold text-info">#{{ $task->id }}</td>
+                                                                <td class="fw-bold text-info">#{{ $deviceTasks->count() - $loop->index }}</td>
                                                                 <td>
                                                                     <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
                                                                     <small class="text-muted">{{ $task->device->location ?? '' }}</small>

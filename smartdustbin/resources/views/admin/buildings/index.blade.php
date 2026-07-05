@@ -71,20 +71,19 @@
                                     </div>
                                 </td>
                                 <td class="text-end pe-4">
-                                    <div class="dropdown">
-                                        <button class="btn btn-action-pill" type="button" data-bs-toggle="dropdown">
-                                            Manage <i class="bi bi-caret-down-fill small ms-1"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-premium rounded-4">
-                                            <li><a class="dropdown-item py-2 fw-medium" href="{{ route('admin.buildings.edit', $building) }}"><i class="bi bi-pencil-square me-2 text-primary"></i> Edit Details</a></li>
-                                            <li><hr class="dropdown-divider opacity-50"></li>
-                                            <li>
-                                                <form action="{{ route('admin.buildings.destroy', $building) }}" method="POST" onsubmit="return confirm('Delete this building?')">
-                                                    @csrf @method('DELETE')
-                                                    <button type="submit" class="dropdown-item py-2 text-danger fw-bold"><i class="bi bi-trash3 me-2"></i> Remove</button>
-                                                </form>
-                                            </li>
-                                        </ul>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{{ route('admin.buildings.show', $building) }}" class="btn btn-action-square" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{{ route('admin.buildings.edit', $building) }}" class="btn btn-action-square" title="Edit Building">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <form action="{{ route('admin.buildings.destroy', $building) }}" method="POST" onsubmit="return confirm('Delete this building?')" class="d-inline">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="btn btn-action-square text-danger" title="Remove Building">
+                                                <i class="bi bi-trash3"></i>
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
@@ -143,20 +142,37 @@
     .dot-success { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
     .dot-secondary { background: #94a3b8; }
 
-    .btn-action-pill {
-        background: #f8fafc;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-        border-radius: 50px;
-        padding: 6px 16px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        transition: all 0.2s;
+    /* Action Buttons Redesign (Modern Square) */
+    .btn-action-square {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 1.5px solid #edf2f7;
+        border-radius: 12px;
+        color: #64748b;
+        font-size: 1.1rem;
+        transition: all 0.25s ease;
+        text-decoration: none;
     }
-    .btn-action-pill:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
-
-    .dropdown-item { transition: all 0.2s; }
-    .dropdown-item:hover { background-color: #f1f5f9; padding-left: 1.2rem; }
+    .btn-action-square:hover {
+        background: #f8fafc;
+        border-color: #3b82f6;
+        color: #3b82f6;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    }
+    .btn-action-square.text-danger {
+        color: #ef4444;
+    }
+    .btn-action-square.text-danger:hover {
+        background: #fff5f5;
+        border-color: #ef4444;
+        color: #ef4444 !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+    }
 
     .transition-all { transition: all 0.2s ease; }
 </style>

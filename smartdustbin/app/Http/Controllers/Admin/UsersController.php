@@ -54,6 +54,7 @@ class UsersController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'role' => $data['role'],
+            'status' => 'approved', // Staff added by admin should be approved immediately
             'phone_number' => $data['phone_number'] ?? null,
             'password' => Hash::make($data['password']),
         ]);

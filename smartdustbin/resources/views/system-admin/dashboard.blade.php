@@ -73,33 +73,23 @@
     
     <div class="row g-4">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-header bg-white border-0 py-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
                     <h6 class="fw-bold m-0">Global Resource Distribution</h6>
-                </div>
-                <div class="card-body p-4">
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted small fw-medium">Admin to Staff Ratio</span>
-                            <span class="fw-bold small">{{ $totalAdmins }}:{{ $totalStaff }}</span>
+                    <div class="d-flex gap-3">
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-primary rounded-circle p-1 me-1" style="width: 8px; height: 8px;"></span>
+                            <span class="text-muted tiny-font">Admins</span>
                         </div>
-                        <div class="progress rounded-pill" style="height: 8px;">
-                            @php
-                                $totalUsers = $totalAdmins + $totalStaff;
-                                $adminPercent = $totalUsers > 0 ? ($totalAdmins / $totalUsers) * 100 : 0;
-                            @endphp
-                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ $adminPercent }}%"></div>
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-success rounded-circle p-1 me-1" style="width: 8px; height: 8px;"></span>
+                            <span class="text-muted tiny-font">Staff</span>
                         </div>
                     </div>
-                    
-                    <div class="mb-0">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted small fw-medium">Task Completion Density</span>
-                            <span class="fw-bold small">{{ $totalTasks }} Total Tasks</span>
-                        </div>
-                        <div class="progress rounded-pill" style="height: 8px;">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
-                        </div>
+                </div>
+                <div class="card-body p-4 pt-1">
+                    <div style="height: 200px;">
+                        <canvas id="resourceDistributionChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -537,5 +527,88 @@
     .card-footer-btn:hover i {
         transform: translateX(4px);
     }
+    .tiny-font { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('resourceDistributionChart').getContext('2d');
+    
+    const companyNames = {!! json_encode($companies->pluck('name')) !!};
+    const adminCounts = {!! json_encode($companies->pluck('admins_count')) !!};
+    const staffCounts = {!! json_encode($companies->pluck('staff_count')) !!};
+
+    const gradientBlue = ctx.createLinearGradient(0, 0, 0, 400);
+    gradientBlue.addColorStop(0, 'rgba(13, 110, 253, 0.4)');
+    gradientBlue.addColorStop(1, 'rgba(13, 110, 253, 0)');
+
+    const gradientGreen = ctx.createLinearGradient(0, 0, 0, 400);
+    gradientGreen.addColorStop(0, 'rgba(25, 135, 84, 0.4)');
+    gradientGreen.addColorStop(1, 'rgba(25, 135, 84, 0)');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: companyNames,
+            datasets: [
+                {
+                    label: 'Admins',
+                    data: adminCounts,
+                    backgroundColor: '#0d6efd',
+                    borderRadius: 6,
+                    borderWidth: 0,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.5
+                },
+                {
+                    label: 'Staff',
+                    data: staffCounts,
+                    backgroundColor: '#198754',
+                    borderRadius: 6,
+                    borderWidth: 0,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.5
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    padding: 12,
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    titleFont: { size: 13, weight: 'bold' },
+                    bodyFont: { size: 12 },
+                    cornerRadius: 12,
+                    displayColors: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { 
+                        color: '#f1f5f9',
+                        drawBorder: false
+                    },
+                    ticks: { 
+                        font: { size: 10, weight: '600' },
+                        color: '#64748b',
+                        stepSize: 1
+                    }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { 
+                        font: { size: 10, weight: '600' },
+                        color: '#475569'
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
 @endsection

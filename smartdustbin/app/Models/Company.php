@@ -30,4 +30,9 @@ class Company extends Model
     {
         return $this->hasMany(Device::class);
     }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }

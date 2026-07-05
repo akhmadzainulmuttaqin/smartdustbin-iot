@@ -63,7 +63,8 @@ class SystemAdminController extends Controller
             'users as staff_count' => function ($query) {
                 $query->where('role', 'staff');
             },
-            'devices as devices_count'
+            'devices as devices_count',
+            'tasks as tasks_count'
         ])->get();
 
         return view('system-admin.dashboard', compact(

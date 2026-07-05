@@ -118,20 +118,19 @@
                                     </div>
                                 </td>
                                 <td class="text-end pe-4">
-                                    <div class="dropdown">
-                                        <button class="btn btn-action-pill" type="button" data-bs-toggle="dropdown">
-                                            Manage <i class="bi bi-caret-down-fill small ms-1"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-premium rounded-4">
-                                            <li><a class="dropdown-item py-2 fw-medium" href="{{ route('admin.devices.edit', $device) }}"><i class="bi bi-sliders me-2 text-primary"></i> Configure</a></li>
-                                            <li><hr class="dropdown-divider opacity-50"></li>
-                                            <li>
-                                                <form action="{{ route('admin.devices.destroy', $device) }}" method="POST" onsubmit="return confirm('Disconnect and delete this bin?')">
-                                                    @csrf @method('DELETE')
-                                                    <button type="submit" class="dropdown-item py-2 text-danger fw-bold"><i class="bi bi-trash3 me-2"></i> Unregister</button>
-                                                </form>
-                                            </li>
-                                        </ul>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{{ route('admin.devices.show', $device) }}" class="btn btn-action-square" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{{ route('admin.devices.edit', $device) }}" class="btn btn-action-square" title="Edit Device">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <form action="{{ route('admin.devices.destroy', $device) }}" method="POST" onsubmit="return confirm('Disconnect and delete this bin?')" class="d-inline">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="btn btn-action-square text-danger" title="Unregister Device">
+                                                <i class="bi bi-trash3"></i>
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
@@ -222,21 +221,32 @@
         100% { transform: scale(0.95); opacity: 1; }
     }
 
-    /* Action Button */
-    .btn-action-pill {
+    /* Action Buttons Redesign */
+    .btn-action-square {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         background: #f8fafc;
-        color: #475569;
         border: 1px solid #e2e8f0;
-        border-radius: 50px;
-        padding: 6px 16px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        transition: all 0.2s;
+        border-radius: 12px;
+        color: #475569;
+        font-size: 1.1rem;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    .btn-action-pill:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
-
-    .dropdown-item { transition: all 0.2s; }
-    .dropdown-item:hover { background-color: #f1f5f9; padding-left: 1.2rem; }
+    .btn-action-square:hover {
+        background: #fff;
+        border-color: #3b82f6;
+        color: #3b82f6;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(59, 130, 246, 0.15);
+    }
+    .btn-action-square.text-danger:hover {
+        border-color: #ef4444;
+        color: #ef4444 !important;
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.15);
+    }
 
     .transition-all { transition: all 0.2s ease; }
 </style>

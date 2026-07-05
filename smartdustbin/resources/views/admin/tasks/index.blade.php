@@ -89,7 +89,7 @@
                             @forelse($tasks as $task)
                             <tr class="transition-all">
                                 <td class="ps-4">
-                                    <span class="badge bg-light text-primary border border-primary-subtle fw-bold rounded-3 py-1 px-2">#{{ $task->id }}</span>
+                                    <span class="badge bg-light text-primary border border-primary-subtle fw-bold rounded-3 py-1 px-2">#{{ $tasks->total() - (($tasks->currentPage() - 1) * $tasks->perPage() + $loop->index) }}</span>
                                 </td>
                                 <td>
                                     <div class="fw-bold text-dark">{{ $task->title }}</div>
@@ -150,20 +150,19 @@
                                     @endif
                                 </td>
                                 <td class="text-end pe-4">
-                                    <div class="dropdown">
-                                        <button class="btn btn-action-pill-icon" data-bs-toggle="dropdown">
-                                            <i class="bi bi-three-dots"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-premium rounded-4">
-                                            <li><a class="dropdown-item py-2 fw-medium" href="{{ route('admin.tasks.edit', $task) }}"><i class="bi bi-pencil-square me-2 text-primary"></i> Modify Task</a></li>
-                                            <li><hr class="dropdown-divider opacity-50"></li>
-                                            <li>
-                                                <form action="{{ route('admin.tasks.destroy', $task) }}" method="POST" onsubmit="return confirm('Abort and delete this maintenance assignment?')">
-                                                    @csrf @method('DELETE')
-                                                    <button type="submit" class="dropdown-item py-2 text-danger fw-bold"><i class="bi bi-trash3 me-2"></i> Delete</button>
-                                                </form>
-                                            </li>
-                                        </ul>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{{ route('admin.tasks.show', $task) }}" class="btn btn-action-square" title="View Progress">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{{ route('admin.tasks.edit', $task) }}" class="btn btn-action-square" title="Modify Task">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <form action="{{ route('admin.tasks.destroy', $task) }}" method="POST" onsubmit="return confirm('Abort and delete this maintenance assignment?')" class="d-inline">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="btn btn-action-square text-danger" title="Delete Task">
+                                                <i class="bi bi-trash3"></i>
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
@@ -205,7 +204,7 @@
                                 <i class="bi bi-check-circle-fill fs-4"></i>
                             </div>
                             <div>
-                                <h5 class="modal-title fw-bold">Job Verification #{{ $task->id }}</h5>
+                                <h5 class="modal-title fw-bold">Job Verification #{{ $tasks->total() - (($tasks->currentPage() - 1) * $tasks->perPage() + $loop->index) }}</h5>
                                 <small class="text-white-50 text-uppercase fw-bold urban-badge">{{ $task->status }} assignment</small>
                             </div>
                         </div>
@@ -340,17 +339,37 @@
     }
     .bg-gradient-staff { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
 
-    /* Action Icons */
-    .btn-action-pill-icon {
-        width: 32px; height: 32px;
-        background: #f8fafc;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        display: flex; align-items: center; justify-content: center;
-        transition: all 0.2s;
+    /* Action Buttons Redesign (Modern Square) */
+    .btn-action-square {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 1.5px solid #edf2f7;
+        border-radius: 10px;
+        color: #64748b;
+        font-size: 1.1rem;
+        transition: all 0.25s ease;
+        text-decoration: none;
     }
-    .btn-action-pill-icon:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .btn-action-square:hover {
+        background: #f8fafc;
+        border-color: #3b82f6;
+        color: #3b82f6;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    }
+    .btn-action-square.text-danger {
+        color: #ef4444;
+    }
+    .btn-action-square.text-danger:hover {
+        background: #fff5f5;
+        border-color: #ef4444;
+        color: #ef4444 !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+    }
 
     /* Modal Decor */
     .proof-wrapper { position: relative; }

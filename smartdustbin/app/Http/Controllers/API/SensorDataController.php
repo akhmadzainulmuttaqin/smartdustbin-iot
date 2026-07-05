@@ -154,19 +154,23 @@ class SensorDataController extends Controller
     private function createDeviceTask(Device $device)
     {
         try {
-            // Get all staff members (remove status check since users table doesn't have status)
-            $staffMembers = User::where('role', 'staff')->get();
+            // Get staff members belonging to the same company as the device
+            $staffMembers = User::where('role', 'staff')
+                ->where('company_id', $device->company_id)
+                ->get();
 
-            // Create a task for each staff member if no pending/in_progress task exists
+            // Create a task for each staff member in this company if no active device task exists for them
             foreach ($staffMembers as $staff) {
                 // Check if there's already an active device task for this staff from this device
+                // We use withoutGlobalScopes if needed, but since we are not logged in here, 
+                // the TenantScope doesn't apply anyway, allowing us to check all tasks.
                 $existingTask = Task::where('assigned_to', $staff->id)
                     ->where('device_id', $device->id)
                     ->where('task_source', 'device')
                     ->whereIn('status', ['pending', 'in_progress'])
                     ->exists();
 
-                // Only create if no active task exists
+                // Only create if no active task exists for this staff member
                 if (!$existingTask) {
                     Task::create([
                         'title' => "Empty {$device->name} - Capacity at {$device->capacity}%",
@@ -175,12 +179,13 @@ class SensorDataController extends Controller
                         'assigned_to' => $staff->id,
                         'status' => 'pending',
                         'task_source' => 'device',
+                        'company_id' => $device->company_id, // Ensure company_id is preserved
                     ]);
                 }
             }
         } catch (\Exception $e) {
             // Log the error but don't fail the sensor data response
-            \Log::error('Error creating device tasks: ' . $e->getMessage());
+            \Log::error('Error creating device tasks for device ' . $device->id . ': ' . $e->getMessage());
         }
     }
 }
