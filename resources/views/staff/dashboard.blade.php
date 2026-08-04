@@ -333,18 +333,6 @@
                                 </div>
                             </div>
 
-                            <div class="p-4 bg-white bg-opacity-10 rounded-4 mb-4 border border-white border-opacity-10">
-                                <h6 class="fw-bold mb-3 d-flex align-items-center">
-                                    <i class="bi bi-shield-check me-2 text-warning"></i>Performance
-                                </h6>
-                                <div class="mb-2 d-flex justify-content-between">
-                                    <span class="small opacity-75">Efficiency</span>
-                                    <span class="small fw-bold">92%</span>
-                                </div>
-                                <div class="progress rounded-pill bg-white bg-opacity-20" style="height: 6px;">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 92%"></div>
-                                </div>
-                            </div>
 
                             <div class="mt-auto">
                                 <a href="{{ route('staff.report') }}" class="btn btn-warning w-100 rounded-pill py-3 fw-bold shadow-lg">
