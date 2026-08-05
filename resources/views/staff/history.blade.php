@@ -140,7 +140,23 @@
                                                         </div>
                                                         <div>
                                                             <div class="fw-bold text-dark small">{{ $task->device->name ?? 'System Unit' }}</div>
-                                                            <small class="text-muted" style="font-size: 0.65rem;"><i class="bi bi-geo-alt me-1"></i>{{ $task->device->location ?? 'Global' }}</small>
+                                                            <div class="text-muted small mt-1">
+                                                                <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                                                                    <i class="bi bi-geo-alt text-primary" style="font-size: 0.75rem;"></i>
+                                                                    <span style="font-size: 0.68rem;">{{ $task->device->location ?? 'Global' }}</span>
+                                                                    @if($task->device && $task->device->floor)
+                                                                        <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.55rem;">{{ $task->device->floor }}</span>
+                                                                    @endif
+                                                                </div>
+                                                                @if($task->device)
+                                                                    @php
+                                                                        $building = \App\Models\Building::where('name', $task->device->location)->where('floor', $task->device->floor)->first();
+                                                                    @endphp
+                                                                    @if($building && $building->description)
+                                                                        <small class="d-block text-muted mt-0.5" style="font-size: 0.68rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
+                                                                    @endif
+                                                                @endif
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </td>

@@ -115,7 +115,21 @@
                                     <div class="d-flex justify-content-between align-items-start mb-3">
                                         <div>
                                             <h6 class="fw-bold text-dark m-0">{{ $device->name }}</h6>
-                                            <small class="text-muted"><i class="bi bi-geo-alt me-1 text-primary"></i>{{ $device->location ?? 'Global' }}</small>
+                                            <div class="text-muted small mt-1">
+                                                <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                                                    <i class="bi bi-geo-alt-fill text-primary"></i>
+                                                    <span>{{ $device->location ?? 'Global' }}</span>
+                                                    @if($device->floor)
+                                                        <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $device->floor }}</span>
+                                                    @endif
+                                                </div>
+                                                @php
+                                                    $building = \App\Models\Building::where('name', $device->location)->where('floor', $device->floor)->first();
+                                                @endphp
+                                                @if($building && $building->description)
+                                                    <small class="d-block text-muted mt-1" style="font-size: 0.72rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
+                                                @endif
+                                            </div>
                                         </div>
                                         <span class="badge {{ $device->status === 'active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} rounded-pill px-3 py-1 urban-badge">
                                             {{ strtoupper($device->status) }}

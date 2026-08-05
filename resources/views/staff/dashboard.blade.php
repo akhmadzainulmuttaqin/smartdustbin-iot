@@ -185,10 +185,25 @@
                                                         @foreach($adminTasks as $task)
                                                             <tr>
                                                                 <td class="fw-bold text-primary">#{{ $adminTasks->count() - $loop->index }}</td>
-                                                                <td>
-                                                                    <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
-                                                                    <small class="text-muted">{{ $task->device->location ?? '' }}</small>
-                                                                </td>
+                                                                 <td>
+                                                                     <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
+                                                                     <div class="text-muted small mt-1">
+                                                                         <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                                                                             <span class="fw-semibold text-secondary">{{ $task->device->location ?? 'Global' }}</span>
+                                                                             @if($task->device && $task->device->floor)
+                                                                                 <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $task->device->floor }}</span>
+                                                                             @endif
+                                                                         </div>
+                                                                         @if($task->device)
+                                                                             @php
+                                                                                 $building = \App\Models\Building::where('name', $task->device->location)->where('floor', $task->device->floor)->first();
+                                                                             @endphp
+                                                                             @if($building && $building->description)
+                                                                                 <small class="d-block text-muted-50 mt-1" style="font-size: 0.70rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
+                                                                             @endif
+                                                                         @endif
+                                                                     </div>
+                                                                 </td>
                                                                 <td>
                                                                     @php
                                                                         $statusClass = $task->status === 'pending' ? 'bg-danger text-white' : ($task->status === 'in_progress' ? 'bg-warning text-dark' : 'bg-success text-white');
@@ -285,10 +300,25 @@
                                                         @foreach($deviceTasks as $task)
                                                             <tr>
                                                                 <td class="fw-bold text-info">#{{ $deviceTasks->count() - $loop->index }}</td>
-                                                                <td>
-                                                                    <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
-                                                                    <small class="text-muted">{{ $task->device->location ?? '' }}</small>
-                                                                </td>
+                                                                 <td>
+                                                                     <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
+                                                                     <div class="text-muted small mt-1">
+                                                                         <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                                                                             <span class="fw-semibold text-secondary">{{ $task->device->location ?? 'Global' }}</span>
+                                                                             @if($task->device && $task->device->floor)
+                                                                                 <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $task->device->floor }}</span>
+                                                                             @endif
+                                                                         </div>
+                                                                         @if($task->device)
+                                                                             @php
+                                                                                 $building = \App\Models\Building::where('name', $task->device->location)->where('floor', $task->device->floor)->first();
+                                                                             @endphp
+                                                                             @if($building && $building->description)
+                                                                                 <small class="d-block text-muted-50 mt-1" style="font-size: 0.70rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
+                                                                             @endif
+                                                                         @endif
+                                                                     </div>
+                                                                 </td>
                                                                 <td>
                                                                     <span class="badge bg-danger rounded-pill border-0 px-3 py-1 urban-badge">FULL BIN</span>
                                                                 </td>
@@ -333,18 +363,6 @@
                                 </div>
                             </div>
 
-                            <div class="p-4 bg-white bg-opacity-10 rounded-4 mb-4 border border-white border-opacity-10">
-                                <h6 class="fw-bold mb-3 d-flex align-items-center">
-                                    <i class="bi bi-shield-check me-2 text-warning"></i>Performance
-                                </h6>
-                                <div class="mb-2 d-flex justify-content-between">
-                                    <span class="small opacity-75">Efficiency</span>
-                                    <span class="small fw-bold">92%</span>
-                                </div>
-                                <div class="progress rounded-pill bg-white bg-opacity-20" style="height: 6px;">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 92%"></div>
-                                </div>
-                            </div>
 
                             <div class="mt-auto">
                                 <a href="{{ route('staff.report') }}" class="btn btn-warning w-100 rounded-pill py-3 fw-bold shadow-lg">
@@ -378,7 +396,21 @@
                                     </div>
                                     
                                     <h6 class="fw-bold text-dark mb-1 text-truncate">{{ $device->name }}</h6>
-                                    <p class="text-muted small mb-4"><i class="bi bi-geo-alt me-1 text-primary"></i>{{ $device->location }}</p>
+                                    <div class="text-muted small mb-3">
+                                        <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                                            <i class="bi bi-geo-alt text-primary"></i>
+                                            <span>{{ $device->location }}</span>
+                                            @if($device->floor)
+                                                <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $device->floor }}</span>
+                                            @endif
+                                        </div>
+                                        @php
+                                            $building = \App\Models\Building::where('name', $device->location)->where('floor', $device->floor)->first();
+                                        @endphp
+                                        @if($building && $building->description)
+                                            <small class="d-block text-muted mt-1" style="font-size: 0.72rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
+                                        @endif
+                                    </div>
 
                                     <div class="capacity-gauge mb-4">
                                         @php

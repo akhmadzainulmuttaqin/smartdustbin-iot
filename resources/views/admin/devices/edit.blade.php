@@ -91,6 +91,7 @@
                                         <option value="legacy" 
                                                 data-name="{{ $device->location }}" 
                                                 data-floor="{{ $device->floor }}" 
+                                                data-description=""
                                                 selected>
                                             ⚠️ {{ $device->location }} (Floor: {{ $device->floor }}) [Unregistered]
                                         </option>
@@ -99,8 +100,9 @@
                                         <option value="{{ $building->id }}" 
                                                 data-name="{{ $building->name }}" 
                                                 data-floor="{{ $building->floor }}"
+                                                data-description="{{ $building->description ?? '' }}"
                                                 {{ (old('location', $device->location) == $building->name && old('floor', $device->floor) == $building->floor) ? 'selected' : '' }}>
-                                            {{ $building->name }} (Floor: {{ $building->floor }})
+                                            {{ $building->name }} (Floor: {{ $building->floor }}{{ $building->description ? ' - ' . $building->description : '' }})
                                         </option>
                                     @endforeach
                                 </select>
@@ -173,11 +175,13 @@ document.addEventListener('DOMContentLoaded', function() {
         if (selectedOption && !selectedOption.disabled && selectedOption.value !== "") {
             const name = selectedOption.getAttribute('data-name');
             const floor = selectedOption.getAttribute('data-floor');
+            const description = selectedOption.getAttribute('data-description');
             
             hiddenLocation.value = name;
             hiddenFloor.value = floor;
             
-            previewDetails.innerHTML = `<span class="fw-bold text-primary">${name}</span> <span class="text-muted mx-2">&bull;</span> <span class="badge bg-primary text-white px-3 py-1 rounded-pill small fw-bold">${floor}</span>`;
+            let descHtml = description ? ` <span class="text-muted mx-2">&bull;</span> <span class="text-muted small">${description}</span>` : '';
+            previewDetails.innerHTML = `<span class="fw-bold text-primary">${name}</span> <span class="text-muted mx-2">&bull;</span> <span class="badge bg-primary text-white px-3 py-1 rounded-pill small fw-bold">${floor}</span>${descHtml}`;
             selectionPreview.classList.remove('d-none');
         } else {
             selectionPreview.classList.add('d-none');
