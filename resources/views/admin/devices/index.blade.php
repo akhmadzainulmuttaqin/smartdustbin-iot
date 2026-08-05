@@ -82,7 +82,21 @@
                                     <div class="text-dark fw-medium">
                                         <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $device->location ?? 'Global' }}
                                     </div>
-                                    <small class="text-muted small">Zone Sector A-1</small>
+                                    <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
+                                        @if($device->floor)
+                                            <span class="badge bg-light text-secondary border px-2 py-0.5 rounded-pill" style="font-size: 0.65rem; font-weight: 600;">{{ $device->floor }}</span>
+                                        @endif
+                                        @php
+                                            $building = \App\Models\Building::where('name', $device->location)->where('floor', $device->floor)->first();
+                                        @endphp
+                                        @if($building && $building->description)
+                                            <small class="text-muted text-truncate" style="max-width: 180px; font-size: 0.72rem;" title="{{ $building->description }}">
+                                                {{ $building->description }}
+                                            </small>
+                                        @else
+                                            <small class="text-muted small italic" style="font-size: 0.72rem; opacity: 0.6;">No description</small>
+                                        @endif
+                                    </div>
                                 </td>
                                 <td style="min-width: 180px;">
                                     @php

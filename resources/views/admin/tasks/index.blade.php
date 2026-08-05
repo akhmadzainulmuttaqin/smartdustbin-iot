@@ -105,7 +105,12 @@
                                         </div>
                                         <div>
                                             <div class="fw-bold text-dark small">{{ $task->device->name ?? 'N/A' }}</div>
-                                            <small class="text-muted" style="font-size: 0.65rem;">{{ $task->device->location ?? 'Global' }}</small>
+                                            <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                                                <small class="text-muted" style="font-size: 0.65rem;">{{ $task->device->location ?? 'Global' }}</small>
+                                                @if($task->device && $task->device->floor)
+                                                    <span class="badge bg-light text-secondary border px-1.5 py-0.25 rounded-pill" style="font-size: 0.55rem; font-weight: 600;">{{ $task->device->floor }}</span>
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
                                 </td>

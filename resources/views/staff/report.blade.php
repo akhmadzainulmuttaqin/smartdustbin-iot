@@ -116,7 +116,15 @@
                                                 <select name="device_id" id="device_id" class="form-select modern-control" required>
                                                     <option value="" disabled selected>Choose a device...</option>
                                                     @foreach($devices as $device)
-                                                        <option value="{{ $device->id }}">{{ $device->name }} ({{ $device->serial_number }}) - {{ $device->location }}</option>
+                                                        @php
+                                                            $building = \App\Models\Building::where('name', $device->location)->where('floor', $device->floor)->first();
+                                                            $locDesc = [];
+                                                            if ($device->location) $locDesc[] = $device->location;
+                                                            if ($device->floor) $locDesc[] = 'Floor: ' . $device->floor;
+                                                            if ($building && $building->description) $locDesc[] = $building->description;
+                                                            $locationStr = implode(' - ', $locDesc) ?: 'Global';
+                                                        @endphp
+                                                        <option value="{{ $device->id }}">{{ $device->name }} ({{ $device->serial_number }}) - {{ $locationStr }}</option>
                                                     @endforeach
                                                 </select>
                                                 <label for="device_id" class="text-muted"><i class="bi bi-cpu me-2"></i>Device ID</label>
