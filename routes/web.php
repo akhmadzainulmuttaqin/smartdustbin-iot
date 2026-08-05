@@ -70,6 +70,11 @@ Route::middleware(['auth', 'role:admin', 'approved'])->prefix('admin')->group(fu
     // Analytics
     Route::get('analytics/export', [AnalyticsController::class, 'exportAnalytics'])->name('admin.analytics.export');
     Route::get('analytics', [AnalyticsController::class, 'index'])->name('admin.analytics.index');
+    Route::get('analytics/capacity-by-area', [AnalyticsController::class, 'getCapacityByArea'])->name('admin.analytics.capacity-by-area');
+    Route::get('analytics/filling-speed', [AnalyticsController::class, 'getFillingSpeedByArea'])->name('admin.analytics.filling-speed');
+    Route::get('analytics/waste-report-summary', [AnalyticsController::class, 'getWasteReportSummary'])->name('admin.analytics.waste-report-summary');
+    Route::get('analytics/device-analytics', [AnalyticsController::class, 'getDeviceAnalytics'])->name('admin.analytics.device-analytics');
+    Route::get('analytics/filling-trend', [AnalyticsController::class, 'getFillingTrend'])->name('admin.analytics.filling-trend');
 
     // History
     Route::prefix('history')->group(function () {
