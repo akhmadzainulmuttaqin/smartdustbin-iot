@@ -44,8 +44,34 @@ class DustbinFullNotification extends Notification implements ShouldQueue
      */
     public function toTelegram(object $notifiable): string
     {
+        $floor = $this->device->floor ?? null;
+        $buildingDesc = null;
+
+        if ($this->device->location) {
+            $building = \App\Models\Building::where('name', $this->device->location)
+                ->when($floor, function ($q) use ($floor) {
+                    $q->where('floor', $floor);
+                })
+                ->first();
+            if ($building) {
+                $buildingDesc = $building->description;
+                if (!$floor && $building->floor) {
+                    $floor = $building->floor;
+                }
+            }
+        }
+
+        $locationText = "📍 *Location:* {$this->device->location}";
+        if ($floor) {
+            $locationText .= "\n🏢 *Floor:* {$floor}";
+        }
+        if ($buildingDesc) {
+            $locationText .= "\nℹ️ *Location Details:* {$buildingDesc}";
+        }
+
         return "⚠️ *Dustbin Full Alert*\n\n" .
-               "The dustbin *{$this->device->name}* at *{$this->device->location}* has reached *{$this->device->capacity}%* capacity.\n\n" .
+               "The dustbin *{$this->device->name}* has reached *{$this->device->capacity}%* capacity.\n\n" .
+               $locationText . "\n\n" .
                "Please clear it soon to avoid overflow.";
     }
 
@@ -54,15 +80,41 @@ class DustbinFullNotification extends Notification implements ShouldQueue
      */
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        $floor = $this->device->floor ?? null;
+        $buildingDesc = null;
+
+        if ($this->device->location) {
+            $building = \App\Models\Building::where('name', $this->device->location)
+                ->when($floor, function ($q) use ($floor) {
+                    $q->where('floor', $floor);
+                })
+                ->first();
+            if ($building) {
+                $buildingDesc = $building->description;
+                if (!$floor && $building->floor) {
+                    $floor = $building->floor;
+                }
+            }
+        }
+
+        $mail = (new MailMessage)
             ->subject('⚠️ Dustbin Full Alert - Action Required')
             ->greeting('Hello ' . $notifiable->name . ',')
-            ->line('The dustbin **' . $this->device->name . '** at **' . $this->device->location . '** has reached ' . $this->device->capacity . '% capacity.')
+            ->line('The dustbin **' . $this->device->name . '** has reached ' . $this->device->capacity . '% capacity.')
             ->line('Please arrange for immediate clearance to prevent overflow.')
             ->action('View Device Details', url('/staff/dashboard'))
             ->line('Device Status:')
             ->line('• Name: ' . $this->device->name)
-            ->line('• Location: ' . $this->device->location)
+            ->line('• Location: ' . $this->device->location);
+
+        if ($floor) {
+            $mail->line('• Floor: ' . $floor);
+        }
+        if ($buildingDesc) {
+            $mail->line('• Location Details: ' . $buildingDesc);
+        }
+
+        return $mail
             ->line('• Capacity: ' . $this->device->capacity . '%')
             ->line('• Status: ' . ucfirst($this->device->status))
             ->line('Thank you for maintaining our waste management system.')

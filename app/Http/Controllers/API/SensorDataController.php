@@ -160,10 +160,15 @@ class SensorDataController extends Controller
                 ->get();
 
             // Create a task for each staff member in this company if no active device task exists for them
+            $floorStr = $device->floor ? " (Floor: {$device->floor})" : "";
+            $building = \App\Models\Building::where('name', $device->location)
+                ->when($device->floor, function ($q) use ($device) {
+                    $q->where('floor', $device->floor);
+                })->first();
+            $descStr = ($building && $building->description) ? " [Details: {$building->description}]" : "";
+
             foreach ($staffMembers as $staff) {
                 // Check if there's already an active device task for this staff from this device
-                // We use withoutGlobalScopes if needed, but since we are not logged in here, 
-                // the TenantScope doesn't apply anyway, allowing us to check all tasks.
                 $existingTask = Task::where('assigned_to', $staff->id)
                     ->where('device_id', $device->id)
                     ->where('task_source', 'device')
@@ -174,7 +179,8 @@ class SensorDataController extends Controller
                 if (!$existingTask) {
                     Task::create([
                         'title' => "Empty {$device->name} - Capacity at {$device->capacity}%",
-                        'description' => "The dustbin '{$device->name}' at {$device->location} has reached {$device->capacity}% capacity. Please empty it as soon as possible.",
+                        'description' => "The dustbin '{$device->name}' at {$device->location}{$floorStr} has reached {$device->capacity}% capacity. Please empty it as soon as possible.{$descStr}",
+                        'location' => $device->location . ($device->floor ? ' - ' . $device->floor : ''),
                         'device_id' => $device->id,
                         'assigned_to' => $staff->id,
                         'status' => 'pending',
