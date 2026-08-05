@@ -46,7 +46,7 @@
                                 @foreach($buildings as $building)
                                     @php
                                         $locationValue = $building->name . ($building->floor ? ' - ' . $building->floor : '');
-                                        $displayValue = $building->name . ($building->floor ? ' (Floor ' . $building->floor . ')' : '');
+                                        $displayValue = $building->name . ($building->floor ? ' (Floor ' . $building->floor . ')' : '') . ($building->description ? ' - ' . $building->description : '');
                                     @endphp
                                     <option value="{{ $locationValue }}" {{ old('location', $task->location) == $locationValue ? 'selected' : '' }}>
                                         {{ $displayValue }}

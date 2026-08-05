@@ -57,8 +57,12 @@
                             <select name="location" class="form-select bg-transparent border-0 shadow-none py-3">
                                 <option value="">Select Registered Location</option>
                                 @foreach($buildings as $building)
-                                    <option value="{{ $building->name }} {{ $building->floor ? '- ' . $building->floor : '' }}" {{ old('location') == ($building->name . ($building->floor ? ' - ' . $building->floor : '')) ? 'selected' : '' }}>
-                                        {{ $building->name }} {{ $building->floor ? '(Floor ' . $building->floor . ')' : '' }}
+                                    @php
+                                        $locationValue = $building->name . ($building->floor ? ' - ' . $building->floor : '');
+                                        $displayValue = $building->name . ($building->floor ? ' (Floor ' . $building->floor . ')' : '') . ($building->description ? ' - ' . $building->description : '');
+                                    @endphp
+                                    <option value="{{ $locationValue }}" {{ old('location') == $locationValue ? 'selected' : '' }}>
+                                        {{ $displayValue }}
                                     </option>
                                 @endforeach
                             </select>
