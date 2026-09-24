@@ -52,7 +52,7 @@
 
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label fw-bold small text-uppercase text-muted">Service Date</label>
+                                <label class="form-label fw-bold small text-uppercase text-muted">Date</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-0"><i class="bi bi-calendar-event"></i></span>
                                     <input type="date" name="date" class="form-control form-control-lg bg-light border-0 fs-6 shadow-none" 
@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold small text-uppercase text-muted">Service Time</label>
+                                <label class="form-label fw-bold small text-uppercase text-muted">Time</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-0"><i class="bi bi-clock"></i></span>
                                     <input type="time" name="time" class="form-control form-control-lg bg-light border-0 fs-6 shadow-none" 

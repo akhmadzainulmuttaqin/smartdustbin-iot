@@ -5,7 +5,7 @@
     <div class="row align-items-center mb-4">
         <div class="col-md-6">
             <h2 class="fw-bold text-dark m-0">Cleaning Schedules</h2>
-            <p class="text-muted small mb-0">Monitor and plan routine bin maintenance</p>
+            <p class="text-muted small mb-0">Plan bin cleaning tasks and check their progress.</p>
         </div>
         <div class="col-md-6 text-md-end mt-3 mt-md-0">
             <a href="{{ route('admin.schedules.create') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">

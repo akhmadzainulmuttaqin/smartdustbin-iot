@@ -3,21 +3,21 @@
 @section('admin_content')
 <div class="p-0">
     <!-- Premium Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-4 animate__animated animate__fadeIn">
+    <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-4 animate__animated animate__fadeIn">
         <div>
             <span class="badge bg-success-subtle text-success mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
-                <i class="bi bi-clipboard-check me-1"></i> WORK AUDIT
+                <i class="bi bi-clipboard-check me-1"></i> WORK HISTORY
             </span>
             <h2 class="fw-bold text-dark m-0">Collection Records</h2>
-            <p class="text-muted small mb-0">Detailed timeline of waste collection cycles and maintenance tasks executed by staff.</p>
+            <p class="text-muted small mb-0">View completed bin collections and staff tasks.</p>
         </div>
         <a href="{{ route('admin.history.index') }}" class="btn btn-light border rounded-pill px-4 py-2 fw-bold shadow-sm transition-all">
-            <i class="bi bi-arrow-left me-2"></i>Back to Archive
+            <i class="bi bi-arrow-left me-2"></i>Back to History
         </a>
     </div>
 
     <!-- Overview Stats -->
-    <div class="row g-4 mb-4">
+    <div class="row g-4 mb-4 statistics-grid statistics-grid--2">
         <div class="col-md-6">
             <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                 <div class="d-flex align-items-center">
@@ -25,7 +25,7 @@
                         <i class="bi bi-check2-all"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">TOTAL COMPLETIONS</p>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">COMPLETED RECORDS</p>
                         <h4 class="fw-bold text-white mb-0">{{ $completedTasksCount }} Records</h4>
                     </div>
                 </div>
@@ -39,8 +39,8 @@
                         <i class="bi bi-people"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">ACTIVE FIELD STAFF</p>
-                        <h4 class="fw-bold text-white mb-0">{{ $activeStaff }} Personnel</h4>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">ACTIVE STAFF</p>
+                        <h4 class="fw-bold text-white mb-0">{{ $activeStaff }} Staff</h4>
                     </div>
                 </div>
                 <div class="overlay-icon"><i class="bi bi-person-badge"></i></div>
@@ -53,11 +53,11 @@
         <div class="card-body p-4">
             <form method="GET" class="row g-3 align-items-end">
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">TARGET UNIT</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">DEVICE</label>
                     <div class="input-group-premium">
                         <i class="bi bi-trash3 input-icon"></i>
                         <select name="device_id" class="form-control-premium">
-                            <option value="">All Hardware Fleet</option>
+                            <option value="">All Devices</option>
                             @foreach($devices as $device)
                                 <option value="{{ $device->id }}" {{ request('device_id') == $device->id ? 'selected' : '' }}>
                                     {{ $device->name }}
@@ -67,11 +67,11 @@
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">FIELD AGENT</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">STAFF MEMBER</label>
                     <div class="input-group-premium">
                         <i class="bi bi-person-vcard input-icon"></i>
                         <select name="staff_id" class="form-control-premium">
-                            <option value="">All Personnel</option>
+                            <option value="">All Staff</option>
                             @foreach($staff as $member)
                                 <option value="{{ $member->id }}" {{ request('staff_id') == $member->id ? 'selected' : '' }}>
                                     {{ $member->name }}
@@ -81,7 +81,7 @@
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">ARCHIVE DATE</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">DATE</label>
                     <div class="input-group-premium">
                         <i class="bi bi-calendar-event input-icon"></i>
                         <input type="date" name="date" class="form-control-premium" value="{{ request('date') }}">
@@ -89,7 +89,7 @@
                 </div>
                 <div class="col-md-3 d-flex gap-2">
                     <button type="submit" class="btn btn-primary rounded-pill px-4 flex-grow-1 fw-bold shadow-blue transition-all">
-                        <i class="bi bi-search me-1"></i>Apply Filter
+                        <i class="bi bi-search me-1"></i>Apply Filters
                     </button>
                     <a href="{{ route('admin.history.collection-records') }}" class="btn btn-light border rounded-pill px-3 fw-bold transition-all">
                         <i class="bi bi-arrow-counterclockwise"></i>
@@ -103,7 +103,7 @@
     <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
         <div class="card-header bg-white border-0 p-4 pb-1">
             <h5 class="fw-bold m-0 d-flex align-items-center">
-                <i class="bi bi-table text-primary me-2"></i>Staff Operational Data
+                <i class="bi bi-table text-primary me-2"></i>Staff Work Records
             </h5>
         </div>
         <div class="card-body p-0">
@@ -113,8 +113,8 @@
                         <thead class="table-light-premium">
                             <tr class="text-muted small fw-bold">
                                 <th class="ps-4">LOG TYPE</th>
-                                <th>ASSOCIATED DEVICE</th>
-                                <th>OPERATED BY</th>
+                                <th>DEVICE</th>
+                                <th>COMPLETED BY</th>
                                 <th>JOB DETAILS</th>
                                 <th>TIMESTAMP</th>
                                 <th class="text-end pe-4">STATUS</th>
@@ -176,8 +176,8 @@
             @else
                 <div class="py-5 text-center">
                     <i class="bi bi-database-exclamation display-1 text-light"></i>
-                    <h5 class="fw-bold text-dark mt-3">Archival Vacuum</h5>
-                    <p class="text-muted">No operational records match the current filter criteria.</p>
+                    <h5 class="fw-bold text-dark mt-3">No Records Found</h5>
+                    <p class="text-muted">No records match your filters. Try changing or clearing them.</p>
                 </div>
             @endif
         </div>
@@ -277,5 +277,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

@@ -4,7 +4,7 @@
 <div class="p-2">
     <div class="mb-4">
         <h3 class="fw-bold text-dark mb-1">Device Data</h3>
-        <p class="text-muted">Records distance & status of trash can from ESP32 sensor</p>
+        <p class="text-muted">View bin distance readings and fill status from the sensor.</p>
     </div>
 
     <div class="card border-0 shadow-sm rounded-4 mb-4">

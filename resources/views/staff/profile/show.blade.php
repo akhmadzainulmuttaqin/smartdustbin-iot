@@ -4,51 +4,10 @@
 <div class="container-fluid p-0">
     <div class="row g-0">
         <!-- Sidebar -->
-        <div class="col-md-3 col-lg-2 sidebar shadow-lg">
-            <div class="sidebar-header d-flex align-items-center">
-                <div class="logo-box me-2 shadow-sm">
-                    <i class="bi bi-recycle text-white"></i>
-                </div>
-                <h5 class="m-0 fw-bold text-white">Staff <span class="text-blue-accent">Panel</span></h5>
-            </div>
-
-            <nav class="nav flex-column custom-nav">
-                <div class="nav-label">Main Menu</div>
-                <a href="{{ route('staff.dashboard') }}" class="nav-link">
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                </a>
-
-                <div class="nav-label mt-4">Tasks & Operations</div>
-                <a href="{{ route('staff.dashboard') }}#assigned-tasks" class="nav-link">
-                    <i class="bi bi-clipboard-check-fill"></i> Assigned Tasks
-                </a>
-
-                <a href="{{ route('staff.report') }}" class="nav-link">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Report Problem
-                </a>
-
-                <a href="{{ route('staff.history') }}" class="nav-link">
-                    <i class="bi bi-clock-history"></i> History
-                </a>
-
-                <div class="sidebar-footer mt-auto">
-                    <hr class="mx-3 border-secondary opacity-25">
-                    <a href="{{ route('staff.profile') }}" class="nav-link {{ request()->routeIs('staff.profile*') ? 'active' : '' }}">
-                        <i class="bi bi-person-circle"></i> My Profile
-                    </a>
-                    <a href="{{ route('logout') }}" class="nav-link text-danger logout-btn" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </nav>
-        </div>
-
-        <!-- Main Content -->
+        @include('partials.workspace-sidebar')
         <div class="col-md-9 col-lg-10 content-area">
             <!-- Header Section -->
-            <div class="d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
+            <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
                 <div class="animate__animated animate__fadeInLeft">
                     <h2 class="fw-bold text-dark m-0">My Profile</h2>
                     <p class="text-muted small mb-0">Manage your personal information and account settings</p>
@@ -98,7 +57,7 @@
                                             <i class="bi bi-patch-check-fill me-1"></i> VERIFIED STAFF
                                         </span>
                                     </div>
-                                    <p class="text-muted"><i class="bi bi-shield-check me-2 text-primary"></i>System Operations Executive</p>
+                                    <p class="text-muted"><i class="bi bi-shield-check me-2 text-primary"></i>Staff Member</p>
                                     
                                     <div class="row g-4 mt-3">
                                         <div class="col-md-6 mb-3">
@@ -119,7 +78,7 @@
                                                     <div class="icon-box-mini bg-info-subtle text-info me-3">
                                                         <i class="bi bi-phone-fill"></i>
                                                     </div>
-                                                    <span class="fw-bold text-dark">{{ $user->phone_number ?? $user->phone ?? 'Not Registered' }}</span>
+                                                    <span class="fw-bold text-dark">{{ $user->phone_number ?? $user->phone_number ?? $user->phone ?? 'Not provided' }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -166,7 +125,7 @@
                         <div class="mt-4 p-4 text-center animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
                             <div class="d-inline-flex align-items-center px-4 py-2 bg-white border rounded-pill shadow-sm">
                                 <i class="bi bi-info-circle-fill text-muted me-2"></i>
-                                <span class="text-muted small">To change security credentials, please contact the <strong>System Administrator</strong>.</span>
+                                <span class="text-muted small">For help with account access, contact the <strong>Super Admin</strong>.</span>
                             </div>
                         </div>
                     </div>
@@ -240,5 +199,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

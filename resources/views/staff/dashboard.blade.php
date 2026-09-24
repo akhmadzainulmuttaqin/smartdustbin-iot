@@ -4,72 +4,10 @@
 <div class="container-fluid p-0">
     <div class="row g-0">
         <!-- Sidebar remains similar for consistency with Admin/Report panels -->
-        <div class="col-md-3 col-lg-2 sidebar shadow-lg">
-            <div class="sidebar-header d-flex align-items-center">
-                <div class="logo-box me-2 shadow-sm">
-                    <i class="bi bi-recycle text-white"></i>
-                </div>
-                <h5 class="m-0 fw-bold text-white">Staff <span class="text-blue-accent">Panel</span></h5>
-            </div>
-
-            <nav class="nav flex-column custom-nav">
-                <div class="nav-label">Main Menu</div>
-                <a href="{{ route('staff.dashboard') }}" class="nav-link {{ request()->routeIs('staff.dashboard') ? 'active' : '' }}">
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                </a>
-
-                <div class="nav-label mt-4">Tasks & Operations</div>
-                <a href="#assigned-tasks" class="nav-link">
-                    <i class="bi bi-clipboard-check-fill"></i> Assigned Tasks
-                </a>
-
-                <a href="{{ route('staff.report') }}" class="nav-link">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Report Problem
-                </a>
-
-                <a href="{{ route('staff.history') }}" class="nav-link {{ request()->routeIs('staff.history') ? 'active' : '' }}">
-                    <i class="bi bi-clock-history"></i> History
-                </a>
-
-                <div class="sidebar-footer mt-auto">
-                    <hr class="mx-3 border-secondary opacity-25">
-                    <a href="{{ route('staff.profile') }}" class="nav-link {{ request()->routeIs('staff.profile') ? 'active' : '' }}">
-                        <i class="bi bi-person-circle"></i> My Profile
-                    </a>
-                    <a href="{{ route('logout') }}" class="nav-link text-danger logout-btn" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </nav>
-        </div>
-
+        @include('partials.workspace-sidebar')
         <div class="col-md-9 col-lg-10 content-area">
-            <!-- New Premium Header Banner -->
-            <div class="header-banner">
-                <div class="overlay p-5 d-flex align-items-center">
-                    <div class="container-fluid">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <span class="badge bg-primary text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
-                                    <i class="bi bi-activity me-1"></i> OPERATIONAL DASHBOARD
-                                </span>
-                                <h1 class="display-5 fw-bold text-white mb-2">Staff Dashboard</h1>
-                                <p class="text-white-50 fs-5 mb-0">Welcome back, <span class="text-white fw-bold">{{ auth()->user()->name }}</span>. Here's your shift overview.</p>
-                            </div>
-                            <div class="col-md-4 text-md-end mt-4 mt-md-0">
-                                <div class="glass-clock p-3 rounded-4 d-inline-block shadow-sm">
-                                    <h4 class="text-white mb-1 fw-bold" id="liveTime">00:00:00</h4>
-                                    <p class="text-white-50 small mb-0">{{ date('l, d M Y') }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container-fluid px-4 pb-5" style="margin-top: -60px;">
+<div class="staff-dashboard-heading"><div class="overview-heading"><div><span class="eyebrow">YOUR DAILY WORKSPACE</span><h1>Staff Dashboard<span>.</span></h1><p>Hi {{ auth()->user()->name }}, let's make today a little cleaner.</p></div><a href="{{ route('staff.report') }}" class="btn btn-outline-primary"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i> Report a problem</a></div><section class="overview-banner compact-banner"><div><span class="banner-kicker">READY FOR YOUR NEXT TASK</span><h2>Every task makes<br>a difference.</h2><p>View your tasks and check bin status here.</p><a href="#assigned-tasks">View my tasks <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div><div class="shift-time"><span>YOUR SHIFT OVERVIEW</span><strong id="liveTime">{{ now()->format('H:i:s') }}</strong><small>{{ now()->format('l, d M Y') }}</small></div></section></div>
+            <div class="container-fluid px-4 pb-5" >
                 @if(session('success'))
                     <div class="alert alert-success border-0 shadow-lg rounded-4 mb-4 p-4 animate__animated animate__fadeIn">
                         <div class="d-flex align-items-center">
@@ -85,7 +23,7 @@
                 @endif
 
                 <!-- Stats Cards Section -->
-                <div class="row g-4 mb-5">
+                <div class="row g-4 mb-5 statistics-grid statistics-grid--4">
                     <div class="col-md-3">
                         <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                             <div class="d-flex justify-content-between align-items-start">
@@ -95,7 +33,7 @@
                                 </div>
                                 <div class="glass-icon"><i class="bi bi-trash3"></i></div>
                             </div>
-                            <div class="mt-3 small text-white-50">Deployed across floors</div>
+                            <div class="mt-3 small text-white-50">Registered devices</div>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -107,7 +45,7 @@
                                 </div>
                                 <div class="glass-icon"><i class="bi bi-wifi"></i></div>
                             </div>
-                            <div class="mt-3 small text-white-50">{{ $totalDevices > 0 ? number_format(($activeDevices/$totalDevices)*100, 1) : 0 }}% network uptime</div>
+                            <div class="mt-3 small text-white-50">{{ $totalDevices > 0 ? number_format(($activeDevices/$totalDevices)*100, 1) : 0 }}% active devices</div>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -119,7 +57,7 @@
                                 </div>
                                 <div class="glass-icon"><i class="bi bi-exclamation-diamond"></i></div>
                             </div>
-                            <div class="mt-3 small text-black-50">Bins requiring attention</div>
+                            <div class="mt-3 small text-black-50">Bins that need emptying</div>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -141,7 +79,7 @@
                     <div class="col-lg-8">
                         <div id="assigned-tasks" class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white h-100">
                             <div class="card-header bg-white border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
-                                <h5 class="fw-bold m-0"><i class="bi bi-list-task me-2 text-primary"></i>Assigned Operations</h5>
+                                <h5 class="fw-bold m-0"><i class="bi bi-list-task me-2 text-primary"></i>My Tasks</h5>
                                 <div class="d-flex gap-2">
                                     <span class="badge bg-light text-dark border rounded-pill px-3">Total: {{ $assignedTasks->count() }}</span>
                                 </div>
@@ -175,7 +113,7 @@
                                                 <table class="table table-hover align-middle border-0">
                                                     <thead class="table-light">
                                                         <tr class="text-muted small fw-bold">
-                                                            <th>SHIFT ID</th>
+                                                            <th>TASK ID</th>
                                                             <th>DEVICE LOCATION</th>
                                                             <th>STATUS</th>
                                                             <th class="text-end">ACTION</th>
@@ -186,10 +124,14 @@
                                                             <tr>
                                                                 <td class="fw-bold text-primary">#{{ $adminTasks->count() - $loop->index }}</td>
                                                                  <td>
-                                                                     <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
+                                                                     <div class="fw-semibold">{{ $task->title }}</div>
+                                                                     @if($task->description)
+                                                                         <div class="small text-muted">{{ $task->description }}</div>
+                                                                     @endif
+                                                                     <div class="small mt-1">{{ $task->device->name ?? $task->location ?? 'No device assigned' }}</div>
                                                                      <div class="text-muted small mt-1">
                                                                          <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                                                             <span class="fw-semibold text-secondary">{{ $task->device->location ?? 'Global' }}</span>
+                                                                             <span class="fw-semibold text-secondary">{{ $task->device->location ?? 'No location set' }}</span>
                                                                              @if($task->device && $task->device->floor)
                                                                                  <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $task->device->floor }}</span>
                                                                              @endif
@@ -237,7 +179,7 @@
                                                                 @csrf
                                                                 <div class="modal-body p-4">
                                                                     <div class="mb-4">
-                                                                        <label class="form-label fw-bold text-dark small">OPERATIONAL STATUS</label>
+                                                                        <label class="form-label fw-bold text-dark small">TASK STATUS</label>
                                                                         <select name="status" class="form-select modern-control rounded-4 shadow-none">
                                                                             <option value="pending" {{ $task->status === 'pending' ? 'selected' : '' }}>Pending</option>
                                                                             <option value="in_progress" {{ $task->status === 'in_progress' ? 'selected' : '' }}>In Progress</option>
@@ -253,7 +195,7 @@
                                                                              onclick="document.getElementById('proof_image{{ $task->id }}').click()"
                                                                              style="cursor: pointer;">
                                                                             <i class="bi bi-cloud-arrow-up display-6 text-primary mb-2 d-block"></i>
-                                                                            <p class="mb-1 fw-medium small">Click to upload work proof</p>
+                                                                            <p class="mb-1 fw-medium small">Click to upload a completion photo</p>
                                                                             <input type="file" name="proof_image" id="proof_image{{ $task->id }}" class="d-none" accept="image/*" onchange="previewTaskProof(this, {{ $task->id }})">
                                                                             
                                                                             <div id="taskProofPreviewContainer{{ $task->id }}" class="mt-2 {{ $task->proof_image ? '' : 'd-none' }}">
@@ -278,7 +220,7 @@
                                         @else
                                             <div class="text-center py-5">
                                                 <img src="https://cdni.iconscout.com/illustration/premium/thumb/no-data-found-8867280-7225211.png" style="height: 120px; opacity: 0.5;">
-                                                <p class="text-muted mt-3">All clear! No pending admin tasks.</p>
+                                                <p class="text-muted mt-3">No pending tasks from your admin.</p>
                                             </div>
                                         @endif
                                     </div>
@@ -304,7 +246,7 @@
                                                                      <div class="fw-semibold">{{ $task->device->name ?? 'N/A' }}</div>
                                                                      <div class="text-muted small mt-1">
                                                                          <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                                                             <span class="fw-semibold text-secondary">{{ $task->device->location ?? 'Global' }}</span>
+                                                                             <span class="fw-semibold text-secondary">{{ $task->device->location ?? 'No location set' }}</span>
                                                                              @if($task->device && $task->device->floor)
                                                                                  <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $task->device->floor }}</span>
                                                                              @endif
@@ -340,7 +282,7 @@
                                         @else
                                             <div class="text-center py-5">
                                                 <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-box-4811123-4008137.png" style="height: 120px; opacity: 0.5;">
-                                                <p class="text-muted mt-3">Smart network is healthy. No sensor alerts.</p>
+                                                <p class="text-muted mt-3">No bin alerts right now.</p>
                                             </div>
                                         @endif
                                     </div>
@@ -373,67 +315,7 @@
                     </div>
                 </div>
 
-                <!-- Bin Status Grid -->
-                <div class="d-flex justify-content-between align-items-center mb-4 px-2">
-                    <h5 class="fw-bold m-0 text-dark"><i class="bi bi-broadcast-pin me-2 text-primary"></i>Live Sensor Grid</h5>
-                    <div class="d-flex align-items-center text-muted small">
-                        <span class="pulsating-dot me-2"></span> Real-time monitoring
-                    </div>
-                </div>
-
-                <div class="row g-4 pb-5">
-                    @foreach($devices as $device)
-                        <div class="col-md-4 col-xl-3">
-                            <div class="card bin-modern rounded-5 border-0 shadow-premium overflow-hidden h-100 animate__animated animate__zoomIn">
-                                <div class="card-body p-4">
-                                    <div class="d-flex justify-content-between align-items-center mb-4">
-                                        <div class="bg-light rounded-circle p-2 icon-box">
-                                            <i class="bi bi-trash text-primary fs-4"></i>
-                                        </div>
-                                        <span class="badge {{ $device->status === 'active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} rounded-pill border-0 px-3 py-2 small fw-bold urban-badge">
-                                            {{ strtoupper($device->status) }}
-                                        </span>
-                                    </div>
-                                    
-                                    <h6 class="fw-bold text-dark mb-1 text-truncate">{{ $device->name }}</h6>
-                                    <div class="text-muted small mb-3">
-                                        <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                            <i class="bi bi-geo-alt text-primary"></i>
-                                            <span>{{ $device->location }}</span>
-                                            @if($device->floor)
-                                                <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $device->floor }}</span>
-                                            @endif
-                                        </div>
-                                        @php
-                                            $building = \App\Models\Building::where('name', $device->location)->where('floor', $device->floor)->first();
-                                        @endphp
-                                        @if($building && $building->description)
-                                            <small class="d-block text-muted mt-1" style="font-size: 0.72rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
-                                        @endif
-                                    </div>
-
-                                    <div class="capacity-gauge mb-4">
-                                        @php
-                                            $capacity = $device->capacity;
-                                            $gaugeColor = $capacity >= 80 ? '#ef4444' : ($capacity >= 50 ? '#f59e0b' : '#3b82f6');
-                                        @endphp
-                                        <div class="gauge-ring" style="--percent: {{ $capacity }}; --color: {{ $gaugeColor }};">
-                                            <div class="gauge-inner">
-                                                <h4 class="fw-bold mb-0 {{ $capacity >= 80 ? 'text-danger' : 'text-dark' }}">{{ round($capacity) }}%</h4>
-                                                <small class="text-muted" style="font-size: 0.6rem;">FULL</small>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-light">
-                                        <small class="text-muted small"><i class="bi bi-clock-history me-1"></i>{{ $device->updated_at->diffForHumans(null, true) }}</small>
-                                        <button class="btn btn-sm btn-light border rounded-pill px-3 fw-bold" style="font-size: 0.7rem;">DETAILS</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+                @include('partials.device-monitor')
             </div>
         </div>
     </div>
@@ -586,55 +468,7 @@
         }
     }
 
-    // Live Bin Update Logic Integration
-    document.addEventListener('DOMContentLoaded', function() {
-        function updateAllGauges() {
-            fetch('/api/sensor/devices/live')
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success && data.data) {
-                        data.data.forEach(device => {
-                            const cards = document.querySelectorAll('.bin-modern');
-                            cards.forEach(card => {
-                                if (card.querySelector('h6').textContent.trim() === device.name) {
-                                    // Update Gauge
-                                    const gauge = card.querySelector('.gauge-ring');
-                                    const h4 = card.querySelector('h4');
-                                    const percent = Math.round(device.capacity);
-                                    const color = percent >= 80 ? '#ef4444' : (percent >= 50 ? '#f59e0b' : '#3b82f6');
-                                    
-                                    gauge.style.setProperty('--percent', percent);
-                                    gauge.style.setProperty('--color', color);
-                                    h4.textContent = percent + '%';
-                                    h4.classList.toggle('text-danger', percent >= 80);
-
-                                    // Update Status Badge
-                                    const badge = card.querySelector('.urban-badge');
-                                    badge.textContent = device.status.toUpperCase();
-                                    
-                                    // Reset classes
-                                    badge.className = 'badge rounded-pill border-0 px-3 py-2 small fw-bold urban-badge';
-                                    if (device.status === 'active') {
-                                        badge.classList.add('bg-success-subtle', 'text-success');
-                                    } else if (device.status === 'maintenance') {
-                                        badge.classList.add('bg-warning-subtle', 'text-warning');
-                                    } else {
-                                        badge.classList.add('bg-secondary-subtle', 'text-secondary');
-                                    }
-
-                                    // Update Timestamp
-                                    const timeSmall = card.querySelector('.bi-clock-history').parentElement;
-                                    timeSmall.innerHTML = `<i class="bi bi-clock-history me-1"></i>${device.last_seen}`;
-                                }
-                            });
-                        });
-                    }
-                });
-        }
-        setInterval(updateAllGauges, 2000);
-    });
 </script>
 
 <!-- ANIMATE CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

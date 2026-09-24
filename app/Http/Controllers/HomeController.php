@@ -27,8 +27,8 @@ class HomeController extends Controller
             return redirect()->route('company-setup');
         }
 
-        if (auth()->user()->role === 'system_admin') {
-            return redirect()->route('system-admin.dashboard');
+        if (auth()->user()->role === 'super_admin') {
+            return redirect()->route('super-admin.dashboard');
         } elseif (auth()->user()->role === 'admin') {
             return redirect()->route('admin.dashboard');
         } elseif (auth()->user()->role === 'staff') {

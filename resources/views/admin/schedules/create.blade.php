@@ -7,7 +7,7 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h2 class="fw-bold text-dark m-0">Create New Schedule</h2>
-                    <p class="text-muted small">Plan a new cleaning routine for the smart bin system.</p>
+                    <p class="text-muted small">Choose a bin, date and staff member for a cleaning task.</p>
                 </div>
                 <a href="{{ route('admin.schedules.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
                     <i class="bi bi-x-lg"></i>
@@ -38,7 +38,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-0 text-primary"><i class="bi bi-trash3"></i></span>
                                     <select name="device_id" class="form-select border-0 bg-light py-2 shadow-none" required>
-                                        <option value="">Select Bin Unit</option>
+                                        <option value="">Select Bin</option>
                                         @foreach($devices as $device)
                                             <option value="{{ $device->id }}" {{ old('device_id') == $device->id ? 'selected' : '' }}>
                                                 {{ $device->name }}
@@ -48,7 +48,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold text-muted small text-uppercase mb-2">Assign To Staff</label>
+                                <label class="form-label fw-bold text-muted small text-uppercase mb-2">Assign to Staff</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-0 text-primary"><i class="bi bi-person-badge"></i></span>
                                     <select name="assigned_to" class="form-select border-0 bg-light py-2 shadow-none">

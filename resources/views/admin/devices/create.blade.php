@@ -8,8 +8,8 @@
                 <div class="bg-primary-subtle d-inline-block p-3 rounded-circle mb-3">
                     <i class="bi bi-plus-lg fs-3 text-primary"></i>
                 </div>
-                <h2 class="fw-bold text-dark">Register New Bin</h2>
-                <p class="text-muted">Fill in the technical details to connect a new smart dustbin to the cloud.</p>
+                <h2 class="fw-bold text-dark">Add Smart Bin</h2>
+                <p class="text-muted">Enter the device details and choose where the bin is located.</p>
             </div>
 
             @if($errors->any())
@@ -28,7 +28,7 @@
                         @csrf
 
                         <div class="mb-4">
-                            <label class="form-label small fw-bold text-muted text-uppercase">Device Display Name</label>
+                            <label class="form-label small fw-bold text-muted text-uppercase">Device Name</label>
                             <div class="input-group bg-light rounded-3 px-2">
                                 <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-tag"></i></span>
                                 <input type="text" name="name" class="form-control bg-transparent border-0 py-2 shadow-none" 
@@ -37,7 +37,7 @@
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label small fw-bold text-muted text-uppercase">Serial Number / Mac Address</label>
+                            <label class="form-label small fw-bold text-muted text-uppercase">Serial Number / MAC Address</label>
                             <div class="input-group bg-light rounded-3 px-2">
                                 <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-hash"></i></span>
                                 <input type="text" name="serial_number" class="form-control bg-transparent border-0 py-2 shadow-none" 
@@ -48,19 +48,19 @@
                         @if($buildings->isEmpty())
                             <div class="mb-4 p-4 rounded-4 bg-warning-subtle border border-warning text-center animate__animated animate__pulse">
                                 <i class="bi bi-exclamation-triangle-fill text-warning fs-1 mb-2 d-block"></i>
-                                <h6 class="fw-bold text-dark">No Registered Areas Found</h6>
-                                <p class="text-muted small mb-3">You must register at least one mall area before you can add a new device.</p>
+                                <h6 class="fw-bold text-dark">No Areas Added Yet</h6>
+                                <p class="text-muted small mb-3">Add a mall area before adding a device.</p>
                                 <a href="{{ route('admin.buildings.create') }}" class="btn btn-warning btn-sm rounded-pill px-4 fw-bold shadow-sm">
-                                    <i class="bi bi-plus-circle me-1"></i>Register First Area
+                                    <i class="bi bi-plus-circle me-1"></i>Add First Area
                                 </a>
                             </div>
                         @else
                             <div class="mb-4">
-                                <label class="form-label small fw-bold text-muted text-uppercase">Deployment Area & Floor</label>
+                                <label class="form-label small fw-bold text-muted text-uppercase">Area & Floor</label>
                                 <div class="input-group bg-light rounded-3 px-2">
                                     <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-geo-alt-fill"></i></span>
                                     <select id="building_select" class="form-select bg-transparent border-0 py-2 shadow-none fw-bold" required>
-                                        <option value="" disabled selected>-- Select Registered Mall Area --</option>
+                                        <option value="" disabled selected>-- Select Area --</option>
                                         @foreach($buildings as $building)
                                             <option value="{{ $building->id }}" 
                                                     data-name="{{ $building->name }}" 
@@ -82,7 +82,7 @@
                                             <i class="bi bi-pin-map-fill"></i>
                                         </div>
                                         <div>
-                                            <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">Selected Deployment Placement</div>
+                                            <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">Selected Location</div>
                                             <div class="fw-bold text-dark fs-6" id="preview_details">Food Court &bull; Level 2</div>
                                         </div>
                                     </div>
@@ -91,7 +91,7 @@
                         @endif
 
                         <div class="mb-5">
-                            <label class="form-label small fw-bold text-muted text-uppercase">Initial Operational Status</label>
+                            <label class="form-label small fw-bold text-muted text-uppercase">Device Status</label>
                             <select name="status" class="form-select bg-light border-0 py-3 shadow-none fw-bold">
                                 <option value="active" class="text-success">🟢 Active / Connected</option>
                                 <option value="inactive" class="text-secondary">⚪ Inactive / Standby</option>
@@ -101,10 +101,10 @@
 
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary py-3 rounded-pill fw-bold shadow-sm">
-                                <i class="bi bi-cloud-upload-fill me-2"></i>Register Device
+                                <i class="bi bi-cloud-upload-fill me-2"></i>Add Device
                             </button>
                             <a href="{{ route('admin.devices.index') }}" class="btn btn-link text-muted text-decoration-none small">
-                                Cancel & Return to Inventory
+                                Back to Devices
                             </a>
                         </div>
                     </form>

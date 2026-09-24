@@ -16,7 +16,7 @@ class AnalyticsController extends Controller
 
     public function __construct(AnalyticsService $analyticsService)
     {
-        $this->middleware(['auth', 'role:admin|system_admin']);
+        $this->middleware(['auth', 'role:admin|super_admin']);
         $this->analyticsService = $analyticsService;
     }
 
@@ -38,7 +38,8 @@ class AnalyticsController extends Controller
 
     public function getFillingSpeedByArea(Request $request)
     {
-        $days = $request->get('days', 7);
+        $request->validate(['days' => 'sometimes|integer|min:1|max:365', 'area' => 'nullable|string|max:255']);
+        $days = (int) $request->get('days', 7);
         $area = $request->get('area');
 
         return response()->json(
@@ -48,7 +49,8 @@ class AnalyticsController extends Controller
 
     public function getCapacityByArea(Request $request)
     {
-        $days = $request->get('days', 7);
+        $request->validate(['days' => 'sometimes|integer|min:1|max:365', 'area' => 'nullable|string|max:255']);
+        $days = (int) $request->get('days', 7);
 
         return response()->json(
             $this->analyticsService->getCapacityByArea($days)
@@ -57,7 +59,8 @@ class AnalyticsController extends Controller
 
     public function getWasteReportSummary(Request $request)
     {
-        $days = $request->get('days', 7);
+        $request->validate(['days' => 'sometimes|integer|min:1|max:365', 'area' => 'nullable|string|max:255']);
+        $days = (int) $request->get('days', 7);
 
         return response()->json(
             $this->analyticsService->getWasteReportSummary($days)
@@ -66,7 +69,8 @@ class AnalyticsController extends Controller
 
     public function getDeviceAnalytics(Request $request)
     {
-        $days = $request->get('days', 7);
+        $request->validate(['days' => 'sometimes|integer|min:1|max:365', 'area' => 'nullable|string|max:255']);
+        $days = (int) $request->get('days', 7);
         $area = $request->get('area');
 
         return response()->json(
@@ -76,7 +80,8 @@ class AnalyticsController extends Controller
 
     public function getFillingTrend(Request $request)
     {
-        $days = $request->get('days', 7);
+        $request->validate(['days' => 'sometimes|integer|min:1|max:365', 'area' => 'nullable|string|max:255']);
+        $days = (int) $request->get('days', 7);
         $area = $request->get('area');
 
         return response()->json(
@@ -86,6 +91,11 @@ class AnalyticsController extends Controller
 
     public function exportAnalytics(Request $request)
     {
+        $request->validate([
+            'start_date' => 'nullable|date_format:Y-m-d',
+            'end_date' => ['nullable', 'date_format:Y-m-d', ...($request->filled('start_date') ? ['after_or_equal:start_date'] : [])],
+            'area' => 'nullable|string|max:255',
+        ]);
         $startDate = $request->get('start_date');
         $endDate = $request->get('end_date');
         $area = $request->get('area');
@@ -109,10 +119,10 @@ class AnalyticsController extends Controller
         // Calculate summary stats
         $stats = [
             'total_reports' => $reports->count(),
-            'avg_capacity' => round($reports->avg('capacity_level'), 1),
-            'max_capacity' => round($reports->max('capacity_level'), 1),
-            'avg_fill_speed' => round($reports->avg('fill_speed'), 2),
-            'max_fill_speed' => round($reports->max('fill_speed'), 2),
+            'avg_capacity' => round($reports->avg('capacity_level') ?? 0, 1),
+            'max_capacity' => round($reports->max('capacity_level') ?? 0, 1),
+            'avg_fill_speed' => round($reports->avg('fill_speed') ?? 0, 2),
+            'max_fill_speed' => round($reports->max('fill_speed') ?? 0, 2),
             'most_active_area' => $reports->groupBy('area')->map->count()->sortDesc()->keys()->first() ?? 'N/A',
         ];
 

@@ -3,13 +3,13 @@
 @section('admin_content')
 <div class="container-fluid p-0">
     <!-- Header Section -->
-    <div class="row g-0 mb-4 px-4 pt-2">
+    <div class="workspace-page-heading row g-0 mb-4 px-4 pt-2">
         <div class="col-md-7">
             <span class="badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm animate__animated animate__fadeInDown">
-                <i class="bi bi-clipboard-check-fill me-1"></i> OPERATIONS FLEET
+                <i class="bi bi-clipboard-check-fill me-1"></i> TASKS
             </span>
             <h2 class="fw-bold text-dark m-0 animate__animated animate__fadeInLeft">Task Management</h2>
-            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Manage and monitor all maintenance assignments and clearing schedules.</p>
+            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Assign tasks and check their progress.</p>
         </div>
         <div class="col-md-5 text-md-end mt-3 mt-md-0 d-flex align-items-center justify-content-md-end">
             <a href="{{ route('admin.tasks.create') }}" class="btn btn-primary rounded-pill px-4 py-2 shadow-blue fw-bold animate__animated animate__fadeInRight">
@@ -19,7 +19,7 @@
     </div>
 
     <!-- Quick Insights -->
-    <div class="row g-4 mb-5 px-4">
+    <div class="row g-4 mb-5 px-4 statistics-grid statistics-grid--3">
         <div class="col-md-3">
             <div class="stats-glass bg-warning-gradient animate__animated animate__fadeInUp">
                 <div class="d-flex align-items-center">
@@ -41,7 +41,7 @@
                     </div>
                     <div>
                         <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">IN PROGRESS</p>
-                        <h4 class="fw-bold text-white mb-0">{{ $tasks->where('status', 'in-progress')->count() }} Active</h4>
+                        <h4 class="fw-bold text-white mb-0">{{ $tasks->where('status', 'in_progress')->count() }} Active</h4>
                     </div>
                 </div>
             </div>
@@ -66,7 +66,7 @@
         <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
             <div class="card-header bg-white border-0 p-4 pb-2">
                 <h5 class="fw-bold m-0 d-flex align-items-center">
-                    <i class="bi bi-kanban text-primary me-2"></i>Active Assignemnts
+                    <i class="bi bi-kanban text-primary me-2"></i>Task List
                     <span class="badge bg-light text-muted rounded-pill ms-3 small fw-normal">{{ $tasks->total() }} total</span>
                 </h5>
             </div>
@@ -76,7 +76,7 @@
                         <thead class="table-light-premium">
                             <tr>
                                 <th class="ps-4">TASK ID</th>
-                                <th>ASSIGNMENT INFO</th>
+                                <th>TASK DETAILS</th>
                                 <th>DEVICE</th>
                                 <th>ASSIGNED TO</th>
                                 <th>SCHEDULED</th>
@@ -106,7 +106,7 @@
                                         <div>
                                             <div class="fw-bold text-dark small">{{ $task->device->name ?? 'N/A' }}</div>
                                             <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                                <small class="text-muted" style="font-size: 0.65rem;">{{ $task->device->location ?? 'Global' }}</small>
+                                                <small class="text-muted" style="font-size: 0.65rem;">{{ $task->device->location ?? 'No location set' }}</small>
                                                 @if($task->device && $task->device->floor)
                                                     <span class="badge bg-light text-secondary border px-1.5 py-0.25 rounded-pill" style="font-size: 0.55rem; font-weight: 600;">{{ $task->device->floor }}</span>
                                                 @endif
@@ -136,13 +136,13 @@
                                         $statusClass = match($task->status) {
                                             'completed' => 'bg-success text-white',
                                             'pending' => 'bg-warning text-dark',
-                                            'in-progress' => 'bg-info text-white',
+                                            'in_progress' => 'bg-info text-white',
                                             default => 'bg-secondary text-white'
                                         };
-                                        $pulsatingClass = ($task->status === 'pending' || $task->status === 'in-progress') ? 'animate__animated animate__pulse animate__infinite' : '';
+                                        $pulsatingClass = ($task->status === 'pending' || $task->status === 'in_progress') ? 'animate__animated animate__pulse animate__infinite' : '';
                                     @endphp
                                     <span class="badge {{ $statusClass }} rounded-pill px-3 py-1 urban-badge shadow-sm {{ $pulsatingClass }}">
-                                        {{ strtoupper(str_replace('-', ' ', $task->status)) }}
+                                        {{ strtoupper(str_replace('_', ' ', $task->status)) }}
                                     </span>
                                 </td>
                                 <td>
@@ -175,7 +175,7 @@
                             <tr>
                                 <td colspan="8" class="text-center py-5">
                                     <i class="bi bi-clipboard-x display-1 text-light opacity-50"></i>
-                                    <p class="text-muted mt-3 fw-bold">No tasks found in the network system.</p>
+                                    <p class="text-muted mt-3 fw-bold">No tasks have been added yet.</p>
                                     <a href="{{ route('admin.tasks.create') }}" class="btn btn-primary rounded-pill px-5 py-2 shadow-blue">
                                         <i class="bi bi-plus-lg me-1"></i>ASSIGN FIRST TASK
                                     </a>
@@ -218,11 +218,11 @@
                     <div class="modal-body p-4">
                         <div class="row g-4">
                             <div class="col-md-7">
-                                <label class="small fw-bold text-muted mb-3 uppercase tracking-wider">VISUAL PROOF</label>
+                                <label class="small fw-bold text-muted mb-3 uppercase tracking-wider">COMPLETION PHOTO</label>
                                 <div class="proof-wrapper rounded-4 overflow-hidden border shadow-sm" style="cursor: zoom-in;" data-bs-toggle="modal" data-bs-target="#fullscreenProofModal{{ $task->id }}">
                                     <img src="{{ asset('storage/' . $task->proof_image) }}" class="img-fluid" alt="Job Proof">
                                     <div class="proof-overlay">
-                                        <span class="badge bg-white text-dark rounded-pill px-3 py-2 fw-bold urban-badge">CLICK TO EXPAND</span>
+                                        <span class="badge bg-white text-dark rounded-pill px-3 py-2 fw-bold urban-badge">VIEW FULL PHOTO</span>
                                     </div>
                                 </div>
                             </div>
@@ -237,7 +237,7 @@
                                     </div>
 
                                     <div class="mb-4">
-                                        <label class="small fw-bold text-muted mb-1 d-block uppercase tracking-wider">DEVICE SOURCE</label>
+                                        <label class="small fw-bold text-muted mb-1 d-block uppercase tracking-wider">DEVICE</label>
                                         <div class="d-flex align-items-center p-2 bg-white rounded-3 shadow-sm border">
                                             <i class="bi bi-cpu text-primary me-2"></i>
                                             <span class="fw-bold text-dark small">{{ $task->device->name ?? 'Hardware' }}</span>
@@ -245,7 +245,7 @@
                                     </div>
 
                                     <div class="mb-4">
-                                        <label class="small fw-bold text-muted mb-1 d-block uppercase tracking-wider">OPERATOR</label>
+                                        <label class="small fw-bold text-muted mb-1 d-block uppercase tracking-wider">STAFF MEMBER</label>
                                         <div class="d-flex align-items-center">
                                             <div class="staff-avatar-mini me-2 bg-gradient-staff text-white shadow-sm" style="width: 25px; height: 25px; font-size: 0.6rem;">
                                                 {{ strtoupper(substr($task->assignee->name ?? 'U', 0, 1)) }}
@@ -274,7 +274,7 @@
             <div class="modal-dialog modal-fullscreen">
                 <div class="modal-content bg-dark border-0">
                     <div class="modal-header border-0 p-4">
-                        <h5 class="modal-title text-white fw-bold"><i class="bi bi-zoom-in me-2"></i>Full Proof View</h5>
+                        <h5 class="modal-title text-white fw-bold"><i class="bi bi-zoom-in me-2"></i>Completion Photo</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body d-flex align-items-center justify-content-center p-0">
@@ -392,5 +392,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

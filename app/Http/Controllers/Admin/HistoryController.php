@@ -63,7 +63,7 @@ class HistoryController extends Controller
                 'weight' => $record->waste_weight,
                 'date' => $record->cleared_at,
                 'time' => $record->cleared_at,
-                'details' => $record->notes ?? 'Standard clearance operation.',
+                'details' => $record->notes ?? 'Bin emptied.',
                 'notes' => $record->notes,
                 'original' => $record
             ]);

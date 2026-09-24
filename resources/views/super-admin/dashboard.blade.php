@@ -1,117 +1,18 @@
-@extends('layouts.system-admin')
-
+@extends('layouts.super-admin')
+@section('title', 'Overview | SmartDustbin')
 @section('system_content')
-<div class="row g-4">
-    <!-- Stats Cards -->
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="stats-icon bg-primary-soft text-primary">
-                        <i class="bi bi-person-badge-fill"></i>
-                    </div>
-                    @if($pendingAdmins > 0)
-                        <span class="badge bg-warning text-dark rounded-pill">
-                            {{ $pendingAdmins }} Pending
-                        </span>
-                    @endif
-                </div>
-                <h3 class="fw-bold mb-1">{{ $totalAdmins }}</h3>
-                <p class="text-muted mb-0 fw-medium">Total Administrators</p>
-            </div>
-            <button type="button" class="btn w-100 bg-primary py-2 px-4 d-flex justify-content-between align-items-center text-start border-0 rounded-0 card-footer-btn animate-hover" data-bs-toggle="modal" data-bs-target="#adminsModal">
-                <small class="text-white fw-bold">Manage Access</small>
-                <i class="bi bi-arrow-right text-white"></i>
-            </button>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="stats-icon bg-success-soft text-success">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                </div>
-                <h3 class="fw-bold mb-1">{{ $totalStaff }}</h3>
-                <p class="text-muted mb-0 fw-medium">Total Staff Members</p>
-            </div>
-            <button type="button" class="btn w-100 bg-success py-2 px-4 d-flex justify-content-between align-items-center text-start border-0 rounded-0 card-footer-btn animate-hover" data-bs-toggle="modal" data-bs-target="#staffModal">
-                <small class="text-white fw-bold">Active Personnel</small>
-                <i class="bi bi-arrow-right text-white"></i>
-            </button>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="stats-icon bg-info-soft text-info">
-                        <i class="bi bi-cpu-fill"></i>
-                    </div>
-                </div>
-                <h3 class="fw-bold mb-1">{{ $totalDevices }}</h3>
-                <p class="text-muted mb-0 fw-medium">Connected Devices</p>
-            </div>
-            <button type="button" class="btn w-100 bg-info py-2 px-4 d-flex justify-content-between align-items-center text-start border-0 rounded-0 card-footer-btn animate-hover" data-bs-toggle="modal" data-bs-target="#devicesModal">
-                <small class="text-white fw-bold">System Assets</small>
-                <i class="bi bi-arrow-right text-white"></i>
-            </button>
-        </div>
-    </div>
+<div class="overview-heading"><div><span class="eyebrow">YOUR WORKSPACE AT A GLANCE</span><h1>System overview<span>.</span></h1><p>Welcome back, {{ auth()->user()->name }}. Here's what's happening across your spaces.</p></div><a href="{{ route('super-admin.admins.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i> Add administrator</a></div>
+<section class="overview-banner"><div><span class="banner-kicker"><span></span> CONNECTED OPERATIONS</span><h2>A clearer view.<br>A cleaner tomorrow.</h2><p>People, places and devices. Working better together.</p><a href="{{ route('super-admin.admins.index') }}">Manage your administrators <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div><div class="banner-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center"><i class="bi bi-recycle"></i></div><span class="orbit-node node-one"><i class="bi bi-buildings"></i></span><span class="orbit-node node-two"><i class="bi bi-cpu"></i></span><span class="orbit-node node-three"><i class="bi bi-people"></i></span><span class="orbit-caption">A CONNECTED ECOSYSTEM</span></div></section>
+<div class="metric-grid">
+    @foreach([['Administrators', $totalAdmins, 'person-badge', 'adminsModal', 'Manage system access', 'mint'], ['Team members', $totalStaff, 'people', 'staffModal', 'Across registered companies', 'blue'], ['Registered devices', $totalDevices, 'cpu', 'devicesModal', 'Explore your device network', 'peach'], ['Organizations', $companies->count(), 'buildings', null, 'Companies with administrators', 'lilac']] as [$label, $value, $icon, $target, $caption, $color])
+    <article class="metric-card"><div class="metric-top"><span>{{ $label }}</span><span class="metric-icon {{ $color }}"><i class="bi bi-{{ $icon }}" aria-hidden="true"></i></span></div><strong>{{ number_format($value) }}</strong><div class="metric-foot">@if($target)<button type="button" data-bs-toggle="modal" data-bs-target="#{{ $target }}">{{ $caption }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>@else<span>{{ $caption }}</span>@endif</div></article>
+    @endforeach
 </div>
-
-<div class="mt-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h5 class="fw-bold m-0">System Activity Overview</h5>
-        <button class="btn btn-sm btn-outline-primary rounded-pill px-3">
-            <i class="bi bi-download me-1"></i> Export Report
-        </button>
-    </div>
-    
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="fw-bold m-0">Global Resource Distribution</h6>
-                    <div class="d-flex gap-3">
-                        <div class="d-flex align-items-center">
-                            <span class="badge bg-primary rounded-circle p-1 me-1" style="width: 8px; height: 8px;"></span>
-                            <span class="text-muted tiny-font">Admins</span>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <span class="badge bg-success rounded-circle p-1 me-1" style="width: 8px; height: 8px;"></span>
-                            <span class="text-muted tiny-font">Staff</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body p-4 pt-1">
-                    <div style="height: 200px;">
-                        <canvas id="resourceDistributionChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm rounded-4 bg-purple text-white">
-                <div class="card-body p-4">
-                    <h6 class="fw-bold mb-3">Quick Actions</h6>
-                    <div class="d-grid gap-2">
-                        <a href="{{ route('system-admin.admins.create') }}" class="btn btn-light text-purple fw-bold rounded-3 py-2 text-start">
-                            <i class="bi bi-plus-circle-fill me-2"></i> Register New Admin
-                        </a>
-                        <a href="{{ route('system-admin.admins.index') }}" class="btn btn-outline-light fw-bold rounded-3 py-2 text-start">
-                            <i class="bi bi-shield-lock-fill me-2"></i> Review Pending Admins
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="overview-columns">
+    <section class="surface-panel"><div class="panel-heading"><div><h2>Admins and Staff by Company</h2><p>Compare the number of admins and staff in each company.</p></div><div class="chart-legend"><span><i class="legend-dot"></i> Admins</span><span><i class="legend-dot pale"></i> Staff</span></div></div><div class="resource-chart"><canvas id="resourceDistributionChart" role="img" aria-label="Administrator and staff counts by organization"></canvas>@if($companies->isEmpty())<div class="chart-empty"><span class="empty-symbol"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span><strong>No Company Data Yet</strong><p>Company details will appear after administrators finish setup.</p><a href="{{ route('super-admin.admins.index') }}">View administrators <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>@endif</div></section>
+    <section class="surface-panel approval-panel"><div class="panel-heading"><div><h2>Needs your attention</h2><p>Administrator approvals</p></div><span class="count-pill">{{ $pendingAdmins }}</span></div><div class="approval-content">@forelse($admins->where('status', 'pending')->take(3) as $pending)<div class="approval-person"><span class="person-initial">{{ mb_substr($pending->name, 0, 1) }}</span><div><strong>{{ $pending->name }}</strong><small>{{ $pending->company->name ?? 'Company setup submitted' }}</small></div><span class="review-dot" title="Pending approval"></span></div>@empty<div class="approval-empty"><span class="approval-check"><i class="bi bi-check2" aria-hidden="true"></i></span><strong>No Pending Approvals</strong><p>New admin requests will appear here for review.</p></div>@endforelse</div><a class="panel-bottom-link" href="{{ route('super-admin.admins.index') }}">Review administrators <i class="bi bi-arrow-right" aria-hidden="true"></i></a></section>
 </div>
+<section class="surface-panel organization-panel"><div class="panel-heading"><div><h2>Your organizations</h2><p>View each company’s admins, staff, devices and tasks.</p></div><label class="table-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="Find an organization" aria-label="Find an organization" data-filter-table="organization-table"></label></div><div class="table-responsive"><table class="table mb-0" id="organization-table"><thead><tr><th>Organization</th><th>Administrators</th><th>Staff</th><th>Devices</th><th>Tasks</th></tr></thead><tbody>@forelse($companies as $company)<tr data-search-row><td><span class="organization-name"><span class="organization-avatar"><i class="bi bi-building" aria-hidden="true"></i></span><strong>{{ $company->name }}</strong></span></td><td>{{ $company->admins_count }}</td><td>{{ $company->staff_count }}</td><td>{{ $company->devices_count }}</td><td>{{ $company->tasks_count }}</td></tr>@empty<tr><td colspan="5"><div class="table-empty"><i class="bi bi-buildings" aria-hidden="true"></i><strong>No Companies Yet</strong><p>Companies appear here once they have an administrator.</p></div></td></tr>@endforelse<tr data-filter-empty hidden><td colspan="5" class="text-center py-4 text-muted">No matching organizations. Try another name.</td></tr></tbody></table></div><div class="panel-note"><span><i class="bi bi-shield-check" aria-hidden="true"></i> Super Admin access</span><span>{{ $companies->count() }} organizations</span></div></section>
 
 <!-- Admins Modal -->
 <div class="modal fade" id="adminsModal" tabindex="-1" aria-labelledby="adminsModalLabel" aria-hidden="true">
@@ -123,8 +24,8 @@
                         <i class="bi bi-person-badge-fill"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold text-dark m-0" id="adminsModalLabel">Administrator Resource Breakdown</h5>
-                        <span class="text-muted small">Overview of administrators by registered companies</span>
+                        <h5 class="modal-title fw-bold text-dark m-0" id="adminsModalLabel">Administrators by Company</h5>
+                        <span class="text-muted small">View the administrators in each company.</span>
                     </div>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -153,7 +54,7 @@
                                     <tr>
                                         <th class="border-0 text-muted small text-uppercase">Company Name</th>
                                         <th class="border-0 text-muted small text-uppercase text-center">Admin Count</th>
-                                        <th class="border-0 text-muted small text-uppercase">Status Representation</th>
+                                        <th class="border-0 text-muted small text-uppercase">Status Summary</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -226,8 +127,8 @@
             </div>
             <div class="modal-footer border-0 bg-light py-3 px-4 d-flex justify-content-between" style="border-radius: 0 0 16px 16px;">
                 <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
-                <a href="{{ route('system-admin.admins.index') }}" class="btn btn-primary rounded-pill px-4">
-                    <i class="bi bi-shield-lock-fill me-1"></i> Manage Admins Page
+                <a href="{{ route('super-admin.admins.index') }}" class="btn btn-primary rounded-pill px-4">
+                    <i class="bi bi-shield-lock-fill me-1"></i> Manage Administrators
                 </a>
             </div>
         </div>
@@ -244,8 +145,8 @@
                         <i class="bi bi-people-fill"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold text-dark m-0" id="staffModalLabel">Staff Resource Breakdown</h5>
-                        <span class="text-muted small">Overview of staff members by registered companies</span>
+                        <h5 class="modal-title fw-bold text-dark m-0" id="staffModalLabel">Staff by Company</h5>
+                        <span class="text-muted small">View the staff members in each company.</span>
                     </div>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -274,7 +175,7 @@
                                     <tr>
                                         <th class="border-0 text-muted small text-uppercase">Company Name</th>
                                         <th class="border-0 text-muted small text-uppercase text-center">Staff Count</th>
-                                        <th class="border-0 text-muted small text-uppercase">Status Representation</th>
+                                        <th class="border-0 text-muted small text-uppercase">Status Summary</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -362,8 +263,8 @@
                         <i class="bi bi-cpu-fill"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold text-dark m-0" id="devicesModalLabel">Connected Devices Breakdown</h5>
-                        <span class="text-muted small">Overview of smart dustbins by registered companies</span>
+                        <h5 class="modal-title fw-bold text-dark m-0" id="devicesModalLabel">Devices by Company</h5>
+                        <span class="text-muted small">View the devices in each company.</span>
                     </div>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -392,7 +293,7 @@
                                     <tr>
                                         <th class="border-0 text-muted small text-uppercase">Company Name</th>
                                         <th class="border-0 text-muted small text-uppercase text-center">Device Count</th>
-                                        <th class="border-0 text-muted small text-uppercase">Status Representation</th>
+                                        <th class="border-0 text-muted small text-uppercase">Status Summary</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -530,12 +431,12 @@
     .tiny-font { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('vendor/chart.js/chart.umd.min.js') }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const ctx = document.getElementById('resourceDistributionChart').getContext('2d');
     
-    const companyNames = {!! json_encode($companies->pluck('name')) !!};
+    const companyNames = {{ Illuminate\Support\Js::from($companies->pluck('name')) }};
     const adminCounts = {!! json_encode($companies->pluck('admins_count')) !!};
     const staffCounts = {!! json_encode($companies->pluck('staff_count')) !!};
 
@@ -555,7 +456,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 {
                     label: 'Admins',
                     data: adminCounts,
-                    backgroundColor: '#0d6efd',
+                    backgroundColor: '#247c65',
                     borderRadius: 6,
                     borderWidth: 0,
                     barPercentage: 0.6,
@@ -564,7 +465,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 {
                     label: 'Staff',
                     data: staffCounts,
-                    backgroundColor: '#198754',
+                    backgroundColor: '#bdddcf',
                     borderRadius: 6,
                     borderWidth: 0,
                     barPercentage: 0.6,

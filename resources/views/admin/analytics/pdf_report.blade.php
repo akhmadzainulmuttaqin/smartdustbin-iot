@@ -165,7 +165,7 @@
         <table>
             <tr>
                 <td class="label">Organization:</td>
-                <td>{{ $company->name ?? 'Global Fleet' }}</td>
+                <td>{{ $company->name ?? 'All Companies' }}</td>
                 <td class="label">Time Period:</td>
                 <td>
                     @if($startDate && $endDate)
@@ -197,7 +197,7 @@
         </div>
         <div class="stat-card">
             <span class="stat-value">{{ $stats['avg_capacity'] }}%</span>
-            <span class="stat-label">Avg. Capacity</span>
+            <span class="stat-label">Average Fill Level</span>
         </div>
         <div class="stat-card">
             <span class="stat-value">{{ $stats['most_active_area'] }}</span>
@@ -208,7 +208,7 @@
     <div class="stats-container clearfix" style="margin-top: 20px;">
         <div class="stat-card">
             <span class="stat-value">{{ $stats['max_capacity'] }}%</span>
-            <span class="stat-label">Max Capacity Detected</span>
+            <span class="stat-label">Highest Fill Level</span>
         </div>
         <div class="stat-card">
             <span class="stat-value">{{ $stats['avg_fill_speed'] }}</span>
@@ -220,14 +220,14 @@
         </div>
     </div>
 
-    <h2>Area Performance Summary</h2>
+    <h2>Summary by Area</h2>
     <table class="data-table">
         <thead>
             <tr>
                 <th>Area / Zone</th>
                 <th>Total Reports</th>
                 <th>Average Capacity</th>
-                <th>Highest Fill Speed</th>
+                <th>Fastest Fill Rate</th>
             </tr>
         </thead>
         <tbody>
@@ -248,7 +248,7 @@
 
     <div style="page-break-before: always;"></div>
     
-    <h2>Detailed Logs</h2>
+    <h2>Reading History</h2>
     <table class="data-table">
         <thead>
             <tr>
@@ -275,7 +275,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" style="text-align: center; padding: 30px;">No detailed records found for the selected period.</td>
+                    <td colspan="5" style="text-align: center; padding: 30px;">No readings found for these dates.</td>
                 </tr>
             @endforelse
         </tbody>

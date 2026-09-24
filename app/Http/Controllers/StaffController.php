@@ -9,6 +9,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class StaffController extends Controller
 {
@@ -27,7 +30,7 @@ class StaffController extends Controller
         // Get admin-assigned tasks (not completed)
         $adminTasks = Task::where('assigned_to', $user->id)
             ->where('task_source', 'admin')
-            ->whereIn('status', ['pending', 'in_progress'])
+            ->active()
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -39,7 +42,7 @@ class StaffController extends Controller
             $existingTask = Task::where('assigned_to', $user->id)
                 ->where('device_id', $device->id)
                 ->where('task_source', 'device')
-                ->whereIn('status', ['pending', 'in_progress'])
+                ->active()
                 ->exists();
             
             if (!$existingTask) {
@@ -58,7 +61,7 @@ class StaffController extends Controller
         // Get device-triggered tasks (not completed)
         $deviceTasks = Task::where('assigned_to', $user->id)
             ->where('task_source', 'device')
-            ->whereIn('status', ['pending', 'in_progress'])
+            ->active()
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -86,10 +89,20 @@ class StaffController extends Controller
     {
         $user = Auth::user();
         $schedules = Schedule::where('assigned_to', $user->id)
+            ->where('active', true)
+            ->with('device')
             ->orderBy('date', 'asc')
             ->paginate(10);
 
         return view('staff.schedules', compact('schedules'));
+    }
+
+    public function updateScheduleStatus(Request $request, Schedule $schedule)
+    {
+        abort_unless((int) $schedule->assigned_to === (int) $request->user()->id && $schedule->active, 403);
+        $data = $request->validate(['status' => 'required|in:Scheduled,In Progress,Completed']);
+        $schedule->update($data);
+        return redirect()->route('staff.schedules')->with('success', 'Schedule status updated.');
     }
 
     /**
@@ -117,6 +130,10 @@ class StaffController extends Controller
     {
         $user = Auth::user();
         
+        if ($request->has('phone') && !$request->filled('phone_number')) {
+            $request->merge(['phone_number' => $request->input('phone')]);
+        }
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
@@ -124,10 +141,6 @@ class StaffController extends Controller
             'telegram_chat_id' => 'nullable|string|max:255',
         ]);
 
-        // keep compatibility if `phone` key is submitted
-        if ($request->has('phone') && ! $request->filled('phone_number')) {
-            $data['phone_number'] = $request->input('phone');
-        }
 
         $user->update($data);
         return redirect()->route('staff.profile')->with('success', 'Profile updated successfully.');
@@ -142,7 +155,7 @@ class StaffController extends Controller
 
         // Check if task is assigned to current staff
         if ($task->assigned_to !== $user->id) {
-            return redirect()->back()->with('error', 'Unauthorized action.');
+            return redirect()->back()->with('error', 'You do not have permission to do this.');
         }
 
         $validated = $request->validate([
@@ -205,7 +218,7 @@ class StaffController extends Controller
 
         // Get completed schedules
         $completedSchedules = Schedule::where('assigned_to', $user->id)
-            ->where('status', 'completed')
+            ->whereIn('status', ['Completed', 'completed'])
             ->orderBy('date', 'desc')
             ->get();
 
@@ -226,26 +239,29 @@ class StaffController extends Controller
     public function storeReport(Request $request)
     {
         $validated = $request->validate([
-            'device_id' => 'required|exists:devices,id',
+            'device_id' => ['required', Rule::exists('devices', 'id')->where('company_id', $request->user()->company_id)],
             'problem_category' => 'required|in:Sensor,Battery,Physical,Offline',
             'evidence_image' => 'required|image|mimes:jpeg,png,jpg|max:5120',
             'staff_review' => 'required|string',
         ]);
 
+        $device = Device::findOrFail($validated['device_id']);
         $imagePath = $request->file('evidence_image')->store('maintenance-evidence', 'public');
-
-        // Update device status
-        $device = Device::find($validated['device_id']);
-        $device->update(['status' => 'maintenance']);
-
-        // Create log
-        \App\Models\MaintenanceLog::create([
-            'device_id' => $validated['device_id'],
-            'reporter_id' => Auth::id(),
-            'problem_category' => $validated['problem_category'],
-            'description' => $validated['staff_review'],
-            'evidence_image_path' => $imagePath,
-        ]);
+        try {
+            DB::transaction(function () use ($device, $validated, $imagePath) {
+                $device->update(['status' => 'maintenance']);
+                \App\Models\MaintenanceLog::create([
+                    'device_id' => $validated['device_id'],
+                    'reporter_id' => Auth::id(),
+                    'problem_category' => $validated['problem_category'],
+                    'description' => $validated['staff_review'],
+                    'evidence_image_path' => $imagePath,
+                ]);
+            });
+        } catch (\Throwable $exception) {
+            Storage::disk('public')->delete($imagePath);
+            throw $exception;
+        }
 
         return redirect()->route('staff.report')->with('success', 'Report submitted successfully. Device status updated to Maintenance.');
     }

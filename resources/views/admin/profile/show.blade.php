@@ -3,13 +3,13 @@
 @section('admin_content')
 <div class="p-0">
     <!-- Profile Header -->
-    <div class="d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
+    <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
         <div>
             <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
                 <i class="bi bi-person-circle me-1"></i> ACCOUNT INFORMATION
             </span>
             <h2 class="fw-bold text-dark m-0">Admin Profile</h2>
-            <p class="text-muted small mb-0">Manage your personal credentials and system access.</p>
+            <p class="text-muted small mb-0">View your account details and change your password.</p>
         </div>
         <div class="text-end">
             <a href="{{ route('admin.profile.edit') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-blue transition-all">
@@ -70,7 +70,7 @@
                         <div class="col-md-6">
                             <div class="info-item-glass p-3 rounded-4 border bg-light bg-opacity-50 h-100">
                                 <label class="text-muted small fw-bold uppercase tracking-wider d-block mb-1">Company / Organization</label>
-                                <span class="text-primary fw-bold">{{ $user->company->name ?? 'Global Fleet Management' }}</span>
+                                <span class="text-primary fw-bold">{{ $user->company->name ?? 'No Company Assigned' }}</span>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -101,7 +101,7 @@
                             </div>
                             <div>
                                 <h6 class="fw-bold mb-0">Password Settings</h6>
-                                <p class="text-muted small mb-0">Change your login credentials regularly for better security.</p>
+                                <p class="text-muted small mb-0">Choose a strong password to protect your account.</p>
                             </div>
                             <a href="{{ route('admin.profile.edit') }}#password-section" class="btn btn-sm btn-outline-warning rounded-pill px-3 ms-auto fw-bold">Update</a>
                         </div>

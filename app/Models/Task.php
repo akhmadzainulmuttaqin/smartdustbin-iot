@@ -7,6 +7,8 @@ use App\Traits\BelongsToTenant;
 use App\Notifications\TaskAssignedNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Task extends Model
 {
@@ -28,6 +30,20 @@ class Task extends Model
     protected $casts = [
         'scheduled_at' => 'datetime',
     ];
+
+    protected function status(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value === 'in-progress' ? 'in_progress' : $value,
+            set: fn ($value) => $value === 'in-progress' ? 'in_progress' : $value,
+        );
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        // Include historical records without changing stored production data.
+        return $query->whereIn('status', ['pending', 'in_progress', 'in-progress']);
+    }
 
     /**
      * Boot the model

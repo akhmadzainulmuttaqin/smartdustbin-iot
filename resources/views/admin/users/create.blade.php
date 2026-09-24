@@ -6,7 +6,7 @@
         <div class="col-lg-7">
             <div class="mb-4">
                 <a href="{{ route('admin.users.index') }}" class="text-decoration-none text-muted small fw-bold">
-                    <i class="bi bi-arrow-left me-1"></i> BACK TO DIRECTORY
+                    <i class="bi bi-arrow-left me-1"></i> BACK TO USERS
                 </a>
             </div>
 
@@ -14,8 +14,8 @@
                 <div class="bg-primary-subtle d-inline-block p-3 rounded-circle mb-3">
                     <i class="bi bi-person-plus fs-3 text-primary"></i>
                 </div>
-                <h2 class="fw-bold text-dark">Register New User</h2>
-                <p class="text-muted">Create a new account for staff or administrators to access the Smart Dustbin system.</p>
+                <h2 class="fw-bold text-dark">Add User</h2>
+                <p class="text-muted">Create an account so a staff member can use SmartDustbin.</p>
             </div>
 
             @if($errors->any())
@@ -99,7 +99,7 @@
                                         <i class="bi bi-people fs-4 me-2"></i>
                                         <div class="text-start">
                                             <div class="fw-bold">Staff</div>
-                                            <div class="extra-small opacity-75">Standard monitoring access</div>
+                                            <div class="extra-small opacity-75">View tasks and report device problems</div>
                                         </div>
                                     </label>
                                 </div>
@@ -111,7 +111,7 @@
                                 <i class="bi bi-person-plus-fill me-2"></i> Create User Account
                             </button>
                             <a href="{{ route('admin.users.index') }}" class="btn btn-link text-muted text-decoration-none small mt-2">
-                                Cancel Registration
+                                Cancel
                             </a>
                         </div>
                     </form>
@@ -121,7 +121,7 @@
             <div class="mt-4 text-center">
                 <p class="small text-muted">
                     <i class="bi bi-info-circle me-1"></i> 
-                    Ensure the password is kept secure and shared only with the intended user.
+                    Share this password only with the account owner.
                 </p>
             </div>
         </div>

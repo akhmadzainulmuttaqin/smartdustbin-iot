@@ -4,64 +4,26 @@
 <div class="container-fluid p-0">
     <div class="row g-0">
         <!-- Sidebar -->
-        <div class="col-md-3 col-lg-2 sidebar shadow-lg">
-            <div class="sidebar-header d-flex align-items-center">
-                <div class="logo-box me-2 shadow-sm">
-                    <i class="bi bi-recycle text-white"></i>
-                </div>
-                <h5 class="m-0 fw-bold text-white">Staff <span class="text-blue-accent">Panel</span></h5>
-            </div>
-
-            <nav class="nav flex-column custom-nav">
-                <div class="nav-label">Main Menu</div>
-                <a href="{{ route('staff.dashboard') }}" class="nav-link">
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                </a>
-
-                <div class="nav-label mt-4">Tasks & Operations</div>
-                <a href="{{ route('staff.dashboard') }}#assigned-tasks" class="nav-link">
-                    <i class="bi bi-clipboard-check-fill"></i> Assigned Tasks
-                </a>
-
-                <a href="{{ route('staff.report') }}" class="nav-link">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Report Problem
-                </a>
-
-                <a href="{{ route('staff.history') }}" class="nav-link">
-                    <i class="bi bi-clock-history"></i> History
-                </a>
-
-                <div class="sidebar-footer mt-auto">
-                    <hr class="mx-3 border-secondary opacity-25">
-                    <a href="{{ route('staff.profile') }}" class="nav-link">
-                        <i class="bi bi-person-circle"></i> My Profile
-                    </a>
-                    <a href="{{ route('logout') }}" class="nav-link text-danger logout-btn" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </nav>
-        </div>
-
-        <!-- Main Content -->
+        @include('partials.workspace-sidebar')
         <div class="col-md-9 col-lg-10 content-area">
             <!-- Header Section -->
-            <div class="d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
+            <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
                 <div class="animate__animated animate__fadeInLeft">
                     <span class="badge bg-primary text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
                         <i class="bi bi-calendar-event me-1"></i> DUTY ROSTER
                     </span>
                     <h2 class="fw-bold text-dark m-0">Cleaning Schedules</h2>
-                    <p class="text-muted small mb-0">Track and manage your scheduled maintenance windows.</p>
+                    <p class="text-muted small mb-0">View your upcoming cleaning tasks and update their status.</p>
                 </div>
                 <a href="{{ route('staff.dashboard') }}" class="btn btn-light border rounded-pill px-4 py-2 fw-bold shadow-sm animate__animated animate__fadeInRight transition-all">
-                    <i class="bi bi-house-door me-2"></i>Back to Ops
+                    <i class="bi bi-house-door me-2"></i>Back to Dashboard
                 </a>
             </div>
 
             <div class="px-4 pb-5">
+                @if($errors->any())
+                    <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+                @endif
                 @if(session('success'))
                     <div class="alert alert-success border-0 shadow-premium rounded-4 mb-4 animate__animated animate__fadeInDown">
                         <div class="d-flex align-items-center">
@@ -74,7 +36,7 @@
                 <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
                     <div class="card-header bg-white border-0 p-4 pb-1">
                         <h5 class="fw-bold m-0 d-flex align-items-center">
-                            <i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Assignments
+                            <i class="bi bi-calendar-check text-primary me-2"></i>My Schedules
                             <span class="badge bg-light text-muted rounded-pill ms-3 small fw-normal">{{ $schedules->total() }} entries</span>
                         </h5>
                     </div>
@@ -123,7 +85,7 @@
                                                 </div>
                                             </td>
                                             <td>
-                                                @if($schedule->priority === 'urgent')
+                                                @if($schedule->priority === 'Urgent')
                                                     <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2 urban-badge">
                                                         <i class="bi bi-fire me-1"></i> URGENT
                                                     </span>
@@ -136,19 +98,25 @@
                                             <td>
                                                 @php
                                                     $statusConfig = [
-                                                        'scheduled'   => ['bg' => 'primary', 'icon' => 'clock-history', 'text' => 'SCHEDULED'],
-                                                        'in_progress' => ['bg' => 'warning', 'icon' => 'arrow-repeat', 'text' => 'IN PROGRESS'],
-                                                        'completed'   => ['bg' => 'success', 'icon' => 'check2-all', 'text' => 'COMPLETED'],
+                                                        'Scheduled'   => ['bg' => 'primary', 'icon' => 'clock-history', 'text' => 'SCHEDULED'],
+                                                        'In Progress' => ['bg' => 'warning', 'icon' => 'arrow-repeat', 'text' => 'IN PROGRESS'],
+                                                        'Completed'   => ['bg' => 'success', 'icon' => 'check2-all', 'text' => 'COMPLETED'],
                                                     ][$schedule->status] ?? ['bg' => 'secondary', 'icon' => 'question', 'text' => 'UNKNOWN'];
                                                 @endphp
                                                 <span class="badge bg-{{ $statusConfig['bg'] }} py-2 px-3 rounded-pill shadow-sm urban-badge text-white">
-                                                    <i class="bi bi-{{ $statusConfig['icon'] }} me-1 {{ $schedule->status === 'in_progress' ? 'bi-spin' : '' }}"></i> {{ $statusConfig['text'] }}
+                                                    <i class="bi bi-{{ $statusConfig['icon'] }} me-1 {{ $schedule->status === 'In Progress' ? 'bi-spin' : '' }}"></i> {{ $statusConfig['text'] }}
                                                 </span>
                                             </td>
                                             <td class="text-end pe-4">
-                                                <a href="#" class="btn btn-action-pill">
-                                                    VIEW <i class="bi bi-chevron-right ms-1"></i>
-                                                </a>
+                                                <form method="POST" action="{{ route('staff.schedules.updateStatus', $schedule) }}" class="d-flex gap-2">
+                                                    @csrf
+                                                    <select name="status" class="form-select form-select-sm" aria-label="Status for schedule {{ $schedule->id }}">
+                                                        @foreach(['Scheduled', 'In Progress', 'Completed'] as $status)
+                                                            <option value="{{ $status }}" @selected($schedule->status === $status)>{{ $status }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <button class="btn btn-primary" type="submit">Save</button>
+                                                </form>
                                             </td>
                                         </tr>
                                         @endforeach
@@ -163,7 +131,7 @@
                                 <div class="empty-state-icon bg-light rounded-circle d-inline-flex p-5 mb-4 border border-white shadow-sm">
                                     <i class="bi bi-calendar-x text-muted display-4"></i>
                                 </div>
-                                <h5 class="fw-bold text-dark">No Duty Rosters</h5>
+                                <h5 class="fw-bold text-dark">No Cleaning Tasks Scheduled</h5>
                                 <p class="text-muted px-4">You have no assigned cleaning schedules at the moment.</p>
                             </div>
                         @endif
@@ -245,5 +213,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

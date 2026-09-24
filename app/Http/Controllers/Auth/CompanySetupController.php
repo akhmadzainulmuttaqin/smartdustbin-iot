@@ -24,7 +24,7 @@ class CompanySetupController extends Controller
     public function show()
     {
         $user = auth()->user();
-        if ($user->role !== 'admin' || $user->status !== 'pending_setup') {
+        if ($user->role !== 'admin' || !($user->status === 'pending_setup' || ($user->status === 'approved' && !$user->company_id))) {
             return redirect('/');
         }
         return view('auth.company-setup');
@@ -36,7 +36,7 @@ class CompanySetupController extends Controller
     public function store(Request $request)
     {
         $user = auth()->user();
-        if ($user->role !== 'admin' || $user->status !== 'pending_setup') {
+        if ($user->role !== 'admin' || !($user->status === 'pending_setup' || ($user->status === 'approved' && !$user->company_id))) {
             return redirect('/');
         }
 
@@ -76,9 +76,12 @@ class CompanySetupController extends Controller
 
         $user->update([
             'company_id' => $company->id,
-            'status' => 'pending',
+            'status' => $user->status === 'approved' ? 'approved' : 'pending',
         ]);
 
+        if ($user->status === 'approved') {
+            return redirect()->route('admin.dashboard')->with('success', 'Company setup completed. You can now add locations, devices and staff.');
+        }
         auth()->logout();
 
         return redirect()->route('waiting-approval')->with('company_name', $company->name);

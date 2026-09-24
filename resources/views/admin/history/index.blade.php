@@ -3,24 +3,24 @@
 @section('admin_content')
 <div class="p-0">
     <!-- Premium Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
+    <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
         <div>
             <span class="badge bg-warning-subtle text-warning-emphasis mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm border border-warning-subtle">
-                <i class="bi bi-clock-history me-1"></i> OPERATIONAL ARCHIVE
+                <i class="bi bi-clock-history me-1"></i> ACTIVITY HISTORY
             </span>
             <h2 class="fw-bold text-dark m-0">History</h2>
-            <p class="text-muted small mb-0">System audit trail: detailed logs of device health, collection cycles, and administrative changes.</p>
+            <p class="text-muted small mb-0">View device status, bin collections and changes made by administrators.</p>
         </div>
         <div class="text-end">
             <div class="live-status-indicator bg-white border rounded-pill px-3 py-1 shadow-sm d-inline-flex align-items-center">
                 <span class="pulsating-dot bg-warning me-2"></span>
-                <span class="small fw-bold text-muted uppercase" style="letter-spacing: 1px;">Live Auditing</span>
+                <span class="small fw-bold text-muted uppercase" style="letter-spacing: 1px;">Activity Tracking</span>
             </div>
         </div>
     </div>
 
     <!-- Archival Overview Stats -->
-    <div class="row g-4 mb-5">
+    <div class="row g-4 mb-5 statistics-grid statistics-grid--3">
         <div class="col-md-4">
             <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                 <div class="d-flex align-items-center">
@@ -28,7 +28,7 @@
                         <i class="bi bi-cpu"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">HARDWARE UNITS</p>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">TOTAL DEVICES</p>
                         <h4 class="fw-bold text-white mb-0">{{ $totalDevices }} Devices</h4>
                     </div>
                 </div>
@@ -42,7 +42,7 @@
                         <i class="bi bi-activity"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">NETWORK STATUS</p>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">ACTIVE DEVICES</p>
                         <h4 class="fw-bold text-white mb-0">{{ $activeDevices }} Online</h4>
                     </div>
                 </div>
@@ -56,8 +56,8 @@
                         <i class="bi bi-recycle"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">JOB COMPLETIONS</p>
-                        <h4 class="fw-bold text-white mb-0">{{ $completedTasksCount }} Clearances</h4>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">COMPLETED TASKS</p>
+                        <h4 class="fw-bold text-white mb-0">{{ $completedTasksCount }} Tasks</h4>
                     </div>
                 </div>
                 <div class="overlay-icon overflow-visible"><i class="bi bi-trash-fill"></i></div>
@@ -75,14 +75,14 @@
                 </div>
                 <h4 class="fw-bold text-dark mb-2">Collection Records</h4>
                 <p class="text-muted small mb-4" style="line-height: 1.6;">
-                    Comprehensive history of bin clearance events. Monitor sensor-triggered emptying cycles and staff performance metrics across all zones.
+                    View completed bin collections and staff tasks across all areas.
                 </p>
                 <div class="d-flex align-items-center justify-content-between mt-auto">
                     <div class="small fw-bold text-muted uppercase tracking-wider urban-badge">
-                        <i class="bi bi-dot text-success fs-4 align-middle"></i> Operational Logs
+                        <i class="bi bi-dot text-success fs-4 align-middle"></i> Work Records
                     </div>
                     <a href="{{ route('admin.history.collection-records') }}" class="btn btn-action-pill bg-success text-white border-0 px-4 py-2 fw-bold shadow-sm transition-all">
-                        Access Feed <i class="bi bi-box-arrow-in-right ms-2"></i>
+                        View Records <i class="bi bi-box-arrow-in-right ms-2"></i>
                     </a>
                 </div>
             </div>
@@ -96,14 +96,14 @@
                 </div>
                 <h4 class="fw-bold text-dark mb-2">Admin Activities</h4>
                 <p class="text-muted small mb-4" style="line-height: 1.6;">
-                    Strategic audit trail of all administrative operations. Track hardware registration, user modifications, and system-level configuration changes.
+                    See which administrators added devices, updated users or changed settings.
                 </p>
                 <div class="d-flex align-items-center justify-content-between mt-auto">
                     <div class="small fw-bold text-muted uppercase tracking-wider urban-badge">
                         <i class="bi bi-dot text-warning fs-4 align-middle"></i> Security Audit
                     </div>
                     <a href="{{ route('admin.history.admin-activities') }}" class="btn btn-action-pill bg-warning text-white border-0 px-4 py-2 fw-bold shadow-sm transition-all">
-                        Enter Vault <i class="bi bi-shield-shaded ms-2"></i>
+                        View Activities <i class="bi bi-shield-shaded ms-2"></i>
                     </a>
                 </div>
             </div>
@@ -188,5 +188,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

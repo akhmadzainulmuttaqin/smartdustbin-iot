@@ -155,7 +155,7 @@ class TaskAssignedNotification extends Notification implements ShouldQueue
             ->when($this->task->scheduled_at, function ($message) {
                 return $message->line('**Scheduled At:** ' . $this->task->scheduled_at->format('F j, Y H:i'));
             })
-            ->line('Please log in to the Smart Dustbin system to view and update the task status.')
+            ->line('Log in to SmartDustbin to view the task and update its status.')
             ->action('View Task', url('/staff/dashboard'))
             ->line('Thank you for using Smart Dustbin!');
     }

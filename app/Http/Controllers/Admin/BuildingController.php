@@ -20,6 +20,20 @@ class BuildingController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    public function show(Building $building)
+    {
+        return view('admin.resource-details', [
+            'title' => $building->name,
+            'resource' => 'buildings',
+            'record' => $building,
+            'details' => [
+                'Floor' => $building->floor,
+                'Description' => $building->description,
+                'Status' => ucfirst($building->status),
+            ],
+        ]);
+    }
+
     public function create()
     {
         return view('admin.buildings.create');

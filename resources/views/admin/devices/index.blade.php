@@ -3,23 +3,23 @@
 @section('admin_content')
 <div class="container-fluid p-0">
     <!-- Header Section with Banner-like feel -->
-    <div class="row g-0 mb-4 px-4 pt-2">
+    <div class="workspace-page-heading row g-0 mb-4 px-4 pt-2">
         <div class="col-md-7">
             <span class="badge bg-primary text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm animate__animated animate__fadeInDown">
-                <i class="bi bi-cpu me-1"></i> HARDWARE FLEET
+                <i class="bi bi-cpu me-1"></i> DEVICES
             </span>
             <h2 class="fw-bold text-dark m-0 animate__animated animate__fadeInLeft">Smart Dustbins</h2>
-            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Monitor hardware status and bin capacity in real-time across your fleet.</p>
+            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Check each bin’s fill level, location and device status.</p>
         </div>
         <div class="col-md-5 text-md-end mt-3 mt-md-0 d-flex align-items-center justify-content-md-end">
             <a href="{{ route('admin.devices.create') }}" class="btn btn-primary rounded-pill px-4 py-2 shadow-blue fw-bold animate__animated animate__fadeInRight">
-                <i class="bi bi-plus-circle me-2"></i>REGISTER NEW BIN
+                <i class="bi bi-plus-circle me-2"></i>ADD SMART BIN
             </a>
         </div>
     </div>
 
     <!-- Quick Insights -->
-    <div class="row g-4 mb-5 px-4">
+    <div class="row g-4 mb-5 px-4 statistics-grid statistics-grid--1">
         <div class="col-md-4">
             <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                 <div class="d-flex align-items-center">
@@ -27,14 +27,11 @@
                         <i class="bi bi-broadcast"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">NETWORK STATUS</p>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">ACTIVE DEVICES</p>
                         <h4 class="fw-bold text-white mb-0">{{ $devices->where('status', 'active')->count() }} / {{ $devices->count() }} Online</h4>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-8">
-            <!-- Space for more quick stats if needed, or just layout balance -->
         </div>
     </div>
 
@@ -43,7 +40,7 @@
         <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
             <div class="card-header bg-white border-0 p-4 pb-2">
                 <h5 class="fw-bold m-0 d-flex align-items-center">
-                    <i class="bi bi-list-nested text-primary me-2"></i>Device Directory
+                    <i class="bi bi-list-nested text-primary me-2"></i>Device List
                     <span class="badge bg-light text-muted rounded-pill ms-3 small fw-normal">{{ $devices->total() }} units</span>
                 </h5>
             </div>
@@ -56,9 +53,9 @@
                                 <th>DEVICE DETAILS</th>
                                 <th>LOCATION</th>
                                 <th>CAPACITY</th>
-                                <th>HEALTH</th>
-                                <th>LAST PULSE</th>
-                                <th class="text-end pe-4">MANAGEMENT</th>
+                                <th>STATUS</th>
+                                <th>LAST UPDATE</th>
+                                <th class="text-end pe-4">ACTIONS</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -80,7 +77,7 @@
                                 </td>
                                 <td>
                                     <div class="text-dark fw-medium">
-                                        <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $device->location ?? 'Global' }}
+                                        <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $device->location ?? 'No location set' }}
                                     </div>
                                     <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
                                         @if($device->floor)
@@ -128,7 +125,7 @@
                                             <i class="bi bi-clock-history me-1 text-primary"></i>
                                             {{ $device->last_seen ? $device->last_seen->diffForHumans() : 'Never' }}
                                         </small>
-                                        <small class="text-muted small" style="font-size: 0.6rem;">LAST HEARTBEAT</small>
+                                        <small class="text-muted small" style="font-size: 0.6rem;">LAST UPDATE</small>
                                     </div>
                                 </td>
                                 <td class="text-end pe-4">
@@ -152,9 +149,9 @@
                             <tr>
                                 <td colspan="7" class="text-center py-5">
                                     <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-state-4811123-4008137.png" style="height: 150px; opacity: 0.6;">
-                                    <p class="text-muted mt-3 fw-bold">No smart devices registered in your network.</p>
+                                    <p class="text-muted mt-3 fw-bold">No devices have been added yet.</p>
                                     <a href="{{ route('admin.devices.create') }}" class="btn btn-primary rounded-pill px-5 py-2 shadow-blue">
-                                        <i class="bi bi-plus-lg me-1"></i>REGISTER FIRST UNIT
+                                        <i class="bi bi-plus-lg me-1"></i>ADD FIRST DEVICE
                                     </a>
                                 </td>
                             </tr>
@@ -266,5 +263,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

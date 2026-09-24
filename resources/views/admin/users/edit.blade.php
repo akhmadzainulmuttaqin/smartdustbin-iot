@@ -10,8 +10,8 @@
                     <li class="breadcrumb-item active">Edit Profile</li>
                 </ol>
             </nav>
-            <h2 class="fw-bold text-dark m-0">Modify User Access</h2>
-            <p class="text-muted">Update account credentials and system privileges for <strong>{{ $user->name }}</strong>.</p>
+            <h2 class="fw-bold text-dark m-0">Edit User</h2>
+            <p class="text-muted">Update the account details and role for <strong>{{ $user->name }}</strong>.</p>
         </div>
     </div>
 
@@ -87,7 +87,7 @@
 
                     <div class="mt-5 pt-3 d-flex justify-content-between align-items-center">
                         <div class="small text-muted">
-                            <i class="bi bi-info-circle me-1"></i> Ensure user details are verified before saving.
+                            <i class="bi bi-info-circle me-1"></i> Check the user details before saving.
                         </div>
                         <div class="d-flex gap-2">
                             <a href="{{ route('admin.users.index') }}" class="btn btn-light px-4 rounded-pill fw-bold">Cancel</a>

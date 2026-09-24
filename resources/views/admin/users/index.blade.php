@@ -3,13 +3,13 @@
 @section('admin_content')
 <div class="container-fluid p-0">
     <!-- Header Section -->
-    <div class="row g-0 mb-4 px-4 pt-2">
+    <div class="workspace-page-heading row g-0 mb-4 px-4 pt-2">
         <div class="col-md-7">
             <span class="badge bg-primary text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm animate__animated animate__fadeInDown">
                 <i class="bi bi-people-fill me-1"></i> ACCESS CONTROL
             </span>
             <h2 class="fw-bold text-dark m-0 animate__animated animate__fadeInLeft">User Management</h2>
-            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Manage system access, roles, and contact information for all users.</p>
+            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Add users and manage their roles and contact details.</p>
         </div>
         <div class="col-md-5 text-md-end mt-3 mt-md-0 d-flex align-items-center justify-content-md-end">
             <a href="{{ route('admin.users.create') }}" class="btn btn-primary rounded-pill px-4 py-2 shadow-blue fw-bold animate__animated animate__fadeInRight">
@@ -19,7 +19,7 @@
     </div>
 
     <!-- Quick Insights -->
-    <div class="row g-4 mb-5 px-4">
+    <div class="row g-4 mb-5 px-4 statistics-grid statistics-grid--2">
         <div class="col-md-3">
             <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                 <div class="d-flex align-items-center">
@@ -53,7 +53,7 @@
         <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
             <div class="card-header bg-white border-0 p-4 pb-2">
                 <h5 class="fw-bold m-0 d-flex align-items-center">
-                    <i class="bi bi-person-badge text-primary me-2"></i>Member Directory
+                    <i class="bi bi-person-badge text-primary me-2"></i>User List
                     <span class="badge bg-light text-muted rounded-pill ms-3 small fw-normal">{{ $users->total() }} records</span>
                 </h5>
             </div>
@@ -63,10 +63,10 @@
                         <thead class="table-light-premium">
                             <tr>
                                 <th class="ps-4">NO</th>
-                                <th>USER IDENTITY</th>
-                                <th>ACCESS LEVEL</th>
-                                <th>CONTACT INTEL</th>
-                                <th class="text-end pe-4">MANAGEMENT</th>
+                                <th>USER</th>
+                                <th>ROLE</th>
+                                <th>CONTACT DETAILS</th>
+                                <th class="text-end pe-4">ACTIONS</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -102,7 +102,7 @@
                                         <div class="text-dark fw-bold small d-flex align-items-center">
                                             <i class="bi bi-phone me-1 text-primary"></i> {{ $user->phone_number ?? 'NOT SET' }}
                                         </div>
-                                        <small class="text-muted" style="font-size: 0.6rem;">PRIMARY PHONE</small>
+                                        <small class="text-muted" style="font-size: 0.6rem;">PHONE NUMBER</small>
                                     </div>
                                 </td>
                                 <td class="text-end pe-4">
@@ -110,7 +110,7 @@
                                         <a href="{{ route('admin.users.show', $user) }}" class="btn btn-action-square" title="View Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-action-square" title="Configure Account">
+                                        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-action-square" title="Edit Account">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
                                         <form action="{{ route('admin.users.destroy', $user) }}" method="POST" onsubmit="return confirm('Revoke access and delete this user?')" class="d-inline">
@@ -128,7 +128,7 @@
                                     <i class="bi bi-people display-1 text-light opacity-50"></i>
                                     <p class="text-muted mt-3 fw-bold">No registered users in the system.</p>
                                     <a href="{{ route('admin.users.create') }}" class="btn btn-primary rounded-pill px-5 py-2 shadow-blue">
-                                        <i class="bi bi-person-plus me-1"></i>ADD SYSTEM MEMBER
+                                        <i class="bi bi-person-plus me-1"></i>ADD USER
                                     </a>
                                 </td>
                             </tr>
@@ -137,7 +137,7 @@
                     </table>
                 </div>
             </div>
-            
+
             @if($users->hasPages())
             <div class="card-footer bg-white border-0 px-4 py-0 d-flex justify-content-center">
                 {{ $users->links('vendor.pagination.premium-admin') }}
@@ -152,7 +152,7 @@
     .shadow-premium { box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08); }
     .shadow-blue { box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4); }
     .urban-badge { letter-spacing: 1px; font-size: 0.65rem; }
-    
+
     /* Stats Glass */
     .stats-glass {
         padding: 20px 25px;
@@ -163,7 +163,7 @@
     .stats-glass:hover { transform: translateY(-5px); }
     .bg-primary-gradient { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
     .bg-dark-glass { background: #fff; border: 1px solid #f1f5f9; }
-    
+
     .glass-icon-circle {
         width: 45px; height: 45px;
         background: rgba(255, 255, 255, 0.15);
@@ -185,7 +185,7 @@
     }
     .custom-user-table tbody tr { border-bottom: 1px solid #f1f5f9; }
     .custom-user-table tbody tr:hover { background-color: #fcfdfe; }
-    
+
     .user-avatar {
         width: 40px; height: 40px;
         border-radius: 12px;
@@ -237,5 +237,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

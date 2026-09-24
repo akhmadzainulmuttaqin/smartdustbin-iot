@@ -9,7 +9,7 @@
                 <i class="bi bi-pencil-square me-1"></i> UPDATE SETTINGS
             </span>
             <h2 class="fw-bold text-dark m-0">Edit Account</h2>
-            <p class="text-muted small mb-0">Customize your profile data and security preferences.</p>
+            <p class="text-muted small mb-0">Update your contact details and password.</p>
         </div>
         <div class="text-end">
             <a href="{{ route('admin.profile') }}" class="btn btn-light rounded-pill px-4 py-2 fw-bold border shadow-sm">
@@ -33,7 +33,7 @@
                                 <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">COMPANY / ORGANIZATION (READ-ONLY)</label>
                                 <div class="input-group premium-input-group opacity-75">
                                     <span class="input-group-text bg-light border-0"><i class="bi bi-building text-secondary"></i></span>
-                                    <input type="text" class="form-control" value="{{ $user->company->name ?? 'Global Fleet' }}" readonly disabled>
+                                    <input type="text" class="form-control" value="{{ $user->company->name ?? 'All Companies' }}" readonly disabled>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -43,7 +43,7 @@
                                     <input type="text" class="form-control" name="name" value="{{ old('name', $user->name) }}" required>
                                 </div>
                             </div>
-                            <div class="col-md-12 text-muted small mb-1">EMAIL SETTINGS</div>
+                            <div class="col-md-12 text-muted small mb-1">EMAIL ADDRESS</div>
                             <div class="col-12 mt-0">
                                 <div class="input-group premium-input-group">
                                     <span class="input-group-text bg-light border-0"><i class="bi bi-envelope text-primary"></i></span>
@@ -81,7 +81,7 @@
         <div id="password-section" class="col-lg-5 animate__animated animate__fadeInRight">
             <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white h-100">
                 <div class="card-header bg-white border-0 p-4 pb-0">
-                    <h5 class="fw-bold text-dark m-0">Security Gate</h5>
+                    <h5 class="fw-bold text-dark m-0">Change Password</h5>
                 </div>
                 <div class="card-body p-4">
                     <form action="{{ route('admin.profile.password') }}" method="POST">

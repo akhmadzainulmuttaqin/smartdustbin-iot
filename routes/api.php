@@ -22,14 +22,17 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 // ESP32 Sensor Data Routes
 Route::post('/sensor/data', [SensorDataController::class, 'store']);
-Route::get('/sensor/device/{device}/latest', [SensorDataController::class, 'getLatest']);
-Route::get('/sensor/device/{device}/history', [SensorDataController::class, 'getHistory']);
-Route::get('/sensor/devices/live', [SensorDataController::class, 'getLiveDevices']);
+// Dashboard reads need the logged-in company context (session or API token).
+Route::middleware(['web', 'auth:sanctum', 'approved'])->group(function () {
+    Route::get('/sensor/device/{device}/latest', [SensorDataController::class, 'getLatest']);
+    Route::get('/sensor/device/{device}/history', [SensorDataController::class, 'getHistory']);
+    Route::get('/sensor/devices/live', [SensorDataController::class, 'getLiveDevices']);
+});
 
 // Telegram Webhook
 Route::post('/telegram/webhook', [\App\Http\Controllers\TelegramWebhookController::class, 'handle']);
 
-Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin/analytics')->name('admin.analytics.')->group(function () {
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin/analytics')->name('api.admin.analytics.')->group(function () {
     Route::get('/filling-speed', [AnalyticsController::class, 'getFillingSpeedByArea'])->name('filling-speed');
     Route::get('/capacity-by-area', [AnalyticsController::class, 'getCapacityByArea'])->name('capacity-by-area');
     Route::get('/waste-report-summary', [AnalyticsController::class, 'getWasteReportSummary'])->name('waste-report-summary');
@@ -37,4 +40,3 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin/analytics')->na
     Route::get('/filling-trend', [AnalyticsController::class, 'getFillingTrend'])->name('filling-trend');
     Route::get('/export', [AnalyticsController::class, 'exportAnalytics'])->name('export');
 });
-

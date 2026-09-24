@@ -3,16 +3,16 @@
 @section('admin_content')
 <div class="p-0">
     <!-- Premium Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
+    <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
         <div>
             <span class="badge bg-warning-subtle text-warning-emphasis mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm border border-warning-subtle">
                 <i class="bi bi-shield-lock me-1"></i> SECURITY AUDIT
             </span>
             <h2 class="fw-bold text-dark m-0">Admin Activities</h2>
-            <p class="text-muted small mb-0">High-fidelity log of all administrative operations, entity modifications, and security-sensitive actions.</p>
+            <p class="text-muted small mb-0">See who changed users, devices and system settings.</p>
         </div>
         <a href="{{ route('admin.history.index') }}" class="btn btn-light border rounded-pill px-4 py-2 fw-bold shadow-sm transition-all">
-            <i class="bi bi-arrow-left me-2"></i>Back to Archive
+            <i class="bi bi-arrow-left me-2"></i>Back to History
         </a>
     </div>
 
@@ -21,11 +21,11 @@
         <div class="card-body p-4">
             <form method="GET" action="{{ route('admin.history.admin-activities') }}" class="row g-4 align-items-end">
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">OPERATION TYPE</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">ACTIVITY TYPE</label>
                     <div class="input-group-premium">
                         <i class="bi bi-diagram-3 input-icon"></i>
                         <select name="activity_type" class="form-control-premium">
-                            <option value="">All Operations</option>
+                            <option value="">All Activities</option>
                             @foreach($activityTypes as $key => $label)
                                 <option value="{{ $key }}" {{ request('activity_type') === $key ? 'selected' : '' }}>
                                     {{ $label }}
@@ -36,11 +36,11 @@
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">TARGET ENTITY</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">ITEM TYPE</label>
                     <div class="input-group-premium">
                         <i class="bi bi-box-seam input-icon"></i>
                         <select name="entity_type" class="form-control-premium">
-                            <option value="">All System Entities</option>
+                            <option value="">All Item Types</option>
                             @foreach($entityTypes as $key => $label)
                                 <option value="{{ $key }}" {{ request('entity_type') === $key ? 'selected' : '' }}>
                                     {{ $label }}
@@ -51,7 +51,7 @@
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">RESPONSIBLE ADMIN</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">ADMINISTRATOR</label>
                     <div class="input-group-premium">
                         <i class="bi bi-person-badge input-icon"></i>
                         <select name="user_id" class="form-control-premium">
@@ -67,7 +67,7 @@
 
                 <div class="col-md-3 d-flex gap-2">
                     <button type="submit" class="btn btn-primary rounded-pill px-4 flex-grow-1 fw-bold shadow-blue transition-all">
-                        <i class="bi bi-search me-1"></i>Apply Filter
+                        <i class="bi bi-search me-1"></i>Apply Filters
                     </button>
                     @if(request()->hasAny(['activity_type', 'entity_type', 'user_id']))
                         <a href="{{ route('admin.history.admin-activities') }}" class="btn btn-danger-subtle rounded-pill px-3 transition-all">
@@ -83,7 +83,7 @@
     <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
         <div class="card-header bg-white border-0 p-4 pb-1">
             <h5 class="fw-bold m-0 d-flex align-items-center">
-                <i class="bi bi-journal-text text-warning me-2"></i>Security Audit Feed
+                <i class="bi bi-journal-text text-warning me-2"></i>Admin Activity Log
                 <span class="badge bg-light text-muted rounded-pill ms-3 small fw-normal">{{ $activities->total() ?? 0 }} entries</span>
             </h5>
         </div>
@@ -168,8 +168,8 @@
                     <div class="empty-state bg-light rounded-circle d-inline-flex p-5 mb-4 border border-white shadow-sm">
                         <i class="bi bi-shield-slash text-muted display-4"></i>
                     </div>
-                    <h5 class="fw-bold text-dark mt-2">No Security Logs Found</h5>
-                    <p class="text-muted px-5">Your archive is currently empty for the selected temporal window or filters.</p>
+                    <h5 class="fw-bold text-dark mt-2">No Activities Found</h5>
+                    <p class="text-muted px-5">No activities match your filters. Try changing or clearing them.</p>
                 </div>
             @endif
         </div>
@@ -263,5 +263,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

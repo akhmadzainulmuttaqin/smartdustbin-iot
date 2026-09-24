@@ -9,11 +9,11 @@ use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
-class SystemAdminController extends Controller
+class SuperAdminController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['auth', 'role:system_admin']);
+        $this->middleware(['auth', 'role:super_admin']);
     }
 
     public function dashboard()
@@ -67,7 +67,7 @@ class SystemAdminController extends Controller
             'tasks as tasks_count'
         ])->get();
 
-        return view('system-admin.dashboard', compact(
+        return view('super-admin.dashboard', compact(
             'totalAdmins', 
             'pendingAdmins', 
             'totalStaff', 
@@ -83,12 +83,12 @@ class SystemAdminController extends Controller
     public function manageAdmins()
     {
         $admins = User::where('role', 'admin')->orderBy('created_at', 'desc')->paginate(10);
-        return view('system-admin.admins.index', compact('admins'));
+        return view('super-admin.admins.index', compact('admins'));
     }
 
     public function createAdmin()
     {
-        return view('system-admin.admins.create');
+        return view('super-admin.admins.create', ['companies' => Company::orderBy('name')->get()]);
     }
 
     public function storeAdmin(Request $request)
@@ -97,17 +97,23 @@ class SystemAdminController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
+            'company_id' => 'nullable|exists:companies,id',
+            'company_name' => 'required_without:company_id|nullable|string|max:255',
         ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => 'admin',
-            'status' => 'approved', // System admin created admins are auto-approved
-        ]);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request) {
+            $companyId = $request->input('company_id') ?: Company::create(['name' => $request->input('company_name')])->id;
+            User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'role' => 'admin',
+                'status' => 'approved', // Super admin created admins are auto-approved
+                'company_id' => $companyId,
+            ]);
+        });
 
-        return redirect()->route('system-admin.admins.index')->with('success', 'Admin created successfully.');
+        return redirect()->route('super-admin.admins.index')->with('success', 'Admin created successfully.');
     }
 
     public function approveAdmin(User $user)

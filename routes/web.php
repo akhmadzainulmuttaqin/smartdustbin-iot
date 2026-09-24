@@ -23,8 +23,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return redirect()->route('login');
-});
+    return view('welcome');
+})->name('landing');
 
 Route::get('/waiting-approval', function () {
     return view('auth.waiting-approval');
@@ -41,17 +41,24 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 // routes/web.php
 
-use App\Http\Controllers\SystemAdminController;
+use App\Http\Controllers\SuperAdminController;
+
+// Preserve bookmarks to the previous dashboard and admin management pages.
+Route::middleware(['auth', 'role:super_admin'])->group(function () {
+    Route::redirect('/system-admin/dashboard', '/super-admin/dashboard');
+    Route::redirect('/system-admin/admins', '/super-admin/admins');
+    Route::redirect('/system-admin/admins/create', '/super-admin/admins/create');
+});
 
 // Admin routes
-Route::middleware(['auth', 'role:system_admin'])->prefix('system-admin')->group(function () {
-    Route::get('/dashboard', [SystemAdminController::class, 'dashboard'])->name('system-admin.dashboard');
-    Route::get('/admins', [SystemAdminController::class, 'manageAdmins'])->name('system-admin.admins.index');
-    Route::get('/admins/create', [SystemAdminController::class, 'createAdmin'])->name('system-admin.admins.create');
-    Route::post('/admins', [SystemAdminController::class, 'storeAdmin'])->name('system-admin.admins.store');
-    Route::post('/admins/{user}/approve', [SystemAdminController::class, 'approveAdmin'])->name('system-admin.admins.approve');
-    Route::post('/admins/{user}/reject', [SystemAdminController::class, 'rejectAdmin'])->name('system-admin.admins.reject');
-    Route::delete('/admins/{user}', [SystemAdminController::class, 'deleteAdmin'])->name('system-admin.admins.delete');
+Route::middleware(['auth', 'role:super_admin'])->prefix('super-admin')->group(function () {
+    Route::get('/dashboard', [SuperAdminController::class, 'dashboard'])->name('super-admin.dashboard');
+    Route::get('/admins', [SuperAdminController::class, 'manageAdmins'])->name('super-admin.admins.index');
+    Route::get('/admins/create', [SuperAdminController::class, 'createAdmin'])->name('super-admin.admins.create');
+    Route::post('/admins', [SuperAdminController::class, 'storeAdmin'])->name('super-admin.admins.store');
+    Route::post('/admins/{user}/approve', [SuperAdminController::class, 'approveAdmin'])->name('super-admin.admins.approve');
+    Route::post('/admins/{user}/reject', [SuperAdminController::class, 'rejectAdmin'])->name('super-admin.admins.reject');
+    Route::delete('/admins/{user}', [SuperAdminController::class, 'deleteAdmin'])->name('super-admin.admins.delete');
 });
 
 // Admin routes
@@ -66,6 +73,7 @@ Route::middleware(['auth', 'role:admin', 'approved'])->prefix('admin')->group(fu
 
     // Tasks
     Route::resource('tasks', TaskController::class, ['as' => 'admin']);
+    Route::resource('schedules', \App\Http\Controllers\Admin\ScheduleController::class, ['as' => 'admin'])->except('show');
 
     // Analytics
     Route::get('analytics/export', [AnalyticsController::class, 'exportAnalytics'])->name('admin.analytics.export');
@@ -84,7 +92,7 @@ Route::middleware(['auth', 'role:admin', 'approved'])->prefix('admin')->group(fu
     });
 
     // Reports
-    Route::resource('reports', ReportController::class, ['as' => 'admin']);
+    Route::resource('reports', ReportController::class, ['as' => 'admin'])->only(['index', 'show']);
 
     // Buildings
     Route::resource('buildings', BuildingController::class, ['as' => 'admin']);
@@ -99,6 +107,8 @@ Route::middleware(['auth', 'role:admin', 'approved'])->prefix('admin')->group(fu
 // Staff routes
 Route::middleware(['auth', 'role:staff', 'approved'])->prefix('staff')->group(function () {
     Route::get('/dashboard', [StaffController::class, 'dashboard'])->name('staff.dashboard');
+    Route::get('/schedules', [StaffController::class, 'schedules'])->name('staff.schedules');
+    Route::post('/schedules/{schedule}/status', [StaffController::class, 'updateScheduleStatus'])->name('staff.schedules.updateStatus');
     
     // Profile management (read/edit own profile)
     Route::get('/profile', [StaffController::class, 'profile'])->name('staff.profile');

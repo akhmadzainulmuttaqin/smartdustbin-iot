@@ -7,7 +7,7 @@
             <span class="visually-hidden">Loading...</span>
         </div>
         <h4 class="fw-bold text-dark">Redirecting to your dashboard...</h4>
-        <p class="text-muted">Preparing your workspace with real-time sensor data.</p>
+        <p class="text-muted">Opening your workspace.</p>
     </div>
 </div>
 
@@ -22,5 +22,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

@@ -3,16 +3,16 @@
 @section('admin_content')
 <div class="container-fluid p-0">
     <!-- Reports Hero Banner -->
-    <div class="reports-hero mb-4 px-4 pt-4">
-        <div class="d-flex justify-content-between align-items-center">
+    <div class="reports-hero workspace-page-heading mb-4">
+        <div class="reports-heading-content">
             <div class="animate__animated animate__fadeInLeft">
                 <span class="badge bg-danger text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
                     <i class="bi bi-shield-exclamation me-1"></i> INCIDENT LOGS
                 </span>
                 <h2 class="fw-bold text-dark m-0">Inbox Reports</h2>
-                <p class="text-muted small mb-0">Maintenance requests and hardware failures submitted by operational staff.</p>
+                <p class="text-muted small mb-0">View device problems reported by staff.</p>
             </div>
-            <div class="animate__animated animate__fadeInRight d-none d-md-block">
+            <div class="reports-heading-counter">
                 <div class="glass-counter p-3 rounded-4 border bg-white shadow-sm d-flex align-items-center">
                     <div class="bg-danger-subtle text-danger rounded-circle p-2 me-3 fs-4">
                         <i class="bi bi-inbox-fill"></i>
@@ -37,9 +37,9 @@
                                 <tr>
                                     <th class="ps-4">INCIDENT DATE</th>
                                     <th>DEVICE STATUS</th>
-                                    <th>ISSUE CATEGORY</th>
+                                    <th>PROBLEM TYPE</th>
                                     <th>SUBMITTED BY</th>
-                                    <th>VIEW STATUS</th>
+                                    <th>READ STATUS</th>
                                     <th class="text-end pe-4">ACTIONS</th>
                                 </tr>
                             </thead>
@@ -59,8 +59,8 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="fw-bold text-primary mb-0">{{ $report->device->name ?? 'System Unit' }}</div>
-                                            <small class="text-muted d-block" style="font-size: 0.75rem;"><i class="bi bi-geo-alt me-1"></i>{{ $report->device->location ?? 'Global' }}</small>
+                                            <div class="fw-bold text-primary mb-0">{{ $report->device->name ?? 'Unknown device' }}</div>
+                                            <small class="text-muted d-block" style="font-size: 0.75rem;"><i class="bi bi-geo-alt me-1"></i>{{ $report->device->location ?? 'No location set' }}</small>
                                         </td>
                                         <td>
                                             @php
@@ -88,7 +88,7 @@
                                                 </div>
                                                 <div>
                                                     <div class="fw-bold text-dark small">{{ $report->reporter->name ?? 'Unknown' }}</div>
-                                                    <small class="text-muted" style="font-size: 0.65rem;">Staff Operator</small>
+                                                    <small class="text-muted" style="font-size: 0.65rem;">Staff Member</small>
                                                 </div>
                                             </div>
                                         </td>
@@ -104,9 +104,9 @@
                                             @endif
                                         </td>
                                         <td class="text-end pe-4">
-                                            <button class="btn btn-action-pill" data-bs-toggle="modal" data-bs-target="#viewReport{{ $report->id }}">
+                                            <a class="btn btn-action-pill" href="{{ route('admin.reports.show', $report) }}">
                                                 DETAILS <i class="bi bi-chevron-right ms-1"></i>
-                                            </button>
+                                            </a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -126,8 +126,8 @@
                 <div class="empty-state-icon bg-light rounded-circle d-inline-flex p-5 mb-4 border border-white shadow-sm">
                     <i class="bi bi-envelope-open-fill text-muted display-3 mt-1"></i>
                 </div>
-                <h4 class="fw-bold text-dark">Clear Skies!</h4>
-                <p class="text-muted">No maintenance incidents or reports require your attention right now.</p>
+                <h4 class="fw-bold text-dark">No Reports Yet</h4>
+                <p class="text-muted">Device problems reported by staff will appear here.</p>
                 <div class="mt-4">
                     <a href="{{ route('admin.dashboard') }}" class="btn btn-primary rounded-pill px-5 shadow-blue fw-bold">Return to Dashboard</a>
                 </div>
@@ -149,7 +149,7 @@
                     <div class="modal-body p-4">
                         <div class="row g-4">
                             <div class="col-md-5">
-                                <label class="small fw-bold text-muted mb-3 uppercase tracking-wider">VISUAL EVIDENCE</label>
+                                <label class="small fw-bold text-muted mb-3 uppercase tracking-wider">PHOTO</label>
                                 @if($report->evidence_image_path)
                                     <div class="evidence-wrapper rounded-4 overflow-hidden border shadow-sm">
                                         <img src="{{ asset('storage/' . $report->evidence_image_path) }}" class="img-fluid" alt="Evidence">
@@ -157,19 +157,19 @@
                                 @else
                                     <div class="bg-light rounded-4 d-flex flex-column align-items-center justify-content-center border-dashed" style="height: 250px;">
                                         <i class="bi bi-camera-video-off text-muted display-4 mb-2"></i>
-                                        <p class="text-muted small">No visual data provided</p>
+                                        <p class="text-muted small">No photo attached</p>
                                     </div>
                                 @endif
                             </div>
                             <div class="col-md-7">
                                 <div class="info-group mb-4">
-                                    <label class="small fw-bold text-muted mb-2 d-block uppercase tracking-wider">DEVICE SOURCE</label>
+                                    <label class="small fw-bold text-muted mb-2 d-block uppercase tracking-wider">DEVICE</label>
                                     <div class="p-3 bg-light rounded-4 border d-flex align-items-center">
                                         <div class="bg-primary text-white rounded-3 p-2 me-3">
                                             <i class="bi bi-cpu fs-5"></i>
                                         </div>
                                         <div>
-                                            <h6 class="fw-bold mb-0 text-dark">{{ $report->device->name ?? 'Hardware Unit' }}</h6>
+                                            <h6 class="fw-bold mb-0 text-dark">{{ $report->device->name ?? 'Device' }}</h6>
                                             <small class="text-muted"><i class="bi bi-geo-alt me-1"></i>{{ $report->device->location ?? 'N/A' }}</small>
                                         </div>
                                     </div>
@@ -177,7 +177,7 @@
 
                                 <div class="row mb-4">
                                     <div class="col-6">
-                                        <label class="small fw-bold text-muted mb-2 d-block uppercase tracking-wider">SEVERITY</label>
+                                        <label class="small fw-bold text-muted mb-2 d-block uppercase tracking-wider">PROBLEM TYPE</label>
                                         @php
                                             $categoryClass = match($report->problem_category) {
                                                 'Sensor' => 'bg-info-subtle text-info',
@@ -200,7 +200,7 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label class="small fw-bold text-muted mb-2 d-block uppercase tracking-wider">INCIDENT DESCRIPTION</label>
+                                    <label class="small fw-bold text-muted mb-2 d-block uppercase tracking-wider">PROBLEM DESCRIPTION</label>
                                     <div class="description-box p-3 rounded-4 bg-white border">
                                         <p class="mb-0 text-dark small" style="line-height: 1.6;">{{ $report->description }}</p>
                                     </div>
@@ -217,7 +217,7 @@
                         <form action="{{ route('admin.tasks.create') }}" method="GET" class="d-inline">
                             <input type="hidden" name="device_id" value="{{ $report->device_id }}">
                             <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-blue">
-                                DISPATCH TECHNICIAN <i class="bi bi-lightning-auto ms-1"></i>
+                                ASSIGN REPAIR TASK <i class="bi bi-lightning-auto ms-1"></i>
                             </button>
                         </form>
                     </div>
@@ -300,5 +300,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

@@ -55,6 +55,7 @@ class AnalyticsService
             // 1. Get historical averages from SensorData
             $startDate = Carbon::now()->subDays($days)->startOfDay();
             $averages = SensorData::join('devices', 'sensor_data.device_id', '=', 'devices.id')
+                ->whereHas('device')
                 ->where('sensor_data.created_at', '>=', $startDate)
                 ->groupBy('devices.location')
                 ->selectRaw('devices.location, AVG(sensor_data.capacity_level) as avg_capacity')

@@ -30,6 +30,13 @@ class CheckApproved
                 auth()->logout();
                 return redirect()->route('login')->with('error', 'Your account registration has been rejected.');
             }
+            if (!auth()->user()->isSuperAdmin() && !auth()->user()->company_id) {
+                if (auth()->user()->role === 'admin') {
+                    return redirect()->route('company-setup');
+                }
+                auth()->logout();
+                return redirect()->route('login')->with('error', 'Your account is not linked to a company. Please contact your administrator.');
+            }
         }
 
         return $next($request);

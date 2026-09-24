@@ -6,13 +6,13 @@
     <div class="d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
         <div>
             <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
-                <i class="bi bi-clock-history me-1"></i> CLEARANCE ARCHIVE
+                <i class="bi bi-clock-history me-1"></i> COLLECTION HISTORY
             </span>
-            <h2 class="fw-bold text-dark m-0">Bin Clearance Logs</h2>
-            <p class="text-muted small mb-0">Complete historical record of all hardware sanitation and sensor-reset events.</p>
+            <h2 class="fw-bold text-dark m-0">Bin Collection History</h2>
+            <p class="text-muted small mb-0">View records of emptied bins and sensor resets.</p>
         </div>
         <a href="{{ route('admin.history.index') }}" class="btn btn-light border rounded-pill px-4 py-2 fw-bold shadow-sm transition-all">
-            <i class="bi bi-arrow-left me-2"></i>Back to Archive
+            <i class="bi bi-arrow-left me-2"></i>Back to History
         </a>
     </div>
 
@@ -21,11 +21,11 @@
         <div class="card-body p-4">
             <form method="GET" class="row g-4 align-items-end">
                 <div class="col-md-4">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">TARGET DEVICE</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">DEVICE</label>
                     <div class="input-group-premium">
                         <i class="bi bi-cpu input-icon"></i>
                         <select name="device_id" class="form-control-premium">
-                            <option value="">All Fleet Units</option>
+                            <option value="">All Devices</option>
                             @foreach($devices as $device)
                                 <option value="{{ $device->id }}" {{ request('device_id') == $device->id ? 'selected' : '' }}>
                                     {{ $device->name }}
@@ -35,11 +35,11 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">FIELD SPECIALIST</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">STAFF MEMBER</label>
                     <div class="input-group-premium">
                         <i class="bi bi-person-badge input-icon"></i>
                         <select name="staff_id" class="form-control-premium">
-                            <option value="">All Field Staff</option>
+                            <option value="">All Staff</option>
                             @foreach($staff as $member)
                                 <option value="{{ $member->id }}" {{ request('staff_id') == $member->id ? 'selected' : '' }}>
                                     {{ $member->name }}
@@ -49,7 +49,7 @@
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">TEMPORAL LOG</label>
+                    <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">DATE</label>
                     <div class="input-group-premium">
                         <i class="bi bi-calendar-check input-icon"></i>
                         <input type="date" name="date" class="form-control-premium" value="{{ request('date') }}">
@@ -68,7 +68,7 @@
     <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
         <div class="card-header bg-white border-0 p-4 pb-1">
             <h5 class="fw-bold m-0 d-flex align-items-center">
-                <i class="bi bi-journal-check text-success me-2"></i>Unit Sanitation Feed
+                <i class="bi bi-journal-check text-success me-2"></i>Bin Collection Records
             </h5>
         </div>
         <div class="card-body p-0">
@@ -77,9 +77,9 @@
                     <table class="table table-hover align-middle border-0 mb-0 custom-history-table">
                         <thead class="table-light-premium">
                             <tr class="text-muted small fw-bold">
-                                <th class="ps-4">UNIT IDENTITY</th>
-                                <th>OPERATED BY</th>
-                                <th>CAPACITY RESET</th>
+                                <th class="ps-4">DEVICE</th>
+                                <th>COMPLETED BY</th>
+                                <th>FILL LEVEL AFTER COLLECTION</th>
                                 <th>TIMESTAMP</th>
                                 <th class="text-end pe-4">STATUS</th>
                             </tr>
@@ -89,7 +89,7 @@
                                 <tr class="transition-all">
                                     <td class="ps-4">
                                         <div class="fw-bold text-dark small">{{ $log->device->name ?? 'Unknown Device' }}</div>
-                                        <small class="text-muted" style="font-size: 0.65rem;"><i class="bi bi-geo-alt me-1"></i>{{ $log->device->location ?? 'Global' }}</small>
+                                        <small class="text-muted" style="font-size: 0.65rem;"><i class="bi bi-geo-alt me-1"></i>{{ $log->device->location ?? 'No location set' }}</small>
                                     </td>
                                     <td>
                                         <div class="d-flex align-items-center">
@@ -115,7 +115,7 @@
                                     </td>
                                     <td class="text-end pe-4">
                                         <span class="badge bg-success text-white rounded-pill px-3 py-2 urban-badge shadow-sm">
-                                            <i class="bi bi-shield-check me-1"></i> ARCHIVED
+                                            <i class="bi bi-shield-check me-1"></i> RECORDED
                                         </span>
                                     </td>
                                 </tr>
@@ -129,8 +129,8 @@
             @else
                 <div class="py-5 text-center">
                     <i class="bi bi-archive display-1 text-light"></i>
-                    <h5 class="fw-bold text-dark mt-3">No Clearance Logs</h5>
-                    <p class="text-muted">No historical sanitation data found for the current selection.</p>
+                    <h5 class="fw-bold text-dark mt-3">No Collections Found</h5>
+                    <p class="text-muted">No collection records match your filters.</p>
                 </div>
             @endif
         </div>
@@ -204,5 +204,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

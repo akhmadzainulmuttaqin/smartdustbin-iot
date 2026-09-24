@@ -38,11 +38,11 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label small fw-bold text-muted">Location (Registered Buildings)</label>
+                        <label class="form-label small fw-bold text-muted">Location</label>
                         <div class="input-group bg-light rounded-3 overflow-hidden px-2">
                             <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-geo-alt"></i></span>
                             <select name="location" class="form-select bg-transparent border-0 shadow-none py-2">
-                                <option value="">Select Registered Location</option>
+                                <option value="">Select Location</option>
                                 @foreach($buildings as $building)
                                     @php
                                         $locationValue = $building->name . ($building->floor ? ' - ' . $building->floor : '');
@@ -57,7 +57,7 @@
                     </div>
 
                     <div class="mb-0">
-                        <label class="form-label small fw-bold text-muted">Detailed Description</label>
+                        <label class="form-label small fw-bold text-muted">Task Instructions</label>
                         <textarea name="description" class="form-control bg-light border-0 @error('description') is-invalid @enderror" 
                                   rows="6" placeholder="Provide extra instructions for the staff...">{{ old('description', $task->description) }}</textarea>
                     </div>
@@ -107,7 +107,7 @@
                         <label class="form-label small fw-bold text-muted">Current Status</label>
                         <select name="status" class="form-select border-2 {{ $task->status === 'completed' ? 'border-success' : 'border-warning' }} rounded-3 shadow-none">
                             <option value="pending" {{ $task->status === 'pending' ? 'selected' : '' }}>🕒 Pending</option>
-                            <option value="in-progress" {{ $task->status === 'in-progress' ? 'selected' : '' }}>⚡ In Progress</option>
+                            <option value="in_progress" {{ $task->status === 'in_progress' ? 'selected' : '' }}>⚡ In Progress</option>
                             <option value="completed" {{ $task->status === 'completed' ? 'selected' : '' }}>✅ Completed</option>
                             <option value="cancelled" {{ $task->status === 'cancelled' ? 'selected' : '' }}>❌ Cancelled</option>
                         </select>
@@ -118,7 +118,7 @@
                     <button type="submit" class="btn btn-primary w-100 rounded-pill mb-2 py-2 fw-bold shadow-sm">
                         <i class="bi bi-check2-circle me-2"></i> Update Task
                     </button>
-                    <a href="{{ route('admin.tasks.index') }}" class="btn btn-link text-muted w-100 text-decoration-none small">Discard Changes</a>
+                    <a href="{{ route('admin.tasks.index') }}" class="btn btn-link text-muted w-100 text-decoration-none small">Cancel</a>
                 </div>
             </div>
         </div>

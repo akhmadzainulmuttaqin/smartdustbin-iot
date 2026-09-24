@@ -4,57 +4,17 @@
 <div class="container-fluid p-0">
     <div class="row g-0">
         <!-- Sidebar remains similar for consistency -->
-        <div class="col-md-3 col-lg-2 sidebar shadow-lg">
-            <div class="sidebar-header d-flex align-items-center">
-                <div class="logo-box me-2 shadow-sm">
-                    <i class="bi bi-recycle text-white"></i>
-                </div>
-                <h5 class="m-0 fw-bold text-white">Staff <span class="text-blue-accent">Panel</span></h5>
-            </div>
-
-            <nav class="nav flex-column custom-nav">
-                <div class="nav-label">Main Menu</div>
-                <a href="{{ route('staff.dashboard') }}" class="nav-link">
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                </a>
-
-                <div class="nav-label mt-4">Tasks & Operations</div>
-                <a href="{{ route('staff.dashboard') }}#assigned-tasks" class="nav-link">
-                    <i class="bi bi-clipboard-check-fill"></i> Assigned Tasks
-                </a>
-
-                <a href="{{ route('staff.report') }}" class="nav-link active">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Report Problem
-                </a>
-
-                <a href="{{ route('staff.history') }}" class="nav-link">
-                    <i class="bi bi-clock-history"></i> History
-                </a>
-
-                <div class="sidebar-footer mt-auto">
-                    <hr class="mx-3 border-secondary opacity-25">
-                    <a href="{{ route('staff.profile') }}" class="nav-link">
-                        <i class="bi bi-person-circle"></i> My Profile
-                    </a>
-                    <a href="{{ route('logout') }}" class="nav-link text-danger logout-btn" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </nav>
-        </div>
-
+        @include('partials.workspace-sidebar')
         <div class="col-md-9 col-lg-10 content-area">
             <div class="header-banner">
                 <div class="overlay p-5">
-                    <div class="d-flex justify-content-between align-items-center">
+                    <div class="overview-heading d-flex justify-content-between align-items-center">
                         <div>
                             <span class="badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
                                 <i class="bi bi-megaphone-fill me-1"></i> MAINTENANCE SYSTEM
                             </span>
                             <h2 class="display-5 fw-bold text-white mb-2">Report Device Problem</h2>
-                            <p class="text-white-50 fs-5 mb-0">Help us keep the smart network running by reporting issues instantly.</p>
+                            <p class="text-white-50 fs-5 mb-0">Report a device problem so your admin can arrange repairs.</p>
                         </div>
                         <a href="{{ route('staff.dashboard') }}" class="btn btn-blur rounded-pill px-4 py-2 fw-bold text-white shadow-sm border-0">
                             <i class="bi bi-arrow-left me-2"></i>Dashboard
@@ -87,7 +47,7 @@
                                         <i class="bi bi-x-lg fs-4"></i>
                                     </div>
                                     <div>
-                                        <h6 class="fw-bold mb-0">Validation Errors</h6>
+                                        <h6 class="fw-bold mb-0">Check These Details</h6>
                                         <ul class="mb-0 small opacity-75">
                                             @foreach ($errors->all() as $error)
                                                 <li>{{ $error }}</li>
@@ -105,7 +65,7 @@
                                     <div class="col-lg-7 p-5">
                                         <div class="mb-5">
                                             <h4 class="fw-bold text-dark mb-2">Issue Details</h4>
-                                            <p class="text-muted small">Please fill in the information below carefully.</p>
+                                            <p class="text-muted small">Choose the device and describe the problem.</p>
                                             <div class="accent-line"></div>
                                         </div>
 
@@ -122,9 +82,9 @@
                                                             if ($device->location) $locDesc[] = $device->location;
                                                             if ($device->floor) $locDesc[] = 'Floor: ' . $device->floor;
                                                             if ($building && $building->description) $locDesc[] = $building->description;
-                                                            $locationStr = implode(' - ', $locDesc) ?: 'Global';
+                                                            $locationStr = implode(' - ', $locDesc) ?: 'No location set';
                                                         @endphp
-                                                        <option value="{{ $device->id }}">{{ $device->name }} ({{ $device->serial_number }}) - {{ $locationStr }}</option>
+                                                        <option value="{{ $device->id }}" @selected(old('device_id', request('device_id')) == $device->id)>{{ $device->name }} ({{ $device->serial_number }}) - {{ $locationStr }}</option>
                                                     @endforeach
                                                 </select>
                                                 <label for="device_id" class="text-muted"><i class="bi bi-cpu me-2"></i>Device ID</label>
@@ -142,7 +102,7 @@
                                             </div>
 
                                             <div class="mb-4">
-                                                <label class="form-label fw-bold text-dark small mb-3">
+                                                <label for="evidence_image" class="form-label fw-bold text-dark small mb-3">
                                                     <i class="bi bi-camera-fill me-2 text-primary"></i>EVIDENCE IMAGE
                                                 </label>
                                                 <div class="file-drop-zone rounded-4 text-center p-4 border-dashed" id="dropZone">
@@ -152,7 +112,7 @@
                                                     <button type="button" class="btn btn-outline-primary rounded-pill px-4 btn-sm" onclick="document.getElementById('evidence_image').click()">
                                                         Browse Files
                                                     </button>
-                                                    <input type="file" name="evidence_image" id="evidence_image" class="d-none" accept="image/*" required onchange="previewImage(this)">
+                                                    <input type="file" name="evidence_image" id="evidence_image" class="form-control mt-3" accept="image/png,image/jpeg" required onchange="previewImage(this)">
                                                     
                                                     <div id="imagePreviewContainer" class="mt-3 d-none">
                                                         <div class="position-relative d-inline-block">
@@ -167,7 +127,7 @@
 
                                             <div class="form-floating mb-5">
                                                 <textarea name="staff_review" id="staff_review" class="form-control modern-control" style="height: 150px" placeholder="Describe the problem..." required></textarea>
-                                                <label for="staff_review" class="text-muted"><i class="bi bi-chat-left-text me-2"></i>Staff Review / Description</label>
+                                                <label for="staff_review" class="text-muted"><i class="bi bi-chat-left-text me-2"></i>Describe the Problem</label>
                                             </div>
 
                                             <div class="d-grid mb-3">
@@ -177,7 +137,7 @@
                                                 </button>
                                             </div>
                                             <p class="text-center text-muted small mb-0">
-                                                <i class="bi bi-shield-check me-1 text-success"></i> Your report will be sent directly to admin for review.
+                                                <i class="bi bi-shield-check me-1 text-success"></i> Your admin can review this report after you submit it.
                                             </p>
                                         </form>
                                     </div>
@@ -189,29 +149,29 @@
                                                 <i class="bi bi-tools"></i>
                                             </div>
                                             <h3 class="fw-bold mb-3">Why Report?</h3>
-                                            <p class="opacity-75 lead fs-6">Timely reporting ensures that our waste management network remains efficient and avoids overflow issues.</p>
+                                            <p class="opacity-75 lead fs-6">Reporting problems helps your team fix devices and prevent overflowing bins.</p>
                                         </div>
 
                                         <div class="mt-4 pt-4 border-top border-white border-opacity-25 animate__animated animate__fadeInRight" style="animation-delay: 0.2s">
                                             <div class="d-flex mb-4">
                                                 <div class="me-3 fs-3 text-warning"><i class="bi bi-lightning-charge"></i></div>
                                                 <div>
-                                                    <h6 class="fw-bold mb-1">Instant Response</h6>
-                                                    <p class="small opacity-75 mb-0">Admins are notified immediately after your submission.</p>
+                                                    <h6 class="fw-bold mb-1">Admin Review</h6>
+                                                    <p class="small opacity-75 mb-0">Your admin can view the report in Inbox Reports.</p>
                                                 </div>
                                             </div>
                                             <div class="d-flex mb-4">
                                                 <div class="me-3 fs-3 text-info"><i class="bi bi-geo-alt"></i></div>
                                                 <div>
                                                     <h6 class="fw-bold mb-1">Accurate Location</h6>
-                                                    <p class="small opacity-75 mb-0">Make sure to select the correct device for the tech team.</p>
+                                                    <p class="small opacity-75 mb-0">Choose the correct device so staff know where to go.</p>
                                                 </div>
                                             </div>
                                             <div class="d-flex">
                                                 <div class="me-3 fs-3 text-success"><i class="bi bi-clipboard-data"></i></div>
                                                 <div>
                                                     <h6 class="fw-bold mb-1">Work Tracking</h6>
-                                                    <p class="small opacity-75 mb-0">Your reports are logged in your performance history.</p>
+                                                    <p class="small opacity-75 mb-0">Your report details are saved for your admin to review.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -341,8 +301,8 @@
                 preview.src = e.target.result;
                 container.classList.remove('d-none');
                 // hide placeholder bits
-                dropZone.querySelectorAll('i, p, button').forEach(el => {
-                    if (el.id !== 'imagePreviewContainer') el.classList.add('d-none');
+                dropZone.querySelectorAll(':scope > i, :scope > p, :scope > button').forEach(el => {
+                    el.classList.add('d-none');
                 });
             }
 
@@ -359,7 +319,7 @@
         container.classList.add('d-none');
         
         // show placeholder bits again
-        dropZone.querySelectorAll('i, p, button').forEach(el => {
+        dropZone.querySelectorAll(':scope > i, :scope > p, :scope > button').forEach(el => {
             el.classList.remove('d-none');
         });
     }
@@ -395,5 +355,4 @@
 </script>
 
 <!-- Add Animate.css for extra polish -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

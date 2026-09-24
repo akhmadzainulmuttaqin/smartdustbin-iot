@@ -4,14 +4,14 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Company;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CompanySetupTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     /**
      * Test admin registration redirects to company setup and sets status to pending_setup.
@@ -49,7 +49,7 @@ class CompanySetupTest extends TestCase
     /**
      * Test that only admins with pending_setup status can access company setup.
      */
-    public function test_only_pending_setup_admins_can_access_company_setup()
+    public function test_staff_and_admins_with_a_company_cannot_access_company_setup()
     {
         // 1. Staff cannot access
         $staff = User::factory()->create([
@@ -63,6 +63,7 @@ class CompanySetupTest extends TestCase
         $approvedAdmin = User::factory()->create([
             'role' => 'admin',
             'status' => 'approved',
+            'company_id' => Company::create(['name' => 'Existing company'])->id,
         ]);
         $response = $this->actingAs($approvedAdmin)->get('/company-setup');
         $response->assertRedirect('/');

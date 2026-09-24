@@ -31,7 +31,7 @@ class UsersController extends Controller
     {
         // Only allow viewing staff details
         if ($user->role !== 'staff') {
-            return redirect()->route('admin.users.index')->with('error', 'Unauthorized action.');
+            return redirect()->route('admin.users.index')->with('error', 'You do not have permission to do this.');
         }
 
         // Fetch user's tasks if necessary
@@ -69,7 +69,7 @@ class UsersController extends Controller
     {
         // Prevent editing admins or system admins
         if ($user->role !== 'staff') {
-            return redirect()->route('admin.users.index')->with('error', 'Unauthorized action.');
+            return redirect()->route('admin.users.index')->with('error', 'You do not have permission to do this.');
         }
         return view('admin.users.edit', compact('user'));
     }
@@ -79,7 +79,7 @@ class UsersController extends Controller
         $oldData = $user->attributesToArray();
         
         if ($user->role !== 'staff') {
-            return redirect()->route('admin.users.index')->with('error', 'Unauthorized action.');
+            return redirect()->route('admin.users.index')->with('error', 'You do not have permission to do this.');
         }
 
         $data = $request->validate([
@@ -101,7 +101,7 @@ class UsersController extends Controller
     {
         // Prevent deleting admins or system admins
         if ($user->role !== 'staff') {
-            return redirect()->route('admin.users.index')->with('error', 'Unauthorized action.');
+            return redirect()->route('admin.users.index')->with('error', 'You do not have permission to do this.');
         }
 
         // Log the user deletion activity before deleting

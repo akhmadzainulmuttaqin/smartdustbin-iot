@@ -6,10 +6,10 @@
     <div class="mb-4 d-flex align-items-center justify-content-between">
         <div>
             <a href="{{ route('admin.users.index') }}" class="text-decoration-none text-muted small fw-bold">
-                <i class="bi bi-arrow-left me-1"></i> BACK TO DIRECTORY
+                <i class="bi bi-arrow-left me-1"></i> BACK TO USERS
             </a>
             <h2 class="fw-bold text-dark mt-2">Member Profile</h2>
-            <p class="text-muted small mb-0">Detailed information and performance metrics for system staff.</p>
+            <p class="text-muted small mb-0">View this staff member’s contact details and task progress.</p>
         </div>
         <div class="d-flex gap-2">
             <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary rounded-pill px-4">
@@ -56,7 +56,7 @@
 
             <!-- Performance Card -->
             <div class="card border-0 shadow-premium rounded-5 p-4 bg-dark text-white">
-                <h6 class="fw-bold mb-4 opacity-75 uppercase tracking-wider">Performance Metrics</h6>
+                <h6 class="fw-bold mb-4 opacity-75 uppercase tracking-wider">Task Summary</h6>
                 <div class="row text-center g-3">
                     <div class="col-6">
                         <div class="p-3 rounded-4 bg-white bg-opacity-10">
@@ -118,7 +118,7 @@
             <!-- Recent Processing Tasks -->
             <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white">
                 <div class="card-header bg-white border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
-                    <h5 class="fw-bold m-0">Recent Assigned Tasks</h5>
+                    <h5 class="fw-bold m-0">Recent Tasks</h5>
                     <span class="badge bg-light text-muted fw-normal rounded-pill px-3">Latest 5 tasks</span>
                 </div>
                 <div class="card-body p-0">

@@ -2,39 +2,18 @@
 
 @section('admin_content')
 <div class="container-fluid p-0">
-    <!-- Admin Hero Banner -->
-    <div class="admin-hero banner-glass mb-4">
-        <div class="overlay p-5 d-flex align-items-center">
-            <div class="container-fluid">
-                <div class="row align-items-center">
-                    <div class="col-md-7">
-                        <span class="badge bg-primary text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm animate__animated animate__fadeInDown">
-                            <i class="bi bi-building me-1"></i> {{ strtoupper(auth()->user()->company->name ?? 'System Control Center') }}
-                        </span>
-                        <h1 class="display-5 fw-bold text-white mb-2 animate__animated animate__fadeInLeft">Admin Dashboard</h1>
-                        <p class="text-white-50 fs-5 mb-0 animate__animated animate__fadeInUp animate__delay-1s">
-                            Welcome back, <span class="text-white fw-bold">{{ auth()->user()->name }}</span>. Monitoring active for <span class="text-blue-accent fw-bold">{{ auth()->user()->company->name ?? 'Global Network' }}</span>.
-                        </p>
-                    </div>
-                    <div class="col-md-5 text-md-end mt-4 mt-md-0">
-                        <div class="glass-status p-3 rounded-4 d-inline-block shadow-sm animate__animated animate__fadeInRight">
-                            <div class="d-flex align-items-center text-white">
-                                <div class="pulse-green me-3"></div>
-                                <div>
-                                    <h5 class="mb-0 fw-bold">Online</h5>
-                                    <small class="opacity-75">All sensors communicating</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<div class="overview-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Admin Dashboard<span>.</span></h1><p>Welcome back, {{ auth()->user()->name }}. Manage your bins, staff and tasks.</p></div><span class="workspace-date"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ now()->format('d M Y') }}</span></div>
+<section class="overview-banner compact-banner"><div><span class="banner-kicker">{{ auth()->user()->company->name ?? 'YOUR ORGANIZATION' }}</span><h2>Manage your work.<br>Keep spaces clean.</h2><p>{{ $activeDevices }} of {{ $totalDevices }} devices marked active. @if($fullBins > 0) {{ $fullBins }} bins need attention. @else No full bins need attention. @endif</p></div><div class="banner-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center"><i class="bi bi-recycle"></i></div><span class="orbit-node node-one"><i class="bi bi-trash3"></i></span><span class="orbit-node node-two"><i class="bi bi-broadcast"></i></span></div></section>
+    <div class="px-4 pb-5">
+        <div class="workspace-quick-actions mb-4">
+            <div><span class="eyebrow">DAILY OPERATIONS</span><strong>Keep your spaces running smoothly.</strong></div>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-primary" href="{{ route('admin.devices.create') }}"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Add device</a>
+                <a class="btn btn-primary" href="{{ route('admin.tasks.create') }}"><i class="bi bi-clipboard-plus me-1" aria-hidden="true"></i> Assign task</a>
             </div>
         </div>
-    </div>
-
-    <div class="px-4 pb-5">
         <!-- Stats Row -->
-        <div class="row g-4 mb-5">
+        <div class="row g-4 mb-5 statistics-grid statistics-grid--4">
             <div class="col-md-3">
                 <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                     <div class="d-flex justify-content-between align-items-start">
@@ -45,7 +24,7 @@
                         <div class="glass-icon"><i class="bi bi-trash3-fill"></i></div>
                     </div>
                     <div class="mt-3 d-flex align-items-center">
-                        <span class="badge bg-white bg-opacity-20 rounded-pill small">System Managed</span>
+                        <span class="badge bg-white bg-opacity-20 rounded-pill small">Registered bins</span>
                     </div>
                 </div>
             </div>
@@ -59,7 +38,7 @@
                         <div class="glass-icon"><i class="bi bi-broadcast-pin"></i></div>
                     </div>
                     <div class="mt-3 d-flex align-items-center text-white-50 small">
-                        <i class="bi bi-arrow-up-circle-fill me-1 text-white"></i> {{ $totalDevices > 0 ? number_format(($activeDevices / $totalDevices) * 100, 1) : 0 }}% Coverage
+                        <i class="bi bi-arrow-up-circle-fill me-1 text-white"></i> {{ $totalDevices > 0 ? number_format(($activeDevices / $totalDevices) * 100, 1) : 0 }}% active
                     </div>
                 </div>
             </div>
@@ -97,94 +76,7 @@
             </div>
         </div>
 
-        <!-- Real-Time Grid -->
-        <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white mb-5 animate__animated animate__fadeIn">
-            <div class="card-header bg-white border-0 p-4 d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold m-0"><i class="bi bi-activity text-primary me-2"></i>Live Device Monitoring</h5>
-                <div class="d-flex align-items-center">
-                    <span class="pulsating-dot me-2"></span>
-                    <small class="text-muted fw-bold small">REAL-TIME MONITORING</small>
-                </div>
-            </div>
-            <div class="card-body p-4">
-                @if($devices->count() > 0)
-                    <div class="row g-4">
-                        @foreach($devices as $device)
-                            <div class="col-md-4">
-                                <div class="device-card-premium rounded-4 border p-3 h-100 transition-all">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <div>
-                                            <h6 class="fw-bold text-dark m-0">{{ $device->name }}</h6>
-                                            <div class="text-muted small mt-1">
-                                                <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                                    <i class="bi bi-geo-alt-fill text-primary"></i>
-                                                    <span>{{ $device->location ?? 'Global' }}</span>
-                                                    @if($device->floor)
-                                                        <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.6rem;">{{ $device->floor }}</span>
-                                                    @endif
-                                                </div>
-                                                @php
-                                                    $building = \App\Models\Building::where('name', $device->location)->where('floor', $device->floor)->first();
-                                                @endphp
-                                                @if($building && $building->description)
-                                                    <small class="d-block text-muted mt-1" style="font-size: 0.72rem; font-style: italic; opacity: 0.85;">{{ $building->description }}</small>
-                                                @endif
-                                            </div>
-                                        </div>
-                                        <span class="badge {{ $device->status === 'active' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} rounded-pill px-3 py-1 urban-badge">
-                                            {{ strtoupper($device->status) }}
-                                        </span>
-                                    </div>
-
-                                    <div class="row align-items-center mb-3">
-                                        <div class="col-6">
-                                            @php
-                                                $capacity = $device->capacity ?? 0;
-                                                $gaugeColor = $capacity >= 80 ? '#ef4444' : ($capacity >= 50 ? '#f59e0b' : '#3b82f6');
-                                            @endphp
-                                            <div class="gauge-compact" style="--percent: {{ $capacity }}; --color: {{ $gaugeColor }};">
-                                                <div class="gauge-inner">
-                                                    <span class="fw-bold {{ $capacity >= 80 ? 'text-danger' : 'text-primary' }}">{{ round($capacity) }}%</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="mb-2">
-                                                <small class="text-muted d-block lh-1 small mb-1">SERIAL ID</small>
-                                                <span class="fw-bold small text-dark">{{ $device->serial_number ?? 'N/A' }}</span>
-                                            </div>
-                                            <div>
-                                                <small class="text-muted d-block lh-1 small mb-1">HEALTH</small>
-                                                @if($device->status === 'active')
-                                                    <span class="text-success small fw-bold">OPTIMAL</span>
-                                                @else
-                                                    <span class="text-warning small fw-bold">CHECKUP</span>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-light mt-auto">
-                                        <small class="text-muted small" style="font-size: 0.65rem;">Updated {{ $device->last_seen ? $device->last_seen->diffForHumans() : 'Never' }}</small>
-                                        <a href="{{ route('admin.devices.edit', $device) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold" style="font-size: 0.7rem;">
-                                            COMMAND <i class="bi bi-terminal ms-1"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-5">
-                        <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-state-4811123-4008137.png" style="height: 150px; opacity: 0.6;">
-                        <p class="text-muted mt-3">No dustbins registered in the system yet.</p>
-                        <a href="{{ route('admin.devices.create') }}" class="btn btn-primary rounded-pill px-5 py-2 shadow-blue fw-bold">
-                            <i class="bi bi-plus-lg me-1"></i>ADD FIRST BIN
-                        </a>
-                    </div>
-                @endif
-            </div>
-        </div>
+        @include('partials.device-monitor')
 
         <!-- Management Sections -->
         <div class="row g-4 mb-4">
@@ -197,7 +89,7 @@
                             </div>
                             <div>
                                 <h4 class="fw-bold mb-0 text-dark">System Management</h4>
-                                <p class="text-muted small mb-0">Core organizational control & workflows</p>
+                                <p class="text-muted small mb-0">Manage your team, devices and tasks.</p>
                             </div>
                         </div>
                         <div class="row g-4 justify-content-center">
@@ -232,13 +124,13 @@
                                 <i class="bi bi-bar-chart-line"></i>
                             </div>
                             <div>
-                                <h4 class="fw-bold mb-1 text-dark">Big Data & Insights</h4>
-                                <p class="text-muted small mb-0">Analytics, trends and efficiency reports</p>
+                                <h4 class="fw-bold mb-1 text-dark">Reports & Analytics</h4>
+                                <p class="text-muted small mb-0">View bin fill levels and waste trends.</p>
                             </div>
                         </div>
                         <a href="{{ route('admin.analytics.index') }}" class="btn btn-analytics mt-2 shadow-sm">
                             <div class="d-flex justify-content-between align-items-center w-100">
-                                <span class="fw-bold">LAUNCH ANALYTICS SUITE</span>
+                                <span class="fw-bold">VIEW ANALYTICS</span>
                                 <i class="bi bi-arrow-right-circle-fill fs-4"></i>
                             </div>
                         </a>
@@ -407,36 +299,7 @@
     .transition-all { transition: all 0.25s ease; }
 </style>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        function updateAdminGauges() {
-            fetch('/api/sensor/devices/live')
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success && data.data) {
-                        data.data.forEach(device => {
-                            const cards = document.querySelectorAll('.device-card-premium');
-                            cards.forEach(card => {
-                                if (card.querySelector('h6').textContent.trim() === device.name) {
-                                    const gauge = card.querySelector('.gauge-compact');
-                                    const span = card.querySelector('.gauge-inner span');
-                                    const percent = Math.round(device.capacity);
-                                    const color = percent >= 80 ? '#ef4444' : (percent >= 50 ? '#f59e0b' : '#3b82f6');
-                                    
-                                    gauge.style.setProperty('--percent', percent);
-                                    gauge.style.setProperty('--color', color);
-                                    span.textContent = percent + '%';
-                                    span.classList.toggle('text-danger', percent >= 80);
-                                    span.classList.toggle('text-primary', percent < 80);
-                                }
-                            });
-                        });
-                    }
-                });
-        }
-        setInterval(updateAdminGauges, 2000);
-    });
-</script>
+
 
 <!-- Add Animate.css -->
 

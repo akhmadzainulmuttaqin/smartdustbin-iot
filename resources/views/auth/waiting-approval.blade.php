@@ -18,16 +18,16 @@
                 
                 <div class="alert alert-info border-0 rounded-3 py-3 mb-4">
                     <i class="bi bi-info-circle-fill me-2"></i>
-                    Your account is currently <strong>Pending Approval</strong> by the System Administrator.
+                    Your account is <strong>Pending Approval</strong> by the Super Admin.
                 </div>
                 
                 <p class="text-muted small mb-5">
-                    We will review your application shortly. Once approved, you will be able to access the Admin Dashboard and start managing your smart dustbins.
+                    You can open the Admin Dashboard and manage your bins once the Super Admin approves your account.
                 </p>
                 
                 <div class="d-grid">
                     <a href="{{ route('login') }}" class="btn btn-primary btn-lg rounded-pill fw-bold py-3 shadow-sm">
-                        Back to Login
+                        Back to Log in
                     </a>
                 </div>
             </div>

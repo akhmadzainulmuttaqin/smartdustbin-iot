@@ -101,7 +101,7 @@ class DustbinFullNotification extends Notification implements ShouldQueue
             ->subject('⚠️ Dustbin Full Alert - Action Required')
             ->greeting('Hello ' . $notifiable->name . ',')
             ->line('The dustbin **' . $this->device->name . '** has reached ' . $this->device->capacity . '% capacity.')
-            ->line('Please arrange for immediate clearance to prevent overflow.')
+            ->line('Please empty the bin soon to prevent overflow.')
             ->action('View Device Details', url('/staff/dashboard'))
             ->line('Device Status:')
             ->line('• Name: ' . $this->device->name)

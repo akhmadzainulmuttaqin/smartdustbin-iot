@@ -4,60 +4,19 @@
 <div class="container-fluid p-0">
     <div class="row g-0">
         <!-- Sidebar -->
-        <div class="col-md-3 col-lg-2 sidebar shadow-lg">
-            <div class="sidebar-header d-flex align-items-center">
-                <div class="logo-box me-2 shadow-sm">
-                    <i class="bi bi-recycle text-white"></i>
-                </div>
-                <h5 class="m-0 fw-bold text-white">Staff <span class="text-blue-accent">Panel</span></h5>
-            </div>
-
-            <nav class="nav flex-column custom-nav">
-                <div class="nav-label">Main Menu</div>
-                <a href="{{ route('staff.dashboard') }}" class="nav-link">
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                </a>
-
-                <div class="nav-label mt-4">Tasks & Operations</div>
-                <a href="{{ route('staff.dashboard') }}#assigned-tasks" class="nav-link">
-                    <i class="bi bi-clipboard-check-fill"></i> Assigned Tasks
-                </a>
-
-                <a href="{{ route('staff.report') }}" class="nav-link">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Report Problem
-                </a>
-
-                <a href="{{ route('staff.history') }}" class="nav-link {{ request()->routeIs('staff.history') ? 'active' : '' }}">
-                    <i class="bi bi-clock-history"></i> History
-                </a>
-
-                <div class="sidebar-footer mt-auto">
-                    <hr class="mx-3 border-secondary opacity-25">
-                    <a href="{{ route('staff.profile') }}" class="nav-link">
-                        <i class="bi bi-person-circle"></i> My Profile
-                    </a>
-                    <a href="{{ route('logout') }}" class="nav-link text-danger logout-btn" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </nav>
-        </div>
-
-        <!-- Main Content -->
+        @include('partials.workspace-sidebar')
         <div class="col-md-9 col-lg-10 content-area">
             <!-- Header Section -->
-            <div class="d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
+            <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
                 <div class="animate__animated animate__fadeInLeft">
                     <span class="badge bg-success text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
                         <i class="bi bi-journal-check me-1"></i> PERFORMANCE LOG
                     </span>
                     <h2 class="fw-bold text-dark m-0">Work History</h2>
-                    <p class="text-muted small mb-0">Audit trail of your completed maintenance work and sensor alerts.</p>
+                    <p class="text-muted small mb-0">View your completed tasks and bin alerts.</p>
                 </div>
                 <a href="{{ route('staff.dashboard') }}" class="btn btn-light border rounded-pill px-4 py-2 fw-bold shadow-sm animate__animated animate__fadeInRight transition-all">
-                    <i class="bi bi-arrow-left me-2"></i>Back to Ops
+                    <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
                 </a>
             </div>
 
@@ -77,7 +36,7 @@
                 @endif
 
                 <!-- Performance Stats -->
-                <div class="row g-4 mb-5">
+                <div class="row g-4 mb-5 statistics-grid statistics-grid--2">
                     <div class="col-md-4">
                         <div class="stats-glass bg-success-gradient animate__animated animate__fadeInUp">
                             <div class="d-flex align-items-center">
@@ -85,7 +44,7 @@
                                     <i class="bi bi-check-all"></i>
                                 </div>
                                 <div>
-                                    <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">LIFETIME COMPLETED</p>
+                                    <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">TOTAL COMPLETED</p>
                                     <h4 class="fw-bold text-white mb-0">{{ $completedTasks->total() }} Tasks</h4>
                                 </div>
                             </div>
@@ -139,11 +98,11 @@
                                                             <i class="bi bi-trash3"></i>
                                                         </div>
                                                         <div>
-                                                            <div class="fw-bold text-dark small">{{ $task->device->name ?? 'System Unit' }}</div>
+                                                            <div class="fw-bold text-dark small">{{ $task->device->name ?? 'Unknown device' }}</div>
                                                             <div class="text-muted small mt-1">
                                                                 <div class="d-flex align-items-center gap-1.5 flex-wrap">
                                                                     <i class="bi bi-geo-alt text-primary" style="font-size: 0.75rem;"></i>
-                                                                    <span style="font-size: 0.68rem;">{{ $task->device->location ?? 'Global' }}</span>
+                                                                    <span style="font-size: 0.68rem;">{{ $task->device->location ?? 'No location set' }}</span>
                                                                     @if($task->device && $task->device->floor)
                                                                         <span class="badge bg-light text-secondary border px-1.5 py-0.5 rounded-pill" style="font-size: 0.55rem;">{{ $task->device->floor }}</span>
                                                                     @endif
@@ -204,8 +163,8 @@
                                 <div class="empty-state-icon bg-light rounded-circle d-inline-flex p-5 mb-4 border border-white shadow-sm">
                                     <i class="bi bi-clipboard-x text-muted display-4"></i>
                                 </div>
-                                <h5 class="fw-bold text-dark">No Finished Jobs</h5>
-                                <p class="text-muted px-4">You haven't completed any maintenance tasks yet. Start operations to see your history here.</p>
+                                <h5 class="fw-bold text-dark">No Completed Tasks Yet</h5>
+                                <p class="text-muted px-4">Complete a task to see it listed here.</p>
                                 <a href="{{ route('staff.dashboard') }}" class="btn btn-primary rounded-pill px-4 shadow-blue fw-bold mt-2">
                                     Start Now <i class="bi bi-lightning-auto ms-1"></i>
                                 </a>
@@ -213,6 +172,17 @@
                         @endif
                     </div>
                 </div>
+                @if($completedSchedules->isNotEmpty())
+                    <section class="card mt-4 p-4">
+                        <h3 class="h5">Completed Cleaning Schedules</h3>
+                        <div class="table-responsive"><table class="table mb-0">
+                            <thead><tr><th>Device</th><th>Scheduled Date</th><th>Time</th><th>Status</th></tr></thead>
+                            <tbody>@foreach($completedSchedules as $schedule)
+                                <tr><td>{{ $schedule->device->name ?? 'Unavailable device' }}</td><td>{{ $schedule->date?->format('d M Y') ?? 'Not set' }}</td><td>{{ $schedule->time ?? 'Not set' }}</td><td>Completed</td></tr>
+                            @endforeach</tbody>
+                        </table></div>
+                    </section>
+                @endif
             </div>
         </div>
     </div>
@@ -310,5 +280,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

@@ -3,17 +3,17 @@
 @section('admin_content')
 <div class="container-fluid p-0">
     <!-- Header Section -->
-    <div class="row g-0 mb-4 px-4 pt-2">
+    <div class="workspace-page-heading row g-0 mb-4 px-4 pt-2">
         <div class="col-md-7">
             <span class="badge bg-primary text-white mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm animate__animated animate__fadeInDown">
-                <i class="bi bi-building me-1"></i> BUILDING MANAGEMENT
+                <i class="bi bi-building me-1"></i> LOCATIONS
             </span>
-            <h2 class="fw-bold text-dark m-0 animate__animated animate__fadeInLeft">Mall Area Directory</h2>
-            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Register and manage specific areas within the shopping mall (e.g., Food Court, Parking).</p>
+            <h2 class="fw-bold text-dark m-0 animate__animated animate__fadeInLeft">Mall Areas</h2>
+            <p class="text-muted small mb-0 animate__animated animate__fadeInUp">Add and manage mall areas, such as the Food Court or car park.</p>
         </div>
         <div class="col-md-5 text-md-end mt-3 mt-md-0 d-flex align-items-center justify-content-md-end">
             <a href="{{ route('admin.buildings.create') }}" class="btn btn-primary rounded-pill px-4 py-2 shadow-blue fw-bold animate__animated animate__fadeInRight">
-                <i class="bi bi-plus-circle me-2"></i>REGISTER NEW AREA
+                <i class="bi bi-plus-circle me-2"></i>ADD AREA
             </a>
         </div>
     </div>
@@ -23,7 +23,7 @@
         <div class="card border-0 shadow-premium rounded-5 overflow-hidden bg-white animate__animated animate__fadeIn">
             <div class="card-header bg-white border-0 p-4 pb-2">
                 <h5 class="fw-bold m-0 d-flex align-items-center">
-                    <i class="bi bi-list-nested text-primary me-2"></i>Building List
+                    <i class="bi bi-list-nested text-primary me-2"></i>Area List
                     <span class="badge bg-light text-muted rounded-pill ms-3 small fw-normal">{{ $buildings->total() }} buildings</span>
                 </h5>
             </div>
@@ -33,11 +33,11 @@
                         <thead class="table-light-premium">
                             <tr>
                                 <th class="ps-4">ID</th>
-                                <th>AREA / SECTION NAME</th>
+                                <th>AREA NAME</th>
                                 <th>FLOOR</th>
                                 <th>DESCRIPTION</th>
                                 <th>STATUS</th>
-                                <th class="text-end pe-4">MANAGEMENT</th>
+                                <th class="text-end pe-4">ACTIONS</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -92,7 +92,7 @@
                                 <td colspan="6" class="text-center py-5">
                                     <p class="text-muted mt-3 fw-bold">No areas registered yet.</p>
                                     <a href="{{ route('admin.buildings.create') }}" class="btn btn-primary rounded-pill px-5 py-2 shadow-blue">
-                                        <i class="bi bi-plus-lg me-1"></i>REGISTER FIRST AREA
+                                        <i class="bi bi-plus-lg me-1"></i>ADD FIRST AREA
                                     </a>
                                 </td>
                             </tr>
@@ -176,6 +176,4 @@
 
     .transition-all { transition: all 0.2s ease; }
 </style>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

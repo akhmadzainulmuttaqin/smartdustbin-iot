@@ -17,10 +17,8 @@ class ReportController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        // Mark all unviewed as viewed in DB (for sidebar badge and NEXT visit)
-        MaintenanceLog::where('is_viewed', false)->update(['is_viewed' => true]);
-
-        return view('admin.reports.index', compact('reports'));
+        $activeReportsCount = MaintenanceLog::where('is_viewed', false)->count();
+        return view('admin.reports.index', compact('reports', 'activeReportsCount'));
     }
 
     /**
@@ -28,6 +26,9 @@ class ReportController extends Controller
      */
     public function show(MaintenanceLog $report)
     {
+        if (!$report->is_viewed) {
+            $report->update(['is_viewed' => true]);
+        }
         $report->load(['device', 'reporter']);
         return view('admin.reports.show', compact('report'));
     }

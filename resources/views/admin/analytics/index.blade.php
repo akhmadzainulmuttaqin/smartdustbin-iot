@@ -3,13 +3,13 @@
 @section('admin_content')
 <div class="p-0">
     <!-- Premium Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
+    <div class="workspace-page-heading d-flex justify-content-between align-items-center mb-5 animate__animated animate__fadeIn">
         <div>
             <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill fw-bold urban-badge shadow-sm">
-                <i class="bi bi-graph-up-arrow me-1"></i> INTELLIGENCE SUITE
+                <i class="bi bi-graph-up-arrow me-1"></i> REPORTS
             </span>
             <h2 class="fw-bold text-dark m-0">Waste Analytics</h2>
-            <p class="text-muted small mb-0">Deep-dive into filling patterns and operational efficiency across all sectors.</p>
+            <p class="text-muted small mb-0">View bin fill levels and waste trends by area.</p>
         </div>
         <div class="text-end">
             <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-blue animate__animated animate__fadeInRight transition-all" data-bs-toggle="modal" data-bs-target="#exportModal">
@@ -19,7 +19,7 @@
     </div>
 
     <!-- Analytics Overview Stats -->
-    <div class="row g-4 mb-5">
+    <div class="row g-4 mb-5 statistics-grid statistics-grid--3">
         <div class="col-md-4">
             <div class="stats-glass bg-primary-gradient animate__animated animate__fadeInUp">
                 <div class="d-flex align-items-center">
@@ -27,7 +27,7 @@
                         <i class="bi bi-trash3"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">TOTAL HARDWARE</p>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">TOTAL DEVICES</p>
                         <h4 class="fw-bold text-white mb-0">{{ $totalDevices }} Units</h4>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                         <i class="bi bi-broadcast"></i>
                     </div>
                     <div>
-                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">ACTIVE FEED</p>
+                        <p class="text-white-50 small fw-bold mb-1 uppercase tracking-wider">ACTIVE DEVICES</p>
                         <h4 class="fw-bold text-white mb-0">{{ $activeDevices }} Online</h4>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                         <i class="bi bi-geo-alt"></i>
                     </div>
                     <div>
-                        <p class="text-muted small fw-bold mb-1 uppercase tracking-wider font-inter">DEPLOYED AREAS</p>
+                        <p class="text-muted small fw-bold mb-1 uppercase tracking-wider font-inter">LOCATIONS</p>
                         <h4 class="fw-bold text-dark mb-0 font-inter">{{ count($areas) ?? 0 }} Zones</h4>
                     </div>
                 </div>
@@ -70,8 +70,8 @@
             <div class="card border-0 shadow-premium rounded-5 overflow-hidden chart-card-container h-100">
                 <div class="card-header bg-white border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
                     <div>
-                        <h5 class="fw-bold mb-0 text-dark">Capacity Area</h5>
-                        <p class="text-muted small mb-0">Real-time breakdown of waste concentration by geographic zone</p>
+                        <h5 class="fw-bold mb-0 text-dark">Fill Levels by Area</h5>
+                        <p class="text-muted small mb-0">Compare bin fill levels across areas.</p>
                     </div>
                     <div class="live-indicator">
                         <span class="pulsating-dot me-2"></span> LIVE DATA
@@ -93,10 +93,10 @@
                         <div class="insight-icon-container mb-3 shadow-lg animate__animated animate__pulse animate__infinite">
                             <i class="bi bi-lightbulb-fill text-warning"></i>
                         </div>
-                        <h4 class="fw-bold text-white mb-3">Operational Insight</h4>
+                        <h4 class="fw-bold text-white mb-3">Collection Tips</h4>
                         <p class="text-white-50 small pe-3" style="line-height: 1.6;">
-                            System analysis indicates that high-density sectors may require priority collection intervals. 
-                            <strong>Action Suggested:</strong> Optimize routing for the FoodCourt area during peak hours.
+                            Busy areas may need more frequent bin collections.
+                            <strong>Tip:</strong> Check Food Court bins more often during busy hours.
                         </p>
                     </div>
                     
@@ -122,8 +122,8 @@
         <div class="modal-content border-0 shadow-lg rounded-5 overflow-hidden">
             <div class="modal-header bg-primary-gradient p-4 text-white border-0 position-relative">
                 <div class="z-3">
-                    <h5 class="modal-title fw-bold" id="exportModalLabel">Fleet Research Export</h5>
-                    <p class="text-white-50 small mb-0">Generate strategic PDF intelligence reports.</p>
+                    <h5 class="modal-title fw-bold" id="exportModalLabel">Download Analytics Report</h5>
+                    <p class="text-white-50 small mb-0">Choose a date range and area for your PDF report.</p>
                 </div>
                 <button type="button" class="btn-close btn-close-white position-absolute end-0 top-0 m-4 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
                 <div class="modal-header-pattern"></div>
@@ -131,7 +131,7 @@
             <form action="{{ route('admin.analytics.export') }}" method="GET">
                 <div class="modal-body p-4 pt-5">
                     <div class="mb-4">
-                        <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">TEMPORAL WINDOW</label>
+                        <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">DATE RANGE</label>
                         <div class="input-group premium-input-group">
                             <span class="input-group-text bg-light border-0"><i class="bi bi-calendar-range text-primary"></i></span>
                             <input type="date" class="form-control" name="start_date" required value="{{ $startDate->format('Y-m-d') }}">
@@ -141,22 +141,22 @@
                     </div>
                     
                     <div class="mb-4">
-                        <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">ZONE FILTER</label>
+                        <label class="form-label small fw-bold text-muted uppercase tracking-wider mb-2">AREA</label>
                         <div class="input-group premium-input-group">
                             <span class="input-group-text bg-light border-0"><i class="bi bi-map text-primary"></i></span>
                             <select class="form-select border-0 bg-light" name="area">
-                                <option value="">Global Fleet Analysis</option>
+                                <option value="">All Areas</option>
                                 @foreach($areas as $area)
-                                    <option value="{{ $area }}">{{ $area }} Sector</option>
+                                    <option value="{{ $area }}">{{ $area }}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer border-0 p-4 pt-2">
-                    <button type="button" class="btn btn-light rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Decline</button>
+                    <button type="button" class="btn btn-light rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-blue">
-                        <i class="bi bi-shield-check me-2"></i>Execute Export
+                        <i class="bi bi-shield-check me-2"></i>Download PDF
                     </button>
                 </div>
             </form>
@@ -164,7 +164,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('vendor/chart.js/chart.umd.min.js') }}"></script>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -342,5 +342,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

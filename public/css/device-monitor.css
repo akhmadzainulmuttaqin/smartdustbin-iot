@@ -1,0 +1,31 @@
+/* Live monitoring cards shared by the admin and staff dashboards. */
+.device-monitor{margin-bottom:32px;background:#fff;border:1px solid #dfe8e2;border-radius:18px;padding:26px;min-width:0}
+.monitor-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.is-workspace .monitor-heading h2{font-size:22px;font-weight:700;letter-spacing:-.6px;margin:8px 0;color:#203c34}
+.monitor-heading p{font-size:12px;color:#687e71;margin:0;line-height:1.7}
+.monitor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:23px 0;padding:13px 0;border-block:1px solid #edf1ed;flex-wrap:wrap}
+.monitor-connection{font-size:11px;color:#697b70;display:flex;align-items:center;gap:7px}
+.monitor-connection:before{content:'';width:7px;height:7px;border-radius:50%;background:#a1afa6;flex-shrink:0}
+.monitor-connection[data-state=live]:before{background:#267a63}.monitor-connection[data-state=error]:before{background:#bf7735}
+.monitor-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:#6a7a70}.monitor-legend>span{display:flex;gap:6px;align-items:center}
+.level-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.level-dot.normal{background:#348d72}.level-dot.filling{background:#cb923b}.level-dot.full{background:#cf6670}
+.monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.monitor-device{--level-color:#267a63;--level-light:#d9eee4;border:1px solid #e1e9e3;border-radius:14px;padding:20px 20px 0;background:linear-gradient(155deg,#fafcf9,#fff 60%);min-width:0;display:flex;flex-direction:column}
+.monitor-device[data-level=filling]{--level-color:#97621c;--level-light:#f8e9c9}.monitor-device[data-level=full]{--level-color:#b04452;--level-light:#f8dce0}
+.monitor-device-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.monitor-device-icon{display:grid;place-items:center;background:#edf3ed;color:#507a62;width:35px;height:35px;border-radius:11px;font-size:19px}
+.monitor-status{font-size:10px;font-weight:600;background:#edf1ef;color:#66756e;border-radius:20px;padding:5px 9px;line-height:1.4}
+.monitor-device[data-state=active] .monitor-status{background:#eaf5ec;color:#34764e}.monitor-device[data-state=maintenance] .monitor-status{background:#fff2df;color:#8b651e}
+.is-workspace .monitor-device h3{font-size:16px;line-height:1.4;font-weight:700;color:#233e32;margin:0 0 6px;overflow-wrap:anywhere}
+.monitor-location{color:#728176;font-size:11px;line-height:1.7;margin:0;min-height:36px;overflow-wrap:anywhere}.monitor-location>span{display:inline-block;background:#f1f5ee;border-radius:4px;padding:0 5px;margin-left:6px}
+.monitor-reading{display:flex;align-items:center;justify-content:center;gap:24px;padding:23px 0}
+.monitor-bin{position:relative;border:2px solid #b8c9bc;border-top:5px solid #8fa995;width:61px;height:79px;border-radius:5px 5px 15px 15px;overflow:hidden;background:#f7faf5;flex-shrink:0}
+.monitor-bin-fill{position:absolute;inset:auto 0 0;background:var(--level-light);transition:height .6s ease;border-top:2px solid var(--level-color)}.monitor-bin>i{position:absolute;inset:0;display:grid;place-items:center;font-size:25px;color:var(--level-color)}
+.monitor-reading-label{font-size:8px;letter-spacing:1px;color:#778a7c;font-weight:700}.monitor-reading strong{display:block;color:#233e32;font-size:39px;letter-spacing:-2px;line-height:1.3;font-weight:700}.monitor-reading strong small{font-size:19px;letter-spacing:0;margin-left:3px;color:#7b9180}
+.monitor-level-note{font-size:10px;color:var(--level-color);font-weight:600}.monitor-progress{height:5px;background:#edf2ec;border-radius:5px;overflow:hidden}.monitor-progress>span{height:100%;display:block;background:var(--level-color);transition:width .6s ease;border-radius:5px}
+.monitor-meta{margin:18px 0;font-size:10px;display:grid;gap:9px}.monitor-meta>div{display:flex;justify-content:space-between;gap:12px}.monitor-meta dt{font-weight:400;color:#79887e}.monitor-meta dd{margin:0;text-align:right;color:#435d4a;overflow-wrap:anywhere;min-width:0}
+.monitor-device-footer{border-top:1px solid #eaf0e9;padding:13px 0;margin-top:auto}.monitor-device-footer a{display:flex;justify-content:space-between;gap:10px;color:#32755a;font-size:11px;text-decoration:none;font-weight:600}.monitor-device-footer a:hover{text-decoration:underline}
+.monitor-empty{grid-column:1/-1;text-align:center;padding:35px 15px}.monitor-empty>i{font-size:34px;color:#74917d}.monitor-empty h3{font-size:17px;margin:16px 0 8px}.monitor-empty p{font-size:12px;color:#738476;max-width:380px;margin:0 auto 20px}
+@media(max-width:1199px){.monitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.device-monitor{padding:18px}.monitor-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}.is-workspace .monitor-heading h2{font-size:20px}.monitor-grid{grid-template-columns:1fr}.monitor-legend{gap:10px}.monitor-device{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){.monitor-bin-fill,.monitor-progress>span{transition:none}}

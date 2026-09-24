@@ -6,6 +6,7 @@ namespace App\Models;
 use App\Models\Scopes\TenantScope;
 use App\Traits\BelongsToTenant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -36,9 +37,18 @@ class User extends Authenticatable
         'telegram_chat_id',
     ];
 
-    public function isSystemAdmin()
+    protected function role(): Attribute
     {
-        return $this->role === 'system_admin';
+        // Keep existing accounts usable while the role migration is deployed.
+        return Attribute::make(
+            get: fn ($value) => $value === 'system_admin' ? 'super_admin' : $value,
+            set: fn ($value) => $value === 'system_admin' ? 'super_admin' : $value,
+        );
+    }
+
+    public function isSuperAdmin()
+    {
+        return $this->role === 'super_admin';
     }
 
     public function isAdmin()

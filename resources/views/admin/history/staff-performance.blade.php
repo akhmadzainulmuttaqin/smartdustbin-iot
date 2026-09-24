@@ -4,7 +4,7 @@
 <div class="p-2">
     <div class="mb-4">
         <h3 class="fw-bold text-dark mb-1">Staff Performance</h3>
-        <p class="text-muted">Monitor team productivity metrics and completion rates</p>
+        <p class="text-muted">See how many tasks each staff member has completed.</p>
     </div>
 
     <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -64,7 +64,7 @@
                         <th class="fw-bold text-dark">Period</th>
                         <th class="fw-bold text-dark">Tasks Assigned</th>
                         <th class="fw-bold text-dark">Tasks Completed</th>
-                        <th class="fw-bold text-dark">Schedules Done</th>
+                        <th class="fw-bold text-dark">Completed Schedules</th>
                         <th class="fw-bold text-dark">Completion Rate</th>
                     </tr>
                 </thead>

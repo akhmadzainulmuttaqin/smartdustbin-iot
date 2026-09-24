@@ -29,7 +29,7 @@
                         @method('PUT')
 
                         <div class="mb-4">
-                            <label class="form-label small fw-bold text-muted text-uppercase">Area / Section Name</label>
+                            <label class="form-label small fw-bold text-muted text-uppercase">Area Name</label>
                             <div class="input-group bg-light rounded-3 px-2">
                                 <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-geo-alt"></i></span>
                                 <input type="text" name="name" class="form-control bg-transparent border-0 py-2 shadow-none" 
@@ -56,7 +56,7 @@
                         </div>
 
                         <div class="mb-5">
-                            <label class="form-label small fw-bold text-muted text-uppercase">Operational Status</label>
+                            <label class="form-label small fw-bold text-muted text-uppercase">Area Status</label>
                             <select name="status" class="form-select bg-light border-0 py-3 shadow-none fw-bold">
                                 <option value="active" {{ $building->status == 'active' ? 'selected' : '' }} class="text-success">🟢 Active</option>
                                 <option value="inactive" {{ $building->status == 'inactive' ? 'selected' : '' }} class="text-secondary">⚪ Inactive</option>
@@ -65,10 +65,10 @@
 
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary py-3 rounded-pill fw-bold shadow-sm">
-                                <i class="bi bi-save-fill me-2"></i>Update Area Details
+                                <i class="bi bi-save-fill me-2"></i>Save Changes
                             </button>
                             <a href="{{ route('admin.buildings.index') }}" class="btn btn-link text-muted text-decoration-none small">
-                                Cancel & Return to Directory
+                                Back to List
                             </a>
                         </div>
                     </form>

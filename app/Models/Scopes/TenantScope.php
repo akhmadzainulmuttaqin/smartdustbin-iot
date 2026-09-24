@@ -17,8 +17,8 @@ class TenantScope implements Scope
         if (Auth::hasUser()) {
             $user = Auth::user();
             
-            // System Admin can see everything
-            if ($user->role === 'system_admin') {
+            // Super Admin can see everything.
+            if ($user->isSuperAdmin()) {
                 return;
             }
 
@@ -26,7 +26,7 @@ class TenantScope implements Scope
             if ($user->company_id) {
                 $builder->where($model->getTable() . '.company_id', $user->company_id);
             } else {
-                // If user has no company_id and is not system_admin, they should see nothing or only non-tenant data
+                // If user has no company_id and is not super_admin, they should see nothing or only non-tenant data
                 // For this system, we'll assume they see nothing to be safe
                 $builder->where($model->getTable() . '.company_id', 0);
             }

@@ -102,8 +102,12 @@ class SensorDataController extends Controller
      */
     public function getHistory(Device $device, Request $request)
     {
-        $limit = $request->query('limit', 100);
-        $days = $request->query('days', 30);
+        $validated = $request->validate([
+            'limit' => 'sometimes|integer|min:1|max:1000',
+            'days' => 'sometimes|integer|min:1|max:365',
+        ]);
+        $limit = $validated['limit'] ?? 100;
+        $days = $validated['days'] ?? 30;
 
         $sensorData = $device->sensorData()
             ->where('created_at', '>=', now()->subDays($days))
@@ -127,7 +131,7 @@ class SensorDataController extends Controller
             $status = $device->status;
             
             // If status is active but hasn't been seen for more than 2 minutes, mark as offline
-            if ($status === 'active' && $device->last_seen && $device->last_seen->diffInMinutes(now()) >= 2) {
+            if ($status === 'active' && (!$device->last_seen || $device->last_seen->diffInMinutes(now()) >= 2)) {
                 $status = 'offline';
             }
 
@@ -172,7 +176,7 @@ class SensorDataController extends Controller
                 $existingTask = Task::where('assigned_to', $staff->id)
                     ->where('device_id', $device->id)
                     ->where('task_source', 'device')
-                    ->whereIn('status', ['pending', 'in_progress'])
+                    ->active()
                     ->exists();
 
                 // Only create if no active task exists for this staff member
@@ -195,4 +199,3 @@ class SensorDataController extends Controller
         }
     }
 }
-

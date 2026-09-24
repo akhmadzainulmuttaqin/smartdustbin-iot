@@ -4,7 +4,7 @@
 <div class="p-2">
     <div class="mb-4">
         <h3 class="fw-bold text-dark mb-1">Waste Trends</h3>
-        <p class="text-muted">Analyze monthly waste patterns and bin usage trends</p>
+        <p class="text-muted">Compare waste amounts and bin usage by month.</p>
     </div>
 
     <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -53,8 +53,8 @@
                         <th class="fw-bold text-dark">Period</th>
                         <th class="fw-bold text-dark">Total Waste</th>
                         <th class="fw-bold text-dark">Avg Capacity</th>
-                        <th class="fw-bold text-dark">Clearances</th>
-                        <th class="fw-bold text-dark">Full Events</th>
+                        <th class="fw-bold text-dark">Collections</th>
+                        <th class="fw-bold text-dark">Times Bin Was Full</th>
                     </tr>
                 </thead>
                 <tbody>

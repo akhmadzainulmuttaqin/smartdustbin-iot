@@ -116,8 +116,8 @@ class RegisterController extends Controller
             return redirect()->route('waiting-approval')->with('company_name', $companyName);
         }
 
-        if ($user->role === 'system_admin') {
-            return redirect()->route('system-admin.dashboard');
+        if ($user->role === 'super_admin') {
+            return redirect()->route('super-admin.dashboard');
         } elseif ($user->role === 'admin') {
             return redirect()->route('admin.dashboard');
         } elseif ($user->role === 'staff') {

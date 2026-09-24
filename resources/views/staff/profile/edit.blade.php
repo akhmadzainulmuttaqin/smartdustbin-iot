@@ -4,54 +4,13 @@
 <div class="container-fluid p-0">
     <div class="row g-0">
         <!-- Sidebar -->
-        <div class="col-md-3 col-lg-2 sidebar shadow-lg">
-            <div class="sidebar-header d-flex align-items-center">
-                <div class="logo-box me-2 shadow-sm">
-                    <i class="bi bi-recycle text-white"></i>
-                </div>
-                <h5 class="m-0 fw-bold text-white">Staff <span class="text-blue-accent">Panel</span></h5>
-            </div>
-
-            <nav class="nav flex-column custom-nav">
-                <div class="nav-label">Main Menu</div>
-                <a href="{{ route('staff.dashboard') }}" class="nav-link">
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
-                </a>
-
-                <div class="nav-label mt-4">Tasks & Operations</div>
-                <a href="{{ route('staff.dashboard') }}#assigned-tasks" class="nav-link">
-                    <i class="bi bi-clipboard-check-fill"></i> Assigned Tasks
-                </a>
-
-                <a href="{{ route('staff.report') }}" class="nav-link">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Report Problem
-                </a>
-
-                <a href="{{ route('staff.history') }}" class="nav-link">
-                    <i class="bi bi-clock-history"></i> History
-                </a>
-
-                <div class="sidebar-footer mt-auto">
-                    <hr class="mx-3 border-secondary opacity-25">
-                    <a href="{{ route('staff.profile') }}" class="nav-link {{ request()->routeIs('staff.profile*') ? 'active' : '' }}">
-                        <i class="bi bi-person-circle"></i> My Profile
-                    </a>
-                    <a href="{{ route('logout') }}" class="nav-link text-danger logout-btn" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
-                </div>
-            </nav>
-        </div>
-
-        <!-- Main Content -->
+        @include('partials.workspace-sidebar')
         <div class="col-md-9 col-lg-10 content-area">
             <!-- Header Section -->
             <div class="d-flex justify-content-between align-items-center mb-4 px-4 pt-4">
                 <div class="animate__animated animate__fadeInLeft">
                     <h2 class="fw-bold text-dark m-0">Edit Profile</h2>
-                    <p class="text-muted small mb-0">Update your account credentials and personal information</p>
+                    <p class="text-muted small mb-0">Update your name, contact details and password.</p>
                 </div>
                 <a href="{{ route('staff.profile') }}" class="btn btn-light border rounded-pill px-4 py-2 fw-bold shadow-sm animate__animated animate__fadeInRight transition-all">
                     <i class="bi bi-arrow-left me-2"></i>Back to Profile
@@ -87,7 +46,7 @@
                                 <div class="card border-0 shadow-premium rounded-5 overflow-hidden animate__animated animate__fadeInUp">
                                     <div class="card-header bg-white border-0 p-4 pb-0">
                                         <h5 class="fw-bold text-dark mb-0">
-                                            <i class="bi bi-person-badge-fill text-primary me-2"></i>Identity Details
+                                            <i class="bi bi-person-badge-fill text-primary me-2"></i>Personal Details
                                         </h5>
                                     </div>
                                     <div class="card-body p-4">
@@ -127,7 +86,7 @@
                                             </div>
 
                                             <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 fw-bold shadow-blue mt-2 transition-all w-100">
-                                                <i class="bi bi-cloud-upload me-2"></i>Update Personal Info
+                                                <i class="bi bi-cloud-upload me-2"></i>Save Details
                                             </button>
                                         </form>
                                     </div>
@@ -139,7 +98,7 @@
                                 <div class="card border-0 shadow-premium rounded-5 overflow-hidden animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
                                     <div class="card-header bg-white border-0 p-4 pb-0">
                                         <h5 class="fw-bold text-dark mb-0">
-                                            <i class="bi bi-shield-lock-fill text-warning me-2"></i>Access Security
+                                            <i class="bi bi-shield-lock-fill text-warning me-2"></i>Change Password
                                         </h5>
                                     </div>
                                     <div class="card-body p-4">
@@ -149,7 +108,7 @@
                                                 <label class="form-label small fw-bold text-muted uppercase tracking-wider">CURRENT PASSWORD</label>
                                                 <div class="input-group-premium">
                                                     <i class="bi bi-lock input-icon"></i>
-                                                    <input type="password" name="current_password" class="form-control-premium text-warning" required placeholder="Verify current access">
+                                                    <input type="password" name="current_password" class="form-control-premium text-warning" required placeholder="Enter current password">
                                                 </div>
                                             </div>
 
@@ -170,13 +129,13 @@
                                             </div>
 
                                             <button type="submit" class="btn btn-warning text-white rounded-pill px-4 py-2 fw-bold shadow-sm mt-2 transition-all w-100">
-                                                <i class="bi bi-shield-shaded me-2"></i>Rotate Password
+                                                <i class="bi bi-shield-shaded me-2"></i>Change Password
                                             </button>
                                         </form>
                                     </div>
                                 </div>
                                 <div class="alert bg-light border rounded-4 mt-3 p-3">
-                                    <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Ensure your password contains letters, numbers, and symbols for high security.</small>
+                                    <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Use a mix of letters, numbers and symbols for a strong password.</small>
                                 </div>
                             </div>
                         </div>
@@ -247,5 +206,4 @@
 </style>
 
 <!-- Add Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

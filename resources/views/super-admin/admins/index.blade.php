@@ -1,12 +1,12 @@
-@extends('layouts.system-admin')
+@extends('layouts.super-admin')
 
 @section('system_content')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="workspace-page-heading d-flex justify-content-between align-items-center mb-4">
     <div>
         <h5 class="fw-bold m-0">Administrator Management</h5>
-        <p class="text-muted small mb-0">Approve, reject, or manage system administrators</p>
+        <p class="text-muted small mb-0">Review admin accounts and approve or reject requests.</p>
     </div>
-    <a href="{{ route('system-admin.admins.create') }}" class="btn btn-primary rounded-pill px-4">
+    <a href="{{ route('super-admin.admins.create') }}" class="btn btn-primary rounded-pill px-4">
         <i class="bi bi-plus-lg me-1"></i> Add New Admin
     </a>
 </div>
@@ -78,7 +78,7 @@
                     <td class="text-end pe-4">
                         <div class="d-flex justify-content-end gap-2">
                             @if($admin->status !== 'approved')
-                            <form action="{{ route('system-admin.admins.approve', $admin) }}" method="POST">
+                            <form action="{{ route('super-admin.admins.approve', $admin) }}" method="POST">
                                 @csrf
                                 <button type="submit" class="btn-action-icon text-success bg-success-soft" title="Approve Admin">
                                     <i class="bi bi-check-lg"></i>
@@ -87,7 +87,7 @@
                             @endif
                             
                             @if($admin->status !== 'rejected')
-                            <form action="{{ route('system-admin.admins.reject', $admin) }}" method="POST">
+                            <form action="{{ route('super-admin.admins.reject', $admin) }}" method="POST">
                                 @csrf
                                 <button type="submit" class="btn-action-icon text-warning bg-warning-soft" title="Reject Admin">
                                     <i class="bi bi-x-circle"></i>
@@ -95,7 +95,7 @@
                             </form>
                             @endif
 
-                            <form action="{{ route('system-admin.admins.delete', $admin) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this admin?')">
+                            <form action="{{ route('super-admin.admins.delete', $admin) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this admin?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn-action-icon text-danger bg-danger-soft" title="Delete Admin">
@@ -231,13 +231,13 @@
                                         <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
                                         @if($admin->status === 'pending')
                                             <div class="d-flex gap-2">
-                                                <form action="{{ route('system-admin.admins.reject', $admin) }}" method="POST">
+                                                <form action="{{ route('super-admin.admins.reject', $admin) }}" method="POST">
                                                     @csrf
                                                     <button type="submit" class="btn btn-danger rounded-pill px-4" onclick="return confirm('Reject this admin application?')">
                                                         <i class="bi bi-x-circle me-1"></i> Reject
                                                     </button>
                                                 </form>
-                                                <form action="{{ route('system-admin.admins.approve', $admin) }}" method="POST">
+                                                <form action="{{ route('super-admin.admins.approve', $admin) }}" method="POST">
                                                     @csrf
                                                     <button type="submit" class="btn btn-success rounded-pill px-4">
                                                         <i class="bi bi-check-circle me-1"></i> Approve Admin
@@ -321,5 +321,4 @@
     .shadow-premium { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
     .fw-800 { font-weight: 800; }
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 @endsection

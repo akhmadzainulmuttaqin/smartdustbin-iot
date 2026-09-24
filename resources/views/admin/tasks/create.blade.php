@@ -7,11 +7,11 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2">
                     <li class="breadcrumb-item"><a href="{{ route('admin.tasks.index') }}" class="text-decoration-none">Tasks</a></li>
-                    <li class="breadcrumb-item active">New Assignment</li>
+                    <li class="breadcrumb-item active">New Task</li>
                 </ol>
             </nav>
             <h2 class="fw-bold text-dark m-0">Assign New Task</h2>
-            <p class="text-muted">Create a new maintenance task for the on-ground staff.</p>
+            <p class="text-muted">Choose a device and assign a task to a staff member.</p>
         </div>
         <div class="col-md-4 text-md-end d-flex align-items-center justify-content-md-end">
             <a href="{{ route('admin.tasks.index') }}" class="btn btn-light border rounded-pill px-4 shadow-sm">
@@ -51,11 +51,11 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label small fw-bold text-muted">Location (Registered Buildings)</label>
+                        <label class="form-label small fw-bold text-muted">Location</label>
                         <div class="input-group bg-light rounded-3 px-2">
                             <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-geo-alt"></i></span>
                             <select name="location" class="form-select bg-transparent border-0 shadow-none py-3">
-                                <option value="">Select Registered Location</option>
+                                <option value="">Select Location</option>
                                 @foreach($buildings as $building)
                                     @php
                                         $locationValue = $building->name . ($building->floor ? ' - ' . $building->floor : '');
@@ -81,7 +81,7 @@
                 <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
                     <div class="d-flex align-items-center mb-4 text-primary">
                         <i class="bi bi-gear-fill fs-4 me-2"></i>
-                        <h5 class="fw-bold m-0">Configuration</h5>
+                        <h5 class="fw-bold m-0">Assignment Details</h5>
                     </div>
 
                     <div class="mb-3">
@@ -91,7 +91,7 @@
                             <select name="device_id" class="form-select bg-transparent border-0 shadow-none py-2">
                                 <option value="">Select Device</option>
                                 @foreach($devices as $device)
-                                    <option value="{{ $device->id }}" {{ old('device_id') == $device->id ? 'selected' : '' }}>{{ $device->name }}</option>
+                                    <option value="{{ $device->id }}" {{ old('device_id', request('device_id')) == $device->id ? 'selected' : '' }}>{{ $device->name }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -111,7 +111,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-muted">Schedule At</label>
+                        <label class="form-label small fw-bold text-muted">Date & Time</label>
                         <div class="input-group bg-light rounded-3 px-2">
                             <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-clock"></i></span>
                             <input type="datetime-local" name="scheduled_at" class="form-control bg-transparent border-0 shadow-none py-2" 
@@ -125,7 +125,7 @@
                             <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-flag"></i></span>
                             <select name="status" class="form-select bg-transparent border-0 shadow-none py-2">
                                 <option value="pending" {{ old('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-                                <option value="in-progress" {{ old('status') == 'in-progress' ? 'selected' : '' }}>In Progress</option>
+                                <option value="in_progress" {{ old('status') == 'in_progress' ? 'selected' : '' }}>In Progress</option>
                                 <option value="completed" {{ old('status') == 'completed' ? 'selected' : '' }}>Completed</option>
                                 <option value="cancelled" {{ old('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                             </select>
@@ -134,9 +134,9 @@
                 </div>
 
                 <div class="card border-0 bg-dark rounded-4 p-4 text-center shadow-lg">
-                    <p class="text-white-50 small mb-3">Make sure all details are correct before assigning the task.</p>
+                    <p class="text-white-50 small mb-3">Check the details, then select Assign Task.</p>
                     <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">
-                        <i class="bi bi-plus-circle-fill me-2"></i> Assign Task Now
+                        <i class="bi bi-plus-circle-fill me-2"></i> Assign Task
                     </button>
                 </div>
             </div>

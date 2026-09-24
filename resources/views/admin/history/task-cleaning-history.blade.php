@@ -3,7 +3,7 @@
 @section('admin_content')
 <div class="p-2">
     <div class="mb-4">
-        <h3 class="fw-bold text-dark mb-1">Task Cleaning History</h3>
+        <h3 class="fw-bold text-dark mb-1">Cleaning Task History</h3>
         <p class="text-muted">View all cleaning tasks assigned to staff and their completion status</p>
     </div>
 

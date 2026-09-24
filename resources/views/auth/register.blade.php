@@ -22,7 +22,7 @@
                                 <label for="role" class="form-label small fw-bold text-muted text-uppercase">{{ __('Account Type') }}</label>
                                 <select id="role" name="role" class="form-select form-select-lg" style="border-radius: 8px; font-size: 0.9rem; background-color: #f8f9fa;" onchange="toggleCompanyField()">
                                     <option value="staff" {{ old('role') == 'staff' ? 'selected' : '' }}>Staff</option>
-                                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Company Admin (Registration)</option>
+                                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Company Admin</option>
                                 </select>
                             </div>
 
@@ -109,7 +109,7 @@
 
                         <div class="text-center mt-4">
                             <span class="text-muted small">Already have an account?</span> 
-                            <a href="{{ route('login') }}" class="text-decoration-none small fw-bold" style="color: #3b82f6;">Login here</a>
+                            <a href="{{ route('login') }}" class="text-decoration-none small fw-bold" style="color: #3b82f6;">Log in</a>
                         </div>
                     </form>
                 </div>

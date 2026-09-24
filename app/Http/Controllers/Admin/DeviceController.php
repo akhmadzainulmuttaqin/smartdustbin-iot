@@ -12,13 +12,30 @@ class DeviceController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['auth', 'role:admin|system_admin']);
+        $this->middleware(['auth', 'role:admin|super_admin']);
     }
 
     public function index()
     {
         $devices = Device::orderBy('id', 'desc')->paginate(15);
         return view('admin.devices.index', compact('devices'));
+    }
+
+    public function show(Device $device)
+    {
+        return view('admin.resource-details', [
+            'title' => $device->name,
+            'resource' => 'devices',
+            'record' => $device,
+            'details' => [
+                'Serial number' => $device->serial_number,
+                'Location' => $device->location,
+                'Floor' => $device->floor,
+                'Status' => ucfirst($device->status),
+                'Capacity' => $device->capacity.'%',
+                'Last seen' => $device->last_seen?->format('d M Y, H:i') ?? 'Never',
+            ],
+        ]);
     }
 
     public function create()
